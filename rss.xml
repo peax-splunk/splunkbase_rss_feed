@@ -6,11 +6,100 @@
     <description>a list of Newly/updated Splunk apps</description>
     <atom:link href="https://peax-splunk.github.io/splunkbase_rss_feed/rss.xml" rel="self"/>
     <language>en-us</language>
-    <lastBuildDate>Sun, 29 Nov 2026 17:19:46 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 23:31:39 +0000</lastBuildDate>
     <item>
-      <title>TA_tshark (Network Input for Windows) - v1.0.1 [Version Update]</title>
+      <title>CIM Assessment Toolkit (CAT) - v2.15.1 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/8962/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Build 2026112904. Package \`CIM_Assessment_Toolkit_2151.spl\`. AppInspect: 0 errors, 0 failures. Splunk Enterprise 9.x and Splunk Cloud, search heads, standalone or distributed.
+
+**New Features:**
+
+* **Custom sourcetype inventory**. Company-specific sourcetypes now have their own lookup, cim_sourcetype_inventory_custom, read together with the shipped inventory everywhere CAT uses it. A custom row takes precedence field by field, and a blank custom cell falls through to the shipped value. CAT ships a header-only seed: upload your own file under a new filename, share it at App level, and point the lookup definition at it. Your file and the definition change survive upgrades. Do not add rows to the seed file, because an upgrade replaces it.
+* **Inventory reports**. cim_sourcetype_inventory_search shows the effective inventory (shipped plus custom) with an inventory_source column. cim_sourcetype_inventory_custom_search shows your custom rows as stored, for export. cim_sourcetype_inventory_custom_template returns the sourcetypes that still need a scope, most events first, in the inventory's 10 columns: export it, fill in the scopes, upload it under a new filename, and point the lookup definition at it.
+* **Mapping evidence lookback**. A mapped sourcetype that logs only now and then was listed as unmapped whenever the latest daily collection did not see it. A sourcetype now counts as mapped when any CIM data model returned it in a collection of the last 7 days (macro cim_mapped_evidence_lookback, default -7d@d). Analysis Duration is unchanged. The CIM Coverage KPI, the Unmapped Data tab, the daily coverage snapshot, and the report use the same rule.
+* **Mapping lost**. A sourcetype with earlier mapping evidence is reported as unmapped when today's collection has run, the sourcetype had events in the day that collection covered, and no data model returned it. It appears at the top of Unmapped Sourcetypes with a Last Mapped date, on the dashboard and in the report. Mapped Sourcetypes gains a Last Mapped column.
+* **Workload validation reports**. cim_workload_validation (one row per index and sourcetype, with a status and a finding) and cim_workload_validation_summary (one row per index, with a Pass, Pending, or Review result) validate the CIM mapping of one workload's indexes. Open in Search, replace the index list and the scope in the first line, run, and export the results. Mapping is judged per index. Keep the time range within the mapping evidence lookback (7 days by default); to validate a longer period, raise cim_mapped_evidence_lookback first.
+* **Scope for workload validation reports** (2.15.1). The second argument is the scope; both reports ship with &quot;all&quot;. &quot;security&quot; validates the sourcetypes labeled security or security, operational, which is what the dashboard's Security scope covers; &quot;operational&quot; works the same way. &quot;security,operational&quot; validates only the sourcetypes labeled with both. A semicolon separates entries, so &quot;security; operational&quot; lists every sourcetype with a known scope. The scope is read from the sourcetype inventory, your custom inventory first, and sourcetypes of unknown scope are always listed.
+* **Workload Validation Record by email** (2.15.1). A new report, cim_workload_validation_email, builds the validation as a Word record and emails it to the cim_report_recipients list, with the summary and the detail attached as CSV files. Open it in Search, replace the index list and the scope in the first line, and run. Email delivery must already be set up, as for the CIM Assessment Report.
+
+  **Report Features:**
+* What the record shows. The overall result (Pass, Pending, or Review, the worst result of any index), the indexes, scope, and period validated, the latest collection, a summary by index, the findings that require action, the sourcetypes pending collection, the mapped and excluded sourcetypes, a status key, and a sign-off block to fill in. It always covers the last 7 days. Nothing is built or sent when the index list returns no rows, so a mistyped index name does not email the recipients.
+* Where reports are saved (2.15.1). The record and the CIM Assessment Report are written to the search head before the email is sent, in var/run/splunk/CIM_Assessment_Toolkit/reports under the Splunk home directory, so a copy is there even when the email cannot be delivered. The documentation previously gave the wrong location.
+* The note that sourcetypes Splunk named itself (ending in -too_small or a number such as -2) are not listed now displays on the Unmapped Data tab. It was cut off as part of a table description.
+
+If you installed 2.15.0: the items marked 2.15.1 are what is new. The workload macro is now cim_workload_validation(2); the one-argument form is kept and validates every scope, so a copy of either workload report saved from 2.15.0 keeps running, and you add the second argument when you want a scope.
+
+**Upgrade:** install over the existing version. CIM Coverage can rise, because infrequent mapped sourcetypes now count as mapped; coverage snapshots stored before the upgrade are not restated. Mapping evidence comes from summary rows written since 2.12.1, so when upgrading from an earlier version, mapped sourcetypes show as unmapped until the first collection after the upgrade (run \`| makeresults | sendalert cim_collect\` or wait for the 00:47 run). The shipped sourcetype inventory is unchanged (November 17, 2026 version, 888 sourcetypes). If you added your own rows to the shipped inventory file, move them to a custom inventory file so later upgrades keep them.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Measure and validate Splunk CIM compliance at the data model and dataset level — with field-mapping quality scoring, unmapped data discovery, prescribed-value validation, remediation priorities, data model testing, TA sourcetype coverage and inventory, and automated reporting.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The CIM Assessment Toolkit (CAT) measures and validates Common Information Model (CIM) compliance across your Splunk data models, down to the data model and dataset level.
+
+CAT scores field-mapping quality, data quality, and prescribed-value compliance; surfaces unmapped sourcetypes and impact-ranked remediation priorities; monitors data model acceleration health; and generates a CIM Assessment Report and Workload Validation Record.
+
+The CIM Assessment Report is a Word document summary of CIM coverage, compliance scores, and remediation priorities, emailed on a schedule or on demand. To keep it short, the detailed field gaps, the full mapped sourcetypes list, and the installed Splunk apps list are attached to the same email as CSVs (CIM_Field_Gaps_*, CIM_Mapped_Sourcetypes_*, Splunk_Installed_Apps_*).
+
+New is 2.15 is workload validation. When a new workload starts sending data, CAT can check the CIM mapping of that workload&amp;#x27;s indexes, sourcetype by sourcetype, and gives each index a Pass, Pending, or Review result. Run one report and CAT emails a Workload Validation Record (Word) with the findings that need action and a sign-off block, plus the summary and detail as CSVs - a dated record that the workload was checked for CIM compliance.
+
+The TA Inventory view adds four exportable tables that show which add-ons provide CIM normalization for which sourcetypes, and which app versions are installed - essential information for maintaining CIM coverage.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/e679ccac-ec28-11f1-94e4-c6d6df673619.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">James Baxter</dc:creator>
+      <pubDate>Sun, 29 Nov 2026 20:12:07 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8962/#v2.15.1</guid>
+    </item>
+    <item>
+      <title>NetFlow and SNMP Analytics for Splunk (Preview) - v0.3.1 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/9133/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;**Before you upgrade:** to see interface stability, add `ifLastChange` (1.3.6.1.2.1.2.2.1.9) and `sysUpTimeInstance` (1.3.6.1.2.1.1.3.0) to the `interface_mon` OID set in NetFlow Optimizer. Without them, everything else works and stability shows as not polled.
+
+**New**
+
+* Interface stability: Interface Health and Network Device Health now count interface state changes, from interface polling and from linkDown and linkUp traps. Frequent changes lower an interface's health.
+* Interface health now combines four measures (load, errors, discards and stability) and shows which one sets it, for example &quot;Critical · Errors&quot;. Network Device Health and Network Topology use the same health.
+* Interface Health adds a State Changes column, a &quot;Most unstable&quot; sort, and counter values colored by severity, so the numbers behind a problem stand out.
+* The Interface Health detail view adds current state, time in current state, state changes, link traps received, and a state-change chart aligned with the traffic chart.
+* Health thresholds can be adjusted in a lookup file in the app.
+
+**Changed**
+
+* Errors and discards are now rated separately, as a share of packets, so some interfaces show a different health than in 0.3.0.
+* The Network Device Health interface table shows Health and State Changes in place of the Loss, Load and % Packets Lost columns. Interfaces with no data now show Unknown instead of Critical.
+
+**Fixed**
+
+* Some dashboard panels failed with &quot;Missing a search command before '|'&quot; on certain Splunk versions.
+
+**Requires** Technology Add-On for NetFlow 4.6.2 or later.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Get the network traffic and device health data Splunk can&amp;#x27;t see on its own. NetFlow Optimizer turns raw NetFlow, IPFIX, sFlow, and SNMP telemetry into enriched, analysis-ready data in Splunk across on-premises and multi-cloud, closing blind spots in network, security, and device-health monitoring.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;NetFlow and SNMP Analytics for Splunk (Preview), built by NetFlow Logic, an official Splunk Partner, is the next-generation redesign of our network and security analytics app, rebuilt on Splunk Dashboard Studio. It gives network and security teams the network traffic and device health data Splunk can&amp;#x27;t see on its own, with real-time visibility across on-premises and multi-cloud environments.
+
+Powered by NetFlow Optimizer (NFO), the app processes all major flow formats (NetFlow v5/v9, sFlow, IPFIX) and cloud flow logs from AWS, Microsoft Azure, Google Cloud Platform, and Oracle Cloud Infrastructure. NFO enriches and filters this telemetry before it reaches Splunk, turning raw flow and SNMP data into analysis-ready intelligence and doing it efficiently, so you close the blind spots in your monitoring without a spike in ingest.
+
+What&amp;#x27;s new in this Preview:
+
+- Rebuilt on Dashboard Studio:  a modern, faster, dark-mode interface
+- Streamlined navigation: consolidated from ~80 legacy dashboards into 19 focused, production-quality dashboards
+- Interactive network topology: walk-the-graph exploration built on Splunk 10.4&amp;#x27;s native network graph visualization
+- Unified device health and TCP health views
+- Same NFO-powered enrichment and multi-cloud coverage you rely on today
+
+What you can do with this app:
+
+- Monitor your entire network in one place — unified visibility across on-premises infrastructure and all major cloud platforms
+- Detect threats faster — correlate flow data with IP reputation, GeoIP, user identity, and application context to surface anomalies and suspicious activity
+- Reduce Splunk ingest costs — filter and aggregate flows upstream in NFO so only enriched, relevant data reaches Splunk
+- Optimize network performance — identify overloaded interfaces, bandwidth hogs, and congestion before they impact users
+- Monitor device health with SNMP — poll devices and receive traps (SNMPv2c and v3) for real-time CPU, memory, and interface monitoring
+- Enrich your data automatically — DNS names, VM names, GeoIP, application identification, and user identity added at ingest
+
+Solution areas: Traffic overview and executive dashboards · NetFlow and flow analysis (v5/v9, sFlow, IPFIX) · Cloud flow analytics (AWS, Azure, GCP, OCI) · SNMP device and interface health · Security and threat detection · Administration and configuration
+
+Requirements: NetFlow Optimizer (NFO) 2.12.1 or later is required. Compatible with Splunk Enterprise and Splunk Cloud, Splunk ES, and Splunk ITSI (via the Content Pack for SNMP and NetFlow).
+
+Start a free 60-day trial at netflowlogic.com/free-trial — or request a demo to see the app running against live network data.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/08e4a606-ec27-11f1-8a74-f25840353028.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">NetFlow Logic</dc:creator>
+      <pubDate>Sun, 29 Nov 2026 19:04:07 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/9133/#v0.3.1</guid>
+    </item>
+    <item>
+      <title>TA_tshark (Network Input for Windows and Linux) - v1.0.2 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/4921/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- fixed field layout, response times, Linux support
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- tested on Windows 11, fixed field layout, response times, Linux support
+
+\- Windows (the main platform): tested on Windows 11 Pro (build 26200) with Wireshark 4.6.10, Npcap 1.90 and the Universal Forwarder 10.4.4: the shipped scripted input captured under the forwarder's own service account (NT SERVICE\SplunkForwarder), and all 50 DNS messages of the test were identical to an independent capture of the same traffic; the test packets read with Windows tshark: no field wrong. The default interface is now the name &quot;Ethernet&quot; (number 1 is often a virtual adapter).
 
 \- New sourcetype tshark:dns: 35 DNS fields separated by tabs (tshark -T fields), UTC time, response time per answer; needs tshark 2.6 or newer. The old tshark:port53 stays readable (time stamps and line breaking added, reply code typo fixed).
 
@@ -20,29 +109,10 @@
 
 \- CIM data model Network_Resolution: every field of its DNS dataset that the layout can contain (also query_count, name, authority_answer_count, additional_answer_count), checked in Splunk.
 
-\- Tested in Splunk 10.4.4 with tshark 2.6 to 4.6 on 12 distributions: no field wrong (known limits are listed in the README).&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This TA enables direct network input on Windows using tshark (part of Wireshark package), parsing (currently DNS traffic) and search time CIM mapping..
-
-Possible use cases
-------------------
-- DNS Insight https://splunkbase.splunk.com/app/1827/
-- DHCP Insight https://splunkbase.splunk.com/app/1837/
-
-Installation
-------------
-- install Wireshark (you can deselect all components except tshark)
-- install TA-tshark on UF and configure forwarding
-- modifiy inputs.conf and bin/tcpdump.path if needed. The provided file is configured for Windows to capture port 53 (DNS) on first interface and defines the input as &amp;quot;tshark:port53&amp;quot; sourcetype.
-- enable capture in inputs.conf (set disabled = 0)
-- restart UF
-
-Discuss the TA_tshark on Splunk Answers: http://answers.splunk.com/answers/app/4921
-
-Contact
--------
-splunk@compek.net&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/963ca348-ec11-11f1-a831-ce4d42b94eed.png&quot;&gt;</description>
+\- Tested in Splunk 10.4.4 with tshark 2.6 to 4.6 on 12 distributions: no field wrong (known limits are listed in the README).&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;DNS capture on Windows with tshark (Wireshark), also on Linux, parsed into CIM DNS fields, with response times and fast index-time fields.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/d6f664b6-ec1e-11f1-a539-061bfc140162.png&quot;&gt;</description>
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Pavel Prostin</dc:creator>
-      <pubDate>Sun, 29 Nov 2026 16:31:43 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/4921/#v1.0.1</guid>
+      <pubDate>Sun, 29 Nov 2026 18:13:58 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/4921/#v1.0.2</guid>
     </item>
     <item>
       <title>TA-tcpdump (Network Input for Linux) - v1.0.1 [Version Update]</title>
@@ -378,36 +448,6 @@ The Darktrace Splunk app brings the power of Darktrace self learning to Splunk -
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Darktrace PLC</dc:creator>
       <pubDate>Sat, 28 Nov 2026 03:01:07 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/3539/#v2.2.0</guid>
-    </item>
-    <item>
-      <title>CIM Assessment Toolkit (CAT) - v2.15.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/8962/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Custom sourcetype inventory, mapping evidence lookback, and workload validation. One new lookup (header-only seed); no change to the collection or to the existing lookup schemas.
-
-\* **Custom sourcetype inventory**. Company-specific sourcetypes now have their own lookup, cim_sourcetype_inventory_custom, read together with the shipped cim_sourcetype_inventory everywhere CAT uses the inventory. A custom row takes precedence field by field, and a blank custom cell falls through to the shipped value. CAT ships a header-only seed: upload your own file under a new filename, share it at App level, and point the lookup definition at it. Your file and the definition change survive upgrades. Do not add rows to the seed file, because an upgrade replaces it.
-
-\* The cim_sourcetype_inventory_search report now shows the effective inventory (shipped plus custom) with an inventory_source column: shipped, custom, or custom over shipped.
-
-\* Two reports for maintaining the custom inventory (build 2026112702). cim_sourcetype_inventory_custom_search shows your custom inventory exactly as stored, for export. cim_sourcetype_inventory_custom_template returns the sourcetypes that still need a scope (the Unscoped Sourcetypes list, most events first) followed by the rows already in your custom inventory, in the inventory's 10 columns: export it as CSV, fill in the scopes, upload it under a new filename, and point the lookup definition at it.
-
-\* Mapping evidence lookback. A mapped sourcetype that logs only now and then (certain CrowdStrike or GuardDuty alerts, for example) was listed as unmapped whenever the latest daily collection did not see it. A sourcetype now counts as mapped when any CIM data model returned it in a collection of the last 7 days (macro cim_mapped_evidence_lookback, default -7d@d). Analysis Duration is unchanged. The CIM Coverage KPI, the Unmapped Data tab, the daily coverage snapshot, and the report use the same rule.
-
-\* Mapping lost. A sourcetype with earlier mapping evidence is reported as unmapped when today's collection has run, the sourcetype had events in the day that collection covered, and no data model returned it. It appears at the top of Unmapped Sourcetypes with a Last Mapped date, on the dashboard and in the report. Mapped Sourcetypes gains a Last Mapped column.
-
-\* **Workload validation reports**. cim_workload_validation (one row per index and sourcetype, with a status and a finding) and cim_workload_validation_summary (one row per index, with a Pass, Pending, or Review result) validate the CIM mapping of one workload's indexes. Open in Search, replace the index list in the first line, run, and export the results as the validation record. Mapping is judged per index.
-
-\* The note that sourcetypes Splunk named itself (ending in -too_small or a number such as -2) are not listed now displays on the Unmapped Data tab. It was cut off as part of a table description.
-
-**Upgrade**: install over the existing version. CIM Coverage can rise, because infrequent mapped sourcetypes now count as mapped; coverage snapshots stored before the upgrade are not restated. Mapping evidence comes from summary rows written since 2.12.1, so when upgrading from an earlier version, mapped sourcetypes show as unmapped until the first collection after the upgrade (run \`| makeresults | sendalert cim_collect\` or wait for the 00:47 run). The shipped sourcetype inventory is unchanged (November 17, 2026 version, 888 sourcetypes). ***If you added your own rows to the shipped inventory file, move them to a custom inventory file so later upgrades keep them***.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Measure and validate Splunk CIM compliance at the data model and dataset level — with field-mapping quality scoring, unmapped data discovery, prescribed-value validation, remediation priorities, data model testing, TA sourcetype coverage and inventory, and automated reporting.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The CIM Assessment Toolkit (CAT) measures and validates Common Information Model (CIM) compliance across your Splunk data models at the data model + dataset level.
-
-CAT scores field-mapping quality, data quality, and prescribed-value compliance; surfaces unmapped sourcetypes and impact-ranked remediation priorities; monitors data model acceleration health; and generates professional Word-document reports with optional scheduled email delivery.
-
-A new feature is four TA Inventory tables which reveal what TAs cover which sourcetypes for CIM normalization and their versions - essential information for maintaining CIM normalization coverage.
-
-To reduce CIM Assessment Report length, detailed field gaps, mapped &amp;amp; unmapped sourcetypes, and installed Splunk apps lists are attached as CSVs (CIM_Field_Gaps_*, CIM_Mapped_Sourcetypes_*, Splunk_Installed_Apps_*) to the report email.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/8a07d7e8-ea9d-11f1-a274-264289aeb1f7.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">James Baxter</dc:creator>
-      <pubDate>Fri, 27 Nov 2026 20:10:03 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8962/#v2.15.0</guid>
     </item>
     <item>
       <title>Log Continuity Manager for Splunk - v1.2.10 [Version Update]</title>
@@ -1614,57 +1654,6 @@ The Sandfly Agentless Security for Linux App includes dashboards, reports and lo
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Sandfly Security</dc:creator>
       <pubDate>Tue, 24 Nov 2026 18:25:25 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/5015/#v5.3.0</guid>
-    </item>
-    <item>
-      <title>Vyrux Security - v1.2.0 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/10348/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Vyrux Security 1.2.0. Everything since 1.1.0.
-
-**Hosts**
-
-- Hosts sending, silent and new for every log and index, Find a host, and host issues and alerts when hosts stop sending.
-
-**Alerts and issues**
-
-- Silent-log, host and root cause alerts follow each issue's state. A snoozed or suppressed issue sends no alert; when a snooze ends the issue opens again and alerts if the problem is still there.
-- A suppressed over-firing rule comes back when its alerts a day double.
-- An alert reaches each channel once; a channel that was down gets it when it is back.
-
-**Trust and access**
-
-- Every record is shown only to people whose Splunk roles can search the indexes it is about, including run history, collector health and approvals.
-- Every write goes through the Vyrux service and is checked for the person before it is saved. A stale page cannot undo a colleague's change.
-- Approvals cover the exact content asked for and what it replaces, for rules, parsers and suppressions.
-- Parser plans cannot set Splunk's own fields (host, index, source, sourcetype, _time).
-
-**Rule checks**
-
-- A search Splunk stops at its time limit is an error, never a count of zero.
-- The intent check reads names with fewer false readings and proves each mismatch with the rule's own events.
-- Macro arguments are filled in the same way everywhere, so no index is hidden in a macro.
-
-**Background scan**
-
-- One failing stage no longer stops the scan. Upgrades from earlier builds are applied once per build, and any failure is shown on System health.
-
-Full notes: the Release notes page in the Vyrux guide.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Know your Splunk security monitoring works. Vyrux checks that your logs arrive, your detection rules can fire and your ATT&amp;amp;CK coverage is real.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Your SOC depends on three things every day: the logs arrive, the logs parse, and the detection rules can fire. When one of them breaks, Splunk does not tell you. You find out after an incident, when the alert you expected never came.
-
-Vyrux checks all three every 15 minutes, inside your own Splunk.
-
-When a log stops arriving, Vyrux opens an issue, names the detection rules that can no longer fire, and alerts your team in Microsoft Teams, Slack or email.
-
-When a rule cannot fire, Vyrux says why: a missing field, macro, lookup or data model, a search window shorter than the log&amp;#x27;s delay, or scheduled runs that never finish. It also says who owns the fix.
-
-When many rules break for one reason, such as a firewall upgrade that changes the log format, Vyrux shows the one cause and the one fix that restores them all.
-
-Your MITRE ATT&amp;amp;CK coverage is measured from rules that actually work, not from rules that merely exist.
-
-Vyrux then helps your engineers fix what it finds, with Parsing Studio, a rule intent check, a Tuning Lab and Chuka, an optional AI detection engineer. Nothing changes in Splunk until a person deploys it, and you can require a second person to approve each change first.
-
-Vyrux is a Splunk app, not a SaaS service. It runs on your search head, respects every person&amp;#x27;s Splunk permissions, and keeps your logs in your Splunk.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/39c87f08-e80e-11f1-8c3c-26281efc7d25.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Reginald Molokwu</dc:creator>
-      <pubDate>Tue, 24 Nov 2026 16:57:26 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10348/#v1.2.0</guid>
     </item>
     <item>
       <title>Gravityzone Add-on for Splunk - v1.0.3 [Version Update]</title>
