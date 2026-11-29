@@ -6,7 +6,287 @@
     <description>a list of Newly/updated Splunk apps</description>
     <atom:link href="https://peax-splunk.github.io/splunkbase_rss_feed/rss.xml" rel="self"/>
     <language>en-us</language>
-    <lastBuildDate>Sun, 29 Nov 2026 08:17:02 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 17:19:46 +0000</lastBuildDate>
+    <item>
+      <title>TA_tshark (Network Input for Windows) - v1.0.1 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/4921/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- fixed field layout, response times, Linux support
+
+\- New sourcetype tshark:dns: 35 DNS fields separated by tabs (tshark -T fields), UTC time, response time per answer; needs tshark 2.6 or newer. The old tshark:port53 stays readable (time stamps and line breaking added, reply code typo fixed).
+
+\- Linux support: scripted input and a hardened systemd unit (dedicated user, only the capture privileges); Windows: scripted input for Npcap. inputs.conf and scripts are now included.
+
+\- Index-time fields for DNS Insight's fast views.
+
+\- CIM data model Network_Resolution: every field of its DNS dataset that the layout can contain (also query_count, name, authority_answer_count, additional_answer_count), checked in Splunk.
+
+\- Tested in Splunk 10.4.4 with tshark 2.6 to 4.6 on 12 distributions: no field wrong (known limits are listed in the README).&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This TA enables direct network input on Windows using tshark (part of Wireshark package), parsing (currently DNS traffic) and search time CIM mapping..
+
+Possible use cases
+------------------
+- DNS Insight https://splunkbase.splunk.com/app/1827/
+- DHCP Insight https://splunkbase.splunk.com/app/1837/
+
+Installation
+------------
+- install Wireshark (you can deselect all components except tshark)
+- install TA-tshark on UF and configure forwarding
+- modifiy inputs.conf and bin/tcpdump.path if needed. The provided file is configured for Windows to capture port 53 (DNS) on first interface and defines the input as &amp;quot;tshark:port53&amp;quot; sourcetype.
+- enable capture in inputs.conf (set disabled = 0)
+- restart UF
+
+Discuss the TA_tshark on Splunk Answers: http://answers.splunk.com/answers/app/4921
+
+Contact
+-------
+splunk@compek.net&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/963ca348-ec11-11f1-a831-ce4d42b94eed.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Pavel Prostin</dc:creator>
+      <pubDate>Sun, 29 Nov 2026 16:31:43 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/4921/#v1.0.1</guid>
+    </item>
+    <item>
+      <title>TA-tcpdump (Network Input for Linux) - v1.0.1 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/4818/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- parsing moved here, crafted names cannot fake addresses or reply codes
+
+\- New sourcetype tcpdump:dns (tcpdump -l -nn -tt -vvv): UTC time, the question in every response, TTLs and EDNS. The old tcpdump:port53 and port53tttt stay readable.
+
+\- The parsing moved here from DNS Insight and was rewritten: client and server addresses, ports, ID, flags and reply code are read before the DNS name, so a crafted name cannot change them; an independent review tried nine kinds of crafted packets.
+
+\- Hardened systemd unit (dedicated user, only the capture privilege); the scripted input no longer needs capture rights on the system tcpdump.
+
+\- Index-time fields for DNS Insight's fast views.
+
+\- CIM data model Network_Resolution: every field of its DNS dataset that the layout can contain (also query_count, name, authority_answer_count, additional_answer_count), checked in Splunk.
+
+\- Tested in Splunk 10.4.4 with tcpdump 4.9.2 to 4.99.6 on 13 distributions: no field wrong (known limits are listed in the README).&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;DNS capture with tcpdump on Linux, parsed into CIM DNS fields, with TTLs, EDNS details and fast index-time fields.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/b061bbd8-ec10-11f1-94e4-c6d6df673619.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Pavel Prostin</dc:creator>
+      <pubDate>Sun, 29 Nov 2026 16:25:48 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/4818/#v1.0.1</guid>
+    </item>
+    <item>
+      <title>DNS Insight - v1.0.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/1827/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- rebuilt dashboards, new tunneling score, 80 to 200 times faster summary views
+
+\- Seven views (Overview, Top Names and Clients, Errors, Performance, Tunneling and Security, Domain Details, Data Check) with shared filters and drilldowns; the old view names link to the new ones.
+
+\- New DNS tunneling score from six signals per registered domain and client (Public Suffix List, allow list for anti-virus and block-list lookups); lab test: 5 of 5 tunnel tools found, 0 of 8 kinds of normal traffic flagged. Machine Learning Toolkit outliers when that app is installed.
+
+\- New: newly seen domains, fast flux, DNS servers outside an approved list, response time percentiles per server and unanswered queries (no more slow transaction command).
+
+\- Summary views count index-time fields with tstats: 80 to 203 times faster on 2 million events; client and server filters use TERM().
+
+\- Parsing moved into TA_tshark and TA-tcpdump 1.0.0: install one of them on the search heads too. Index macro dns_insight_index for your DNS index.
+
+\- Tested with Splunk 10.4.4; passes AppInspect including the Splunk Cloud checks.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;See what your network asks DNS, which names fail, how fast your DNS servers answer, and which domains carry data
+out through DNS tunneling, from packet captures with tshark or tcpdump.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/4b26d4a6-ec0b-11f1-abba-924c10462372.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Pavel Prostin</dc:creator>
+      <pubDate>Sun, 29 Nov 2026 16:23:29 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/1827/#v1.0.0</guid>
+    </item>
+    <item>
+      <title>App for Skyhigh Secure Web Gateway (McAfee Web Gateway) - SWG/MWG/SSE - v6.0.1 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/1654/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Bug fixes. SSE: web logs of Forensics API versions 13 and 14 (the default since SSE 6.9.0) were read with shifted columns; they are now parsed correctly, later columns no longer shift fields, and the new sourcetype skyhigh:webgateway:kvp reads the KVP files of the Cloud Connector. Parsing: the user field no longer picks up &quot;u\=4&quot; from the HTTP header &quot;Priority: u\=4&quot; when no user is logged; an empty URL category no longer picks up &quot;c\=...&quot; from a cookie; the flag file_reputation_good is extracted (it looked for &quot;frepgood&quot;, the rule set writes &quot;frepgd&quot;); action_names and authentication_method are extracted as the rule set writes them, and authentication_method_raw (authmrc\=) is new; block_reason from the log is kept when the block ID is not in the lookup; cipher names are no longer erased by the cipher lookup; category &quot;internal&quot; added; mwg-errors entries get correct time stamps and multi-line entries stay one event; quoting fixes in the minimal, MWGaccess3 and SSE CSV sourcetypes. Views: Errors shows on which side (client or server) an SSL handshake failed, no longer breaks when no additional column is ticked, and no longer skips the first destination; Easy Search shows blocked and auth counts per client again; Unfiltered Threats no longer drops every event that contains the word 500; MWG-Errors removes the changing counters of LOG FLOOD lines and the Java stack lines from its statistics; markers for additional inputs in every view (see Dashboard Customization). Log rule set v0.16: the server cipher was written into the client cipher variable; uncategorized sites log c\=-; rul\=&quot;L&quot; when no rule name is set (mTLS CERTVERIFY); the optional host field is written as swg\=, which the app reads; two optional rules for user names with spaces. The Add-on (TA_McAfee_Web_Gateway 1.1.0) is now generated from the app and contains index-time settings only.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Splunk App for Skyhigh Secure Web Gateway (formerly McAfee Web Gateway) gives rapid insight and operational visibility into on-premise Web Gateways and Skyhigh Security Service Edge (SSE, formerly WGCS). It extracts and maps fields to the CIM for all Web Gateway log types (custom, default, SSE web logs up to API version 14), and its log format makes reports up to 100 times and searches up to 30 times faster with TERM/PREFIX. Built for security administrators and SOC/NOC teams.
+
+Tired of sluggish searches and reports? Want to find not only the needle in the haystack but also the anomalies in a large data pool? Follow the step-by-step guide and have it running in minutes.
+
+Start NOW - follow the step by step instruction to install the app and get it running in minutes!&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/b5865b3a-ebef-11f1-a274-264289aeb1f7.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Pavel Prostin</dc:creator>
+      <pubDate>Sun, 29 Nov 2026 15:35:04 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/1654/#v6.0.1</guid>
+    </item>
+    <item>
+      <title>Threat Hunting Essentials - v1.3.189 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7633/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits, etc.
+
+It is a must-have app, which hunts for presence of advanced persistent threats (APTs), threat actors, state-sponsored attackers, malware, and exploits in your organization&amp;#x27;s assets. All detected malware, exploits, and threat actors are mapped to the MITRE ATT&amp;amp;CK framework, providing deep insight into potential risks.
+
+Threat Hunting Essentials detects a wide range of malware tools used by threat actors, including:
+
+1. Backdoor.
+2. Worms.
+3. Ransomware.
+4. Bots.
+5. Trojan horses.
+6. Keyloggers.
+7. Rootkits.
+8. Spyware.
+9. Fileless malware.
+10. Cryptojacking.
+11. Wiper malware.
+12. Adware.
+14. Viruses
+15. P2P-Worm
+16. Internet Worms
+17. Net-worm
+18. Clickjacking
+19. Cryptominer
+20. Fileless malware
+
+You can easily configure the scan interval in the app’s settings. The real-time scan feature continuously monitors for threats in near real-time, as allowed by Splunk.
+
+Information Use: Your email address is used to improve detection logic based on your feedback. Additionally, we may notify you about app upgrades, updates, or changes to features, user agreements, or the privacy policy.
+
+For Premium Version - Contact sales https://www.avertpoint.com/contactus.html&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/39cbe912-ebe8-11f1-a274-264289aeb1f7.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Cyber Essentials Avertpoint</dc:creator>
+      <pubDate>Sun, 29 Nov 2026 14:30:03 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7633/#v1.3.189</guid>
+    </item>
+    <item>
+      <title>Add-on for Skyhigh Secure Web Gateway (McAfee Web Gateway) - SWG/MWG/SSE - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/5452/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;```
+- Generated from app 6.0.1, so parsing is identical in the add-on and the app.
+- Index-time settings only: no field extractions and no lookups. Field extractions, CIM mapping, lookups and dashboards are in the app. If you used add-on 1.0.7 on a search head for its field extractions, install the app there.
+- New sourcetype skyhigh:webgateway:kvp for the KVP files of the Skyhigh Cloud Connector; SSE web logs up to Forensics API version 14.
+- Correct time stamps and multi-line events for mwg-errors.
+```&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Index-time settings for Skyhigh Secure Web Gateway (formerly McAfee Web Gateway) and Skyhigh SSE logs: line breaking, time stamps, host and segmentation for every Web Gateway sourcetype. Install it on indexers, heavy forwarders and Universal Forwarders; install the App for Skyhigh Secure Web Gateway on search heads.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/1c86eee6-ebfd-11f1-8a74-f25840353028.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Pavel Prostin</dc:creator>
+      <pubDate>Sun, 29 Nov 2026 14:08:33 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/5452/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Custom Viz - Realtime Clock - v1.0.10+2dbe3e4 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/8816/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/viz-realtime-clock/releases/tag/v1.0.10&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Two animated clock visualizations for Splunk Dashboard Studio: a smooth **analog** clock face (with optional digital readout) and a seven-segment **digital** LCD clock. Timezone-aware, themable colours, optional phosphor glow. No data required — drop one on any dashboard for a live, always-current clock.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Dashboard Studio has no built-in clock, yet operations walls, NOC status boards, world-clock panels and &amp;quot;as of now&amp;quot; headers all want a live, ticking time display. **Realtime Clock** adds two purpose-built custom visualizations that render the current time entirely client-side at 60fps — no streaming data, no scheduled searches, no backend.
+
+**Analog Clock** — a smooth analog face with sweeping hands, tick marks, an optional digital readout and day/date line, and a configurable phosphor glow. Hand, second-hand and tick colours are all configurable.
+
+**Digital Clock** — a seven-segment LCD-style display with a blinking colon, 12/24-hour modes, optional seconds, a date line, ghost (unlit) segments for an authentic LCD look, and a phosphor glow.
+
+Both support **local time, UTC, or any IANA timezone** (e.g. `Europe/London`, `America/New_York`, `Asia/Tokyo`), so a single dashboard can show a row of world clocks. Because the time is computed in the browser, the clocks stay accurate to the second regardless of search refresh intervals.
+
+Built as standard `studio_visualization` custom viz, themable to light/dark, and dependency-free.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/63db7648-ebfa-11f1-abba-924c10462372.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
+      <pubDate>Sun, 29 Nov 2026 13:40:40 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8816/#v1.0.10+2dbe3e4</guid>
+    </item>
+    <item>
+      <title>Custom Viz - Airspace Radar - v1.0.8+a335c6b [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/8813/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/viz-airspace-radar/releases/tag/v1.0.8&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;An animated phosphor radar scope for Dashboard Studio. Each result row is one aircraft (`hex, callsign, lat, lon, altitude_ft, heading, speed_kts`), drawn with a rotating sweep, range rings, callsign labels and heading vectors. Pairs with the TA-airspace-watch ADS-B modular input.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;**Airspace Radar** turns a table of aircraft positions into a live, animated radar scope inside Dashboard Studio — a rotating phosphor sweep, range rings, centre cross-hair, per-aircraft callsign labels and heading vectors. It&amp;#x27;s a striking way to present ADS-B / flight-tracking data, geospatial point movement, or any &amp;quot;things on a scope&amp;quot; dataset.
+
+The data contract is simple: **one row per aircraft**, with fields `hex`, `callsign`, `lat`, `lon`, `altitude_ft`, `heading`, `speed_kts`. Drive it from a live ADS-B feed (it pairs naturally with the companion **TA-airspace-watch** modular input that polls a tar1090/dump1090 receiver), from historical flight data, or from any search that produces those columns.
+
+Standard `studio_visualization` custom viz, theme-aware, dependency-free.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/133f93f0-ebf9-11f1-a831-ce4d42b94eed.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
+      <pubDate>Sun, 29 Nov 2026 13:31:16 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8813/#v1.0.8+a335c6b</guid>
+    </item>
+    <item>
+      <title>Custom Viz - HTML Renderer - v1.1.0+db70a7f [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/8815/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/viz-html-renderer/releases/tag/v1.1.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Render arbitrary HTML inside a Dashboard Studio panel. Supports `{{field}}` interpolation from search results, theme-aware CSS variables, inline SVG, and optional (off-by-default) script execution. Ideal for branded headers, status badges, rich tables, callouts and bespoke layouts Studio can&amp;#x27;t otherwise produce.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Dashboard Studio&amp;#x27;s markdown panel is deliberately limited — no styled spans, no inline SVG, no data-driven HTML. **HTML Renderer** fills that gap with a custom visualization that renders a HTML template you control, optionally populated from your search results.
+
+Use it for branded dashboard headers, &amp;quot;● LIVE&amp;quot; status badges, colour-coded callouts, custom legends, KPI ribbons, inline SVG diagrams/floor-plans, and any rich layout the native panels can&amp;#x27;t express. Values from the primary data source can be injected with simple `{{field}}` placeholders, so the HTML can reflect live search results (e.g. `Last update: {{latest_time}}`).
+
+The renderer is **theme-aware** — it exposes Splunk&amp;#x27;s CSS variables so your markup automatically matches light/dark dashboards. Script execution is **disabled by default** and only enabled via an explicit, clearly-labelled &amp;quot;Allow Scripts (DANGEROUS)&amp;quot; option, so the default behaviour is safe static HTML.
+
+Standard `studio_visualization` custom viz, dependency-free.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/e8074ada-ebf7-11f1-8a74-f25840353028.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
+      <pubDate>Sun, 29 Nov 2026 13:22:55 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8815/#v1.1.0+db70a7f</guid>
+    </item>
+    <item>
+      <title>Octopus Energy app for Splunk - v1.2.0+74817e2 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7340/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-octopusenergy/releases/tag/v1.2.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Import your Octopus Mini live usage, Intelligent tariff charge times/slots, collect your Gas/Electricity meter readings or pull in the latest Octopus Agile tariff day-ahead prices! This app will cover all your Octopus Energy data needs and give you an insight into your energy usage and help you make decisions from your data.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/39d58848-ebf5-11f1-a274-264289aeb1f7.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
+      <pubDate>Sun, 29 Nov 2026 13:05:30 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7340/#v1.2.0+74817e2</guid>
+    </item>
+    <item>
+      <title>Data Dictionary app for Splunk - v1.2.0+2b5b1cd [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/9255/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/splunk-data-dictionary/releases/tag/v1.2.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Data Dictionary catalogs your Splunk indexes and sourcetypes and attaches governance metadata to them.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Catalogs your Splunk indexes and sourcetypes with governance metadata (data owner, PII status, export classification, security owner) and exposes it to AI agents as MCP tools.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
+      <pubDate>Sun, 29 Nov 2026 12:31:49 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/9255/#v1.2.0+2b5b1cd</guid>
+    </item>
+    <item>
+      <title>Unifi Cloud Add-on for Splunk - v1.3.0+4c5f612 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7494/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-unifi-cloud/releases/tag/v1.3.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Collect Unifi cloud data directly into Splunk!
+Unifi Cloud API is in Beta and currently supports:
+* Devices
+* Hosts
+* Sites&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/d586a274-ebe4-11f1-8d40-0605abf0953b.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
+      <pubDate>Sun, 29 Nov 2026 11:07:24 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7494/#v1.3.0+4c5f612</guid>
+    </item>
+    <item>
+      <title>UK Open Data inputs - v1.2.0+ce1d2a5 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/8812/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-uk-open-data/releases/tag/v1.2.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Modular inputs for open UK datasets, with a configuration UI. Ingests UK Carbon Intensity (api.carbonintensity.org.uk — half-hourly national intensity + generation mix) and NHS England monthly A&amp;amp;E attendance statistics. No API key. Idempotent, checkpoint-based, safe to run on any interval.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;**UK Open Data** is a UCC-framework built add-on that brings two well-known open UK datasets into Splunk with no API key and no external dependencies beyond outbound HTTPS.
+
+
+**Carbon Intensity** — polls the National Grid ESO Carbon Intensity API (`api.carbonintensity.org.uk`) and indexes, per half-hourly settlement period, the national forecast/actual gCO₂/kWh and intensity band (`carbonintensity:national`) plus the generation mix by fuel type (`carbonintensity:generation`). Ideal for carbon-aware scheduling, ESG dashboards and &amp;quot;greenest time to run&amp;quot; decisions.
+
+
+**NHS A&amp;amp;E (monthly)** — scans the NHS England &amp;quot;A&amp;amp;E Attendances and Emergency Admissions&amp;quot; pages, downloads each monthly CSV you haven&amp;#x27;t already loaded, and indexes one event per provider plus a national TOTAL row (`nhs:ae:monthly`) — type 1/2/other attendances, 4-hour performance and over-4hr counts. Great for healthcare performance and public-sector analytics.
+
+
+Both inputs are **idempotent**: they checkpoint what they&amp;#x27;ve already indexed, so they&amp;#x27;re safe to run on any interval without creating duplicates. Carbon re-emits only un-settled recent periods until their actual value lands; NHS only loads months it hasn&amp;#x27;t seen.
+
+
+Built with the Splunk UCC framework — full configuration UI, per-input index/interval settings, and standard logging.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/efed8ab8-ebe1-11f1-8d40-0605abf0953b.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
+      <pubDate>Sun, 29 Nov 2026 10:46:55 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8812/#v1.2.0+ce1d2a5</guid>
+    </item>
+    <item>
+      <title>Stock market data collector - v1.2.0+2f9e7d4 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7706/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-stocks/releases/tag/v1.2.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Pull data into Splunk using AlphaVantage, Tiingo or Vanguard for your desired stocks, commodities and crypto.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
+      <pubDate>Sun, 29 Nov 2026 10:23:34 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7706/#v1.2.0+2f9e7d4</guid>
+    </item>
+    <item>
+      <title>NextDNS API Collector for Splunk - v1.3.0+29261d5 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7537/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-nextdns-api/releases/tag/v1.3.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Collect stats and even per-request logs from your NextDNS account using the NextDNS API!
+Grab your API key from https://my.nextdns.io/account to get started.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/6c20736e-ebda-11f1-bb11-026b2d3da2a9.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
+      <pubDate>Sun, 29 Nov 2026 09:53:36 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7537/#v1.3.0+29261d5</guid>
+    </item>
+    <item>
+      <title>Chart Screenshot alert action - v1.2.0+b413ba7 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/8817/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/viz-alert-snapshot/releases/tag/v1.2.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Send rich notifications containing screenshots of your visualisations&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Turn a Splunk alert&amp;#x27;s results into a real Splunk visualization image and deliver it where your team actually looks, with email, Telegram, Slack and Teams notifications - rendered server-side with Splunk&amp;#x27;s own bundled headless Chromium. No external browser, no bundled binary.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
+      <pubDate>Sun, 29 Nov 2026 09:41:07 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8817/#v1.2.0+b413ba7</guid>
+    </item>
+    <item>
+      <title>AirSpace Watch TA (tar1090 / dump1090) - v1.1.0+83c3a13 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/9301/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-airspace-watch/releases/tag/v1.1.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Splunk modular input that polls a local tar1090 / dump1090-fa receiver and emits one Splunk event per aircraft on every poll cycle. It is the production data source for our AirspaceWatch dashboard but could be used for a variety of logging/monitoring of Air traffic with an external ADS-B device &amp;amp; tar1090 and/or Vessel traffic if integrated with AIS.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Splunk modular input that polls a local tar1090 / dump1090-fa receiver and emits one Splunk event per aircraft on every poll cycle. It is the production data source for our AirspaceWatch dashboard but could be used for a variety of logging/monitoring of Air traffic with an external ADS-B device &amp;amp; tar1090 and/or Vessel traffic if integrated with AIS.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
+      <pubDate>Sun, 29 Nov 2026 09:34:40 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/9301/#v1.1.0+83c3a13</guid>
+    </item>
+    <item>
+      <title>AWS Trusted Advisor Aggregator - v1.3.0+408d255 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/4207/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-aws-trusted-advisor/releases/tag/v1.3.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This app allows you to configure AWS Trusted Advisor reporting directly into Splunk.
+AWS Trusted Advisor help you reduce cost, increase performance, and improve security by optimising your AWS environment and is included in Business and Enterprise support packages.
+Using this app you can configure a number of AWS accounts with ease and a pre-build dashboard displays your Trusted Advisor recommendations in one place, for all accounts, with the option of breaking down per account. 
+
+More information and documentation can be found at: https://github.com/livehybrid/TA-aws-trusted-advisor
+
+AWS accounts can be configured using AWS Access/Secret keys or can be left blank to use the instance profile if running on AWS, along with an option to AssumeRole to a relevant role with permissions. This easily allows your Splunk instance to assume a role in other accounts for the purpose of data collection relating to AWS Trusted Advisor. 
+
+Credit to Hurricane Labs who built the foundations to this app which included data collection and dashboard.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/31f1920e-ebd5-11f1-8d40-0605abf0953b.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
+      <pubDate>Sun, 29 Nov 2026 09:15:27 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/4207/#v1.3.0+408d255</guid>
+    </item>
     <item>
       <title>SPL Library - v4.3.2 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/8837/</link>
@@ -50,44 +330,6 @@ Made minor changes.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Adam Liquorish</dc:creator>
       <pubDate>Sun, 29 Nov 2026 03:39:53 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/9168/#v1.25.2</guid>
-    </item>
-    <item>
-      <title>Threat Hunting Essentials - v1.3.188 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7633/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits, etc.
-
-It is a must-have app, which hunts for presence of advanced persistent threats (APTs), threat actors, state-sponsored attackers, malware, and exploits in your organization&amp;#x27;s assets. All detected malware, exploits, and threat actors are mapped to the MITRE ATT&amp;amp;CK framework, providing deep insight into potential risks.
-
-Threat Hunting Essentials detects a wide range of malware tools used by threat actors, including:
-
-1. Backdoor.
-2. Worms.
-3. Ransomware.
-4. Bots.
-5. Trojan horses.
-6. Keyloggers.
-7. Rootkits.
-8. Spyware.
-9. Fileless malware.
-10. Cryptojacking.
-11. Wiper malware.
-12. Adware.
-14. Viruses
-15. P2P-Worm
-16. Internet Worms
-17. Net-worm
-18. Clickjacking
-19. Cryptominer
-20. Fileless malware
-
-You can easily configure the scan interval in the app’s settings. The real-time scan feature continuously monitors for threats in near real-time, as allowed by Splunk.
-
-Information Use: Your email address is used to improve detection logic based on your feedback. Additionally, we may notify you about app upgrades, updates, or changes to features, user agreements, or the privacy policy.
-
-For Premium Version - Contact sales https://www.avertpoint.com/contactus.html&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/0f9149ae-eb1f-11f1-a539-061bfc140162.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Cyber Essentials Avertpoint</dc:creator>
-      <pubDate>Sat, 28 Nov 2026 15:18:51 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7633/#v1.3.188</guid>
     </item>
     <item>
       <title>Technical Add-On for NetAsq Firewalls - v1.0.3 [Version Update]</title>
@@ -280,95 +522,6 @@ This version exists to be installed within Splunk Cloud instances&lt;/p&gt;&lt;i
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Gareth Anderson</dc:creator>
       <pubDate>Fri, 27 Nov 2026 03:01:52 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/5061/#v1.0.0</guid>
-    </item>
-    <item>
-      <title>Data Dictionary app for Splunk - v1.1.6+aa9eb3f [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/9255/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/splunk-data-dictionary/releases/tag/v1.1.6&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Data Dictionary catalogs your Splunk indexes and sourcetypes and attaches governance metadata to them.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Catalogs your Splunk indexes and sourcetypes with governance metadata (data owner, PII status, export classification, security owner) and exposes it to AI agents as MCP tools.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
-      <pubDate>Thu, 26 Nov 2026 19:17:59 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/9255/#v1.1.6+aa9eb3f</guid>
-    </item>
-    <item>
-      <title>AirSpace Watch TA (tar1090 / dump1090) - v1.0.4+0b569b9 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/9301/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-airspace-watch/releases/tag/v1.0.4&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Splunk modular input that polls a local tar1090 / dump1090-fa receiver and emits one Splunk event per aircraft on every poll cycle. It is the production data source for our AirspaceWatch dashboard but could be used for a variety of logging/monitoring of Air traffic with an external ADS-B device &amp;amp; tar1090 and/or Vessel traffic if integrated with AIS.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Splunk modular input that polls a local tar1090 / dump1090-fa receiver and emits one Splunk event per aircraft on every poll cycle. It is the production data source for our AirspaceWatch dashboard but could be used for a variety of logging/monitoring of Air traffic with an external ADS-B device &amp;amp; tar1090 and/or Vessel traffic if integrated with AIS.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
-      <pubDate>Thu, 26 Nov 2026 19:12:31 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/9301/#v1.0.4+0b569b9</guid>
-    </item>
-    <item>
-      <title>Stock market data collector - v1.1.0+c255b15 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7706/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-stocks/releases/tag/v1.1.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Pull data into Splunk using AlphaVantage, Tiingo or Vanguard for your desired stocks, commodities and crypto.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
-      <pubDate>Thu, 26 Nov 2026 19:07:22 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7706/#v1.1.0+c255b15</guid>
-    </item>
-    <item>
-      <title>NextDNS API Collector for Splunk - v1.2.0+6e0f3ff [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7537/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-nextdns-api/releases/tag/v1.2.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Collect stats and even per-request logs from your NextDNS account using the NextDNS API!
-Grab your API key from https://my.nextdns.io/account to get started.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/2677ea56-e9cb-11f1-98c5-d26edefc8050.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
-      <pubDate>Thu, 26 Nov 2026 18:59:07 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7537/#v1.2.0+6e0f3ff</guid>
-    </item>
-    <item>
-      <title>Unifi Cloud Add-on for Splunk - v1.2.0+fa48791 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7494/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-unifi-cloud/releases/tag/v1.2.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Collect Unifi cloud data directly into Splunk!
-Unifi Cloud API is in Beta and currently supports:
-* Devices
-* Hosts
-* Sites&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/58a47c3e-e9ca-11f1-b90f-e2ef4ea1daf2.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
-      <pubDate>Thu, 26 Nov 2026 18:52:45 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7494/#v1.2.0+fa48791</guid>
-    </item>
-    <item>
-      <title>UK Open Data inputs - v1.1.0+5362550 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/8812/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-uk-open-data/releases/tag/v1.1.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Modular inputs for open UK datasets, with a configuration UI. Ingests UK Carbon Intensity (api.carbonintensity.org.uk — half-hourly national intensity + generation mix) and NHS England monthly A&amp;amp;E attendance statistics. No API key. Idempotent, checkpoint-based, safe to run on any interval.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;**UK Open Data** is a UCC-framework built add-on that brings two well-known open UK datasets into Splunk with no API key and no external dependencies beyond outbound HTTPS.
-
-
-**Carbon Intensity** — polls the National Grid ESO Carbon Intensity API (`api.carbonintensity.org.uk`) and indexes, per half-hourly settlement period, the national forecast/actual gCO₂/kWh and intensity band (`carbonintensity:national`) plus the generation mix by fuel type (`carbonintensity:generation`). Ideal for carbon-aware scheduling, ESG dashboards and &amp;quot;greenest time to run&amp;quot; decisions.
-
-
-**NHS A&amp;amp;E (monthly)** — scans the NHS England &amp;quot;A&amp;amp;E Attendances and Emergency Admissions&amp;quot; pages, downloads each monthly CSV you haven&amp;#x27;t already loaded, and indexes one event per provider plus a national TOTAL row (`nhs:ae:monthly`) — type 1/2/other attendances, 4-hour performance and over-4hr counts. Great for healthcare performance and public-sector analytics.
-
-
-Both inputs are **idempotent**: they checkpoint what they&amp;#x27;ve already indexed, so they&amp;#x27;re safe to run on any interval without creating duplicates. Carbon re-emits only un-settled recent periods until their actual value lands; NHS only loads months it hasn&amp;#x27;t seen.
-
-
-Built with the Splunk UCC framework — full configuration UI, per-input index/interval settings, and standard logging.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/88c86124-e9c9-11f1-97db-c63f83d8e3a6.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
-      <pubDate>Thu, 26 Nov 2026 18:46:56 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8812/#v1.1.0+5362550</guid>
-    </item>
-    <item>
-      <title>Chart Screenshot alert action - v1.1.4+e9caab9 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/8817/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/viz-alert-snapshot/releases/tag/v1.1.4&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Send rich notifications containing screenshots of your visualisations&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Turn a Splunk alert&amp;#x27;s results into a real Splunk visualization image and deliver it where your team actually looks, with email, Telegram, Slack and Teams notifications - rendered server-side with Splunk&amp;#x27;s own bundled headless Chromium. No external browser, no bundled binary.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
-      <pubDate>Thu, 26 Nov 2026 18:18:19 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8817/#v1.1.4+e9caab9</guid>
-    </item>
-    <item>
-      <title>AWS Trusted Advisor Aggregator - v1.2.4+afb7619 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/4207/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-aws-trusted-advisor/releases/tag/v1.2.4&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This app allows you to configure AWS Trusted Advisor reporting directly into Splunk.
-AWS Trusted Advisor help you reduce cost, increase performance, and improve security by optimising your AWS environment and is included in Business and Enterprise support packages.
-Using this app you can configure a number of AWS accounts with ease and a pre-build dashboard displays your Trusted Advisor recommendations in one place, for all accounts, with the option of breaking down per account. 
-
-More information and documentation can be found at: https://github.com/livehybrid/TA-aws-trusted-advisor
-
-AWS accounts can be configured using AWS Access/Secret keys or can be left blank to use the instance profile if running on AWS, along with an option to AssumeRole to a relevant role with permissions. This easily allows your Splunk instance to assume a role in other accounts for the purpose of data collection relating to AWS Trusted Advisor. 
-
-Credit to Hurricane Labs who built the foundations to this app which included data collection and dashboard.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/ec4e02a4-e9c3-11f1-97db-c63f83d8e3a6.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
-      <pubDate>Thu, 26 Nov 2026 18:06:46 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/4207/#v1.2.4+afb7619</guid>
     </item>
     <item>
       <title>Cyware Intel Exchange - v4.0.5 [Version Update]</title>
@@ -1399,22 +1552,6 @@ Independent project, not affiliated with or endorsed by Cisco. Cisco and Cisco S
       <guid>https://splunkbase.splunk.com/app/10276/#v1.0.1</guid>
     </item>
     <item>
-      <title>Custom Viz - Realtime Clock - v1.0.9+f515fa2 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/8816/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/viz-realtime-clock/releases/tag/v1.0.9&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Two animated clock visualizations for Splunk Dashboard Studio: a smooth **analog** clock face (with optional digital readout) and a seven-segment **digital** LCD clock. Timezone-aware, themable colours, optional phosphor glow. No data required — drop one on any dashboard for a live, always-current clock.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Dashboard Studio has no built-in clock, yet operations walls, NOC status boards, world-clock panels and &amp;quot;as of now&amp;quot; headers all want a live, ticking time display. **Realtime Clock** adds two purpose-built custom visualizations that render the current time entirely client-side at 60fps — no streaming data, no scheduled searches, no backend.
-
-**Analog Clock** — a smooth analog face with sweeping hands, tick marks, an optional digital readout and day/date line, and a configurable phosphor glow. Hand, second-hand and tick colours are all configurable.
-
-**Digital Clock** — a seven-segment LCD-style display with a blinking colon, 12/24-hour modes, optional seconds, a date line, ghost (unlit) segments for an authentic LCD look, and a phosphor glow.
-
-Both support **local time, UTC, or any IANA timezone** (e.g. `Europe/London`, `America/New_York`, `Asia/Tokyo`), so a single dashboard can show a row of world clocks. Because the time is computed in the browser, the clocks stay accurate to the second regardless of search refresh intervals.
-
-Built as standard `studio_visualization` custom viz, themable to light/dark, and dependency-free.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/10dfe5ea-e840-11f1-ac61-e2367d5af1d9.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
-      <pubDate>Tue, 24 Nov 2026 19:49:32 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8816/#v1.0.9+f515fa2</guid>
-    </item>
-    <item>
       <title>FMC Syslog and Audit Log Add-on for Cisco Secure Firewall - v1.0.1 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/10306/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* SSH logins to the FMC (`sshd` in `cisco:fmc:syslog`) are now mapped to Authentication. Only the `Failed …` and `Accepted …` lines are mapped, one event per try, with user, src, src_port, authentication_method and reason.
@@ -1551,217 +1688,6 @@ GravityZone delivers multiple layers of security for endpoints and for Microsoft
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Alexandru Gurita</dc:creator>
       <pubDate>Tue, 24 Nov 2026 15:01:47 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/7661/#v1.0.3</guid>
-    </item>
-    <item>
-      <title>TA-airtable-auditlogs - v1.0.1 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/9522/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;1.0.1
-
-\- Declares supported Python versions (3.9, 3.13) via python.required, for compatibility with Splunk 10.2+ and Splunk Cloud Platform.
-
-\- No functional changes to data collection, field extraction or configuration.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects Airtable enterprise audit log events (admin, security, and collaboration activity) via the Airtable Web API and indexes them into Splunk with CIM-friendly field mapping. Fills the gap where no Airtable audit add-on previously existed on Splunkbase.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;TA-airtable-auditlogs collects enterprise audit log events from Airtable&amp;#x27;s Web API and indexes them into Splunk, filling a gap where no official or community add-on previously existed for Airtable audit data.
-
-The add-on runs as a Python 3 modular input on a Splunk Heavy Forwarder. It authenticates to Airtable using a Personal Access Token (PAT) stored securely in Splunk&amp;#x27;s encrypted credential store (storage/passwords), and polls the Airtable Enterprise Audit Log API on a configurable interval.
-
-Collected events cover administrative, security, and collaboration activity across your Airtable enterprise account, including base and workspace collaboration, user and group management, role changes, sharing and permission changes, OAuth and personal access token activity, enterprise settings and license changes, workflow and automation activity, and managed app / AI feature usage.
-
-High-volume, low-security-value event types (such as routine view and login events) are excluded server-side by default before they reach your index, helping control license usage without losing audit-relevant activity. Event category filtering and exclusions are fully configurable per input.
-
-Events are indexed with sourcetype airtable:auditlog and mapped toward Splunk CIM-friendly fields, making the data easier to correlate with other audit and identity sources already in your environment. The add-on supports pagination and configurable page size / max-pages-per-run to control API load and indexing volume per polling cycle.
-
-This add-on is intended for Splunk admins and security teams who use Airtable as part of their enterprise workflow and need visibility into administrative and security-relevant activity for compliance, insider-risk monitoring, or general operational audit purposes.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/ace6aca8-e804-11f1-877d-2e3e77a563a0.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Sumit Pandey</dc:creator>
-      <pubDate>Tue, 24 Nov 2026 12:52:42 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/9522/#v1.0.1</guid>
-    </item>
-    <item>
-      <title>ipgeolocation.io App for Splunk - v4.2.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7421/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;## New
-
-- **Security Overview dashboard**: logins and outbound connections from risky IPs (Tor, VPN, proxies, high threat score, known attackers), with counts, charts, a map and tables.
-- **4 security searches**, shipped unscheduled: Login From Anonymizer, Login From High Threat IP, Connections To Risky IPs, Account Logins From Several Countries. Set the macros `ipgeolocation_auth_events` and `ipgeolocation_network_events` to your data (default: CIM tags on all indexes), then turn on the schedule.
-- `ipsecurity` and `ipsecuritybatch` now work with the database (MMDB) method.
-- Databases: the app reads IP Security v4 fields (bot, corporate gateway, proxy activity) and the Residential Proxy v2
-  provider list.
-- API method: 11 more security fields: proxy activity (days seen in 7 and 30 days, provider count), bot and corporate gateway.
-- IPGeolocation dashboard: the Security panel shows the new fields.
-
-## Security fixes
-
-- Database refresh (Force Refresh page and `refreshsinglemmdb`) now needs the admin role and accepts only known
-  database names.
-- API and database keys no longer appear in log files.
-- The app reads only its own stored keys.
-- Removed the unused download endpoint and the copy of databases between search heads. The Bearer Token is no longer
-  used.
-
-## Bug fixes
-
-- With several databases enabled, lookups now return the data of all of them. Before, one database could replace or
-  hide another's fields (for example, Hosting hid IP Security data).
-- The City, Company, ASN, Abuse &amp; Security database now returns security data.
-- An IP without data no longer empties the fields of the results after it.
-- An input field named `ip` is kept for IPs that are in no database.
-- No more &quot;Something went wrong&quot; warning for IPs that are in no database.
-- The proxy setting is now used for every request, including proxy type `http`.
-- Database refresh no longer deletes `db-ip-city.mmdb`, and download cleanup removes only that database's own files.
-- Setup page: enabled databases now show as &quot;Yes&quot;. Before, they showed as &quot;No&quot; and pressing Submit switched them off.
-- Browsers load the new setup page right after an upgrade.
-- `ipsecurity` on the Free API plan now passes events through with a message instead of dropping them.
-- IPGeolocation dashboard: panels always match the IP you looked up, and the cloud provider name and the proxy/VPN
-  confidence, last seen and provider fields now show.
-
-## Removed from the setup page
-
-- &quot;Download MMDB on each Search Head&quot;, &quot;Bearer Token&quot; and &quot;API URL&quot;. Saved values are kept but no longer used.
-
-## Good to know
-
-- API method: data follows the plan selected on the setup page, not the key. Select the plan that matches your key.
-- IP Security data needs a Paid API plan or an enabled IP Security database. On the Free API plan, the Security
-  Overview dashboard counts every IP under &quot;No security data&quot;.
-- Choosing **REST API** on the setup page and pressing Submit switches off all database settings and their scheduled
-  downloads (same as 4.1.0). Database files and keys are kept; enable your databases again when you switch back to
-  **MMDB**.
-- Some databases save to the same file name, so enabling both of a pair makes their downloads overwrite each other.
-  Enable only one of each pair: Standard or Advanced IP to Location; IP to ASN or ASN Extended; Standard City &amp; ISP or
-  Security, Location &amp; ISP; and only one of the settings that include IP Security.
-
-## Upgrade
-
-Install 4.2.0 over 4.0.0 or 4.1.0 (Apps &gt; Manage Apps &gt; Install app from file, tick &quot;Upgrade app&quot;), then restart
-Splunk. Settings, stored keys, databases and schedules are kept.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The ipgeolocation.io App for Splunk integrates ipgeolocation.io&amp;#x27;s API &amp;amp; Database products into Splunk. This app adds 4 commands to the Splunk:
-- `ipgeolocation`
-- `ipgeolocationbatch`
-- `ipsecurity`
-- `ipsecuritybatch`
-
-The above commands lookup IP to location, hostname, network, autonomous system (AS), security, and timezone information from ipgeolocation.io API or database as configured.
-
-You need to sign up at app.ipgeolocation.io/signup and buy an API or a Database subscription to use ipgeolocation.io App for Splunk.
-
-ipgeolocation.io is one of the most accurate IP to location service available online. We prioritize accuracy for both paid and free plans, never downgrading data quality. With the following IP address databases available, users can get all their IP address data in one place.
-
-- Standard: IP to Country
-- Standard: IP to City
-- Standard: IP to ISP
-- Standard: IP to City &amp;amp; ISP
-- Advance: IP to City
-- Advance: IP Abuse Contact
-- Advance: IP to ASN
-- Advance: IP to ASN (Extended)
-- Advance: IP to Company
-- Advance: IP WHOIS
-- Advance: IP to Company &amp;amp; ASN
-- Advance: IP to City, Company &amp;amp; ASN
-- Advance: IP to City, Company, ASN &amp;amp; Abuse Contact
-- Advance: IP To City, Company, ASN, Abuse and Security
-- Security Pro: IP Security
-- Security Pro: IP Residential Proxy
-- Security Pro: IP Hosting Provider
-- Security Pro: IP to City &amp;amp; Security
-- Security Pro: IP to City, ISP &amp;amp; Security
-
-If you’d like to test ipgeolocation.io’s data, subscribe to a free or paid API or Database plan. All you have to do is create an account at ipgeolocation.io, get the subscription API key from dashboard, configure this app to use your subscription, and start using accurate IP data.
-
-We update all our Databases on daily &amp;amp; weekly basis (https://ipgeolocation.io/db-pricing.html) &amp;amp; API datasets on daily basis to ensure the best accuracy for all plans. ipgeolocation.io also offers Enterprise plans with unique customization and usage limits.
-
-ipgeolocation.io’s users deliver reliable use cases, including:
-
-- Threat detection &amp;amp; intelligence
-- Critical infrastructure security
-- Security compliance &amp;amp; risk management
-- Accurate location detection
-- Utilities
-- And many more
-
-Learn more here: https://ipgeolocation.io/pricing.html&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/5a51d988-e802-11f1-ac61-e2367d5af1d9.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Usman Liaqat</dc:creator>
-      <pubDate>Tue, 24 Nov 2026 12:36:03 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7421/#v4.2.0</guid>
-    </item>
-    <item>
-      <title>Splunk Add-on for Microsoft Office 365 - v6.1.2 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/4055/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Splunk Add-on for Microsoft Office 365 allows a Splunk software administrator to pull service status, service messages, and management activity logs from the Office 365 Management API. You can collect:
-
-* Audit logs for Azure Active Directory, Sharepoint Online, and Exchange Online, supported by the Office 365 Management API. 
-* Historical and current service status, and service messages for the corresponding Microsoft Office 365 Management API.
-* Data Loss Prevention on Microsoft Office 365 Management API.
-
-After the Splunk platform indexes the events, you can then directly analyze the data or use it as a contextual data feed to correlate with other data in the Splunk platform&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/27f94c6e-e7f8-11f1-91a2-32e59645a81b.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
-      <pubDate>Tue, 24 Nov 2026 12:23:52 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/4055/#v6.1.2</guid>
-    </item>
-    <item>
-      <title>Cisco Cyber Vision Splunk Add On - v2.2.3 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/5748/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Cyber Vision Splunk Add On provides the ability for organizations to pull information from Cisco Cyber Vision leveraging it&amp;#x27;s RESTful API Interface. Leveraging the Add On, organizations can configure and pull device information, sensor information, vulnerabilities, activities, flows, and events from Cyber Vision to be leveraged with the Cyber Vision Splunk App.  The Add On also formats the data for use with other Add Ons, including the Splunk OT Security Add On.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/82f744a6-e7e7-11f1-bdbb-26e7570dc0e4.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Cyber Vision</dc:creator>
-      <pubDate>Tue, 24 Nov 2026 10:11:33 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/5748/#v2.2.3</guid>
-    </item>
-    <item>
-      <title>Slack Add-on for Splunk - v3.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/4986/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Add support for python 3.13&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This add-on is designed to provide comprehensive data collection and field extraction for Slack Enterprise Grid Organization Audit Logs.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/f0e6f896-e7d1-11f1-ba7b-8e71e53cca11.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk Field Solutions</dc:creator>
-      <pubDate>Tue, 24 Nov 2026 06:44:10 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/4986/#v3.1.0</guid>
-    </item>
-    <item>
-      <title>Webex Add-on for Splunk - v1.6.1 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/8365/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Bumped the \`httplib2\` from 0.22.0 to the latest safe version&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;The Webex Add-on for Splunk collects data from Cisco Webex via its REST APIs and indexes it in Splunk.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Webex Add-on for Splunk collects data from Cisco Webex via its REST APIs and indexes it in Splunk. Inputs include Meeting Qualities, Meeting Summary Reports, Scheduled Meetings, Detailed Call History, Admin Audit Events, Security Audit Events, Contact Center Search, and a configurable Generic endpoint — giving administrators visibility into meeting quality, usage, and security activity for IT operations and compliance.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/2ee3c356-e7c1-11f1-909a-9a1cd4626359.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk Field Solutions</dc:creator>
-      <pubDate>Tue, 24 Nov 2026 04:45:19 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8365/#v1.6.1</guid>
-    </item>
-    <item>
-      <title>Aviatrix Add-on for Splunk - v2.2.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/8517/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;- New: aviatrix:tunnel:status parsing (gateway, peer, cloud/region, up/down) and event types.
-- L4/L7: policy_mode (enforced/monitor), session_phase, l7_event_class (verdict, inline IPS drop, IDS alert/timeout, TLS check, SYN timeout), signature_id; L7 transport lowercased.
-- IDS: MITRE ATT&amp;CK tactic/technique fields from ET metadata, app, tls_sni.
-- Fix: FQDN deny-rule (blacklist) matches were action=allowed; now blocked via drop_reason.
-- Connector %{...} placeholders nulled in gateway stats, L4 and audit fields; audit dvc recovered from syslog; AVXERR error_code/error_message extracted.
-- Deprecated: legacy FQDN egress logs (aviatrix:firewall:fqdn). Still parsed and CIM-tagged via aviatrix_fqdn, removed from the combined firewall event types. Removal planned for 3.0.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Field extractions, lookups and CIM mapping for Aviatrix Distributed Cloud Firewall, IDS, gateway, tunnel, controller audit and User VPN logs sent to Splunk HEC by the Aviatrix SIEM connector.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Aviatrix Add-on for Splunk normalizes Aviatrix logs for search, Enterprise Security and the Aviatrix Security app.
-
-- CIM Network Traffic (DCF L4 and L7), Intrusion Detection (Suricata), Change (controller audit), Performance (gateways), Network Sessions and Authentication (User VPN).
-- Traffic outcome normalization, including monitor-mode denies (action=allowed, action_cim=blocked, policy_mode=monitor).
-- Suricata EVE support (nested or flattened) with MITRE ATT&amp;amp;CK fields from rule metadata.
-- Cleans up connector placeholders and parses fields the connector drops (rates with units, FQDN drop reasons, controller error codes).
-
-Search-time only; install on search heads (and indexers/heavy forwarders in distributed deployments).&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/d7431e56-e7a4-11f1-bbbb-66605a6fdc49.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Chris McHenry</dc:creator>
-      <pubDate>Tue, 24 Nov 2026 02:08:27 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8517/#v2.2.0</guid>
-    </item>
-    <item>
-      <title>Aviatrix Security - v2.2.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/8515/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;- All seven dashboards rebuilt in Dashboard Studio: responsive grid layout that fills the screen, one dark design system, consistent outcome and severity colors. Requires Splunk 9.0+; tested on 9.4 and 10.6.
-- New &quot;Would block&quot; outcome: denies from monitor-mode rules shown separately from enforced blocks to expose policy rollout gaps.
-- Security Overview: KPI tiles with sparklines and a Notable activity table (scans/sweeps, internet ingress allowed by the DCF default rule, monitor-mode egress, IDS/IPS threats, logging/identity/policy changes, multi-country VPN logins, large VPN transfers, tunnels down).
-- Traffic Analysis: network-to-service-to-outcome flow, scan and sweep suspects. Threat Detection: Suricata plus L7 inline IPS, MITRE ATT&amp;CK tactics, affected hosts and external peers.
-- L7, Gateway Health (silent gateways, ENA allowance, tunnels), Audit Trail (security-relevant changes, AVXERR errors) and VPN (unusual sessions) expanded.
-- New Aviatrix_Traffic data model for fast long time ranges: enable its acceleration in Settings &gt; Data models (ships off).
-- Focused on Distributed Cloud Firewall: legacy FQDN egress events are deprecated and no longer shown.
-- Pair with Aviatrix Add-on for Splunk 2.2.0.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;SOC dashboards for Aviatrix Distributed Cloud Firewall: traffic outcomes (including &amp;quot;would block&amp;quot; monitor-mode denies), ranked notable detections, IDS/IPS threats with MITRE ATT&amp;amp;CK, L7 policy, gateway health, controller audit and User VPN. Built in Dashboard Studio for Splunk 9.0+ and 10.x.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Security analytics for Aviatrix Distributed Cloud Firewall (DCF), built for SOC and SIEM teams. Seven Dashboard Studio dashboards turn DCF, IDS, gateway, controller and User VPN logs into triage-ready views.
-
-Highlights:
-- Security Overview with a ranked Notable activity table: port scans and host sweeps, internet ingress allowed only by the DCF default rule, egress allowed only by monitor mode, IDS/IPS threats, logging/identity/policy changes on the controller, multi-country VPN logins, large VPN transfers and tunnels down.
-- A &amp;quot;Would block&amp;quot; outcome everywhere: denies from monitor-mode rules are shown apart from enforced blocks, so policy rollout gaps are visible before you enforce.
-- Threat Detection combining Suricata IDS with DCF L7 inline IPS, pivoted on the affected workload and the external peer, with MITRE ATT&amp;amp;CK tactics.
-- Fast over long time ranges: the bundled Aviatrix_Traffic data model serves the firewall panels through tstats (turn on its acceleration).
-- Responsive layout that fills the screen on Splunk 9.4 and Splunk 10.
-
-Requires the Aviatrix Add-on for Splunk (TA-aviatrix) 2.2.0 or later.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/e9294d2a-e7a4-11f1-909a-9a1cd4626359.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Chris McHenry</dc:creator>
-      <pubDate>Tue, 24 Nov 2026 02:07:21 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8515/#v2.2.0</guid>
     </item>
   </channel>
 </rss>
