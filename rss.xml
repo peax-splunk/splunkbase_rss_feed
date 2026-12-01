@@ -6,7 +6,51 @@
     <description>a list of Newly/updated Splunk apps</description>
     <atom:link href="https://peax-splunk.github.io/splunkbase_rss_feed/rss.xml" rel="self"/>
     <language>en-us</language>
-    <lastBuildDate>Mon, 30 Nov 2026 17:51:56 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 08:10:03 +0000</lastBuildDate>
+    <item>
+      <title>Rsyslog Insight (Statistics and Debugging) - v2.0.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/6407/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- rebuilt: new pages show lost events, queues and outputs per host; the debug log is read without the Perl script
+
+\- New pages: Health (one row per host with events in, forwarded and lost, queue fill, suspended outputs and restarts), Queues, Outputs, Inputs and resources, Sent and arrived, Troubleshooting and Explorer, plus a Search menu that starts from the app's macros. Five alerts ship turned off.
+
+\- Charts now show changes per time step, counted across restarts; 1.0.5 drew running totals that fell back to zero at every restart.
+
+\- The debug log is read live, without the Perl script of 1.0.5: the app adds date and hour to rsyslog's time stamps and keeps only the useful lines. 1.0.5 knew only the old wording and dropped most useful lines of a current rsyslog's debug log; the filter now knows rsyslog 8.24 to 8.2608.
+
+\- The return codes are rebuilt from rsyslog's source (321 codes). Queue limits are read from the debug log into a KV store table, which an app upgrade keeps.
+
+\- Older rsyslog versions without per-target counters (before 8.2504) get the forwarded count from the output's queue.
+
+\- Upgrading: install over 1.0.5 on search heads and indexers. If you set your index in rsyslog_index_and_sourcetype, set it also in rsyslog_insight_stats, rsyslog_insight_debug and rsyslog_insight_internal. The folder support/ left by 1.0.5 is no longer used and can be deleted.
+
+\- Tested with Splunk 10.4.4 (pages also in 9.4.18 and 10.6.2) and the rsyslog of CentOS 7, Red Hat and Rocky Linux 8 to 10, Debian 12 and 13, Ubuntu 22.04 to 26.04 and openSUSE Leap 16; passes AppInspect, Splunk's package check, for Splunk Enterprise.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;See for every host whether rsyslog loses events, in which queue, and why: events in, forwarded and lost, queue
+fill and outputs that stop, counted across restarts, with rsyslog&amp;#x27;s debug log made readable.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/8279397a-ecca-11f1-9574-8e57cd8ba2f7.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Pavel Prostin</dc:creator>
+      <pubDate>Tue, 01 Dec 2026 03:02:07 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/6407/#v2.0.0</guid>
+    </item>
+    <item>
+      <title>Syslog-NG Insight - v2.0.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/6422/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- rebuilt: a collector for syslog-ng 3.x and 4.x, and new pages that show dropped events per host
+
+\- New collector bin/syslog_ng_stats.sh: it reads syslog-ng's statistics once a minute and uses the Prometheus-style format where syslog-ng offers it (4.9 and later) and the classic table on older versions. 1.0.2 shipped no collector.
+
+\- New pages: Health (one row per host with events in, delivered and dropped, UDP packets the kernel dropped, queue fill, unreachable destinations and restarts), Destinations, Sources, Sent and arrived, Troubleshooting and Explorer, plus a Search menu. Four alerts ship turned off.
+
+\- Charts now show changes per time step, counted across restarts; 1.0.2 divided running totals by their average.
+
+\- Counters that syslog-ng creates only with the first event are counted from that event on.
+
+\- Upgrading: install over 1.0.2 on search heads and indexers, and on the forwarders that run the collector. If you set your index in syslog_ng_index_and_sourcetype, set it also in syslog_ng_insight_stats and syslog_ng_insight_internal. Data indexed by 1.0.2 (sourcetype syslog-ng:stats) stays readable.
+
+\- Tested with Splunk 10.4.4 (pages also in 9.4.18 and 10.6.2) and syslog-ng 3.23, 3.35, 3.38, 4.3, 4.8, 4.9 and 4.13 as Red Hat (EPEL), Debian, Ubuntu, openSUSE and syslog-ng's own packages ship them&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;See for every host whether syslog-ng delivers every event: events in, delivered and dropped, queue fill and
+destinations that cannot be reached, counted across restarts, from syslog-ng 3.x to 4.x.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/430039c0-ecce-11f1-9d99-2e560ba98e09.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Pavel Prostin</dc:creator>
+      <pubDate>Tue, 01 Dec 2026 03:02:07 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/6422/#v2.0.0</guid>
+    </item>
     <item>
       <title>DHCP Insight - v1.0.0 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/1837/</link>
@@ -25,7 +69,7 @@
 \- Tested with Splunk 10.4.4; passes AppInspect including the Splunk Cloud checks.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;See which device had which IP address, which DHCP servers hand out addresses, and spot a rogue DHCP server, from
 packet captures with tshark or tcpdump.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/43696b06-ecd4-11f1-914d-1a3afdcb0865.png&quot;&gt;</description>
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Pavel Prostin</dc:creator>
-      <pubDate>Mon, 30 Nov 2026 15:56:22 +0000</pubDate>
+      <pubDate>Tue, 01 Dec 2026 03:00:47 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/1837/#v1.0.0</guid>
     </item>
     <item>
@@ -48,52 +92,195 @@ packet captures with tshark or tcpdump.&lt;/p&gt;&lt;img height=&quot;36px&quot;
 \- Tested with Splunk 10.4.4 and sysstat 12.5.4 and 12.6.1 (views also in Splunk 9.4.18 and 10.6.2)&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;A performance history of your Linux hosts and appliances from sysstat: CPU, memory, disks and network on one time
 axis, compared across hosts and across days or weeks.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/7b3d5998-eccf-11f1-84af-ea70fd6f6a89.png&quot;&gt;</description>
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Pavel Prostin</dc:creator>
-      <pubDate>Mon, 30 Nov 2026 15:12:14 +0000</pubDate>
+      <pubDate>Tue, 01 Dec 2026 03:00:46 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/1803/#v1.0.0</guid>
     </item>
     <item>
-      <title>Syslog-NG Insight - v2.0.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/6422/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- rebuilt: a collector for syslog-ng 3.x and 4.x, and new pages that show dropped events per host
+      <title>CCX Extensions for Wiz - v1.0.3 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7233/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Added support for the `wiz:detections` sourcetype
+* CIM Alert mapping and event typing&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;About Us:
+CyberCX is Australia’s greatest force of cyber security experts. Our highly skilled professional services team operates a 24x7 on-shore security operations centre (SOC) servicing corporate and public sector organisations across Australia and New Zealand, specialising in Security Operations services leveraging Splunk.
 
-\- New collector bin/syslog_ng_stats.sh: it reads syslog-ng's statistics once a minute and uses the Prometheus-style format where syslog-ng offers it (4.9 and later) and the classic table on older versions. 1.0.2 shipped no collector.
+Description:
+The CCX Extensions for Wiz looks to provide a single field extraction bundle for Wiz logs.
+This TA was built using a large dataset and endeavours to be the most CIM compliant comprehensive field extraction TA available for Wiz.
 
-\- New pages: Health (one row per host with events in, delivered and dropped, UDP packets the kernel dropped, queue fill, unreachable destinations and restarts), Destinations, Sources, Sent and arrived, Troubleshooting and Explorer, plus a Search menu. Four alerts ship turned off.
+Fully compatible with Splunk Enterprise and Splunk Cloud, built by an Ops team for Ops teams.
 
-\- Charts now show changes per time step, counted across restarts; 1.0.2 divided running totals by their average.
+This Technical Add-on does not replace the public Wiz Add-on For Splunk (https://splunkbase.splunk.com/app/6676) but works as an additional extension to be deployed on Search Heads (only).
 
-\- Counters that syslog-ng creates only with the first event are counted from that event on.
+Currently, this add-on provides additional extraction and CIM compliance support for the following sourcetypes:
 
-\- Upgrading: install over 1.0.2 on search heads and indexers, and on the forwarders that run the collector. If you set your index in syslog_ng_index_and_sourcetype, set it also in syslog_ng_insight_stats and syslog_ng_insight_internal. Data indexed by 1.0.2 (sourcetype syslog-ng:stats) stays readable.
+- wiz:issues
+- wiz:userAuditLogs
+- wiz:vulnerabilities
+- wiz:detections
 
-\- Tested with Splunk 10.4.4 (pages also in 9.4.18 and 10.6.2) and syslog-ng 3.23, 3.35, 3.38, 4.3, 4.8, 4.9 and 4.13 as Red Hat (EPEL), Debian, Ubuntu, openSUSE and syslog-ng's own packages ship them&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;See for every host whether syslog-ng delivers every event: events in, delivered and dropped, queue fill and
-destinations that cannot be reached, counted across restarts, from syslog-ng 3.x to 4.x.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/430039c0-ecce-11f1-9d99-2e560ba98e09.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Pavel Prostin</dc:creator>
-      <pubDate>Mon, 30 Nov 2026 15:02:05 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/6422/#v2.0.0</guid>
+Features:
+
+- This TA currently supports logtypes tagged under the following CIM datamodels: Alerts, Authentication, Change and Vulnerabilities.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/3a3c3aac-ec5e-11f1-a274-264289aeb1f7.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Matthew Orme</dc:creator>
+      <pubDate>Tue, 01 Dec 2026 02:07:48 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7233/#v1.0.3</guid>
     </item>
     <item>
-      <title>Rsyslog Insight (Statistics and Debugging) - v2.0.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/6407/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- rebuilt: new pages show lost events, queues and outputs per host; the debug log is read without the Perl script
+      <title>SA-TenableDevices - v1.2.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7831/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;&lt;ul&gt;&lt;li&gt;Removed the unused Add-on Builder / UCC runtime (&lt;code&gt;bin/&lt;/code&gt;, &lt;code&gt;lib/&lt;/code&gt;, &lt;code&gt;bin/sa_tenabledevices/aob_py3&lt;/code&gt;, &lt;code&gt;appserver/&lt;/code&gt;). It only held a generated sample input that was never configured. The package is now configuration only, has no Python, and stores no credentials.&lt;/li&gt;&lt;li&gt;&lt;code&gt;sa_tenable_index&lt;/code&gt; now defaults to &lt;code&gt;index=main&lt;/code&gt; instead of &lt;code&gt;index=test&lt;/code&gt;. Set it to your Tenable index (see &lt;em&gt;Configure&lt;/em&gt;).&lt;/li&gt;&lt;li&gt;Added &lt;code&gt;server.conf&lt;/code&gt; &lt;code&gt;[shclustering]&lt;/code&gt; so &lt;code&gt;managed_configurations.conf&lt;/code&gt; replicates across a search head cluster.&lt;/li&gt;&lt;li&gt;&lt;code&gt;tenable_devices_es.csv&lt;/code&gt; ships with a header row instead of as an empty file, so ES can read the lookup before the first run.&lt;/li&gt;&lt;li&gt;&lt;code&gt;app.manifest&lt;/code&gt; now targets search heads only, uses the Apache License 2.0 text, and points its release notes at this README.&lt;/li&gt;&lt;li&gt;Removed build and install leftovers from &lt;code&gt;app.conf&lt;/code&gt;; added a full description.&lt;/li&gt;&lt;li&gt;Rewrote this README with install, configure, upgrade and uninstall steps.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;The searches, lookups and fields are unchanged from 1.1.10.&lt;/p&gt;&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Builds Splunk Enterprise Security asset lookups from Tenable.io asset data (sourcetype tenable:io:assets). Configuration only: no Python, no inputs, no credentials.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;SA-TenableDevices fills the Splunk Enterprise Security (ES) asset framework with Tenable.io asset data.
 
-\- New pages: Health (one row per host with events in, forwarded and lost, queue fill, suspended outputs and restarts), Queues, Outputs, Inputs and resources, Sent and arrived, Troubleshooting and Explorer, plus a Search menu that starts from the app's macros. Five alerts ship turned off.
+It reads the tenable:io:assets events collected by the Tenable Add-on for Splunk and turns each Tenable asset into an ES asset record: IP, MAC, NetBIOS name, FQDN, priority, business unit, location and category. The records are kept in a KV Store collection and exported to the tenable_devices_es lookup, which you register as an ES asset source.
 
-\- Charts now show changes per time step, counted across restarts; 1.0.5 drew running totals that fell back to zero at every restart.
+The add-on is configuration only: no Python, no inputs and no credentials. Install it on the search head or search head cluster where ES runs.
 
-\- The debug log is read live, without the Perl script of 1.0.5: the app adds date and hour to rsyslog's time stamps and keeps only the useful lines. 1.0.5 knew only the old wording and dropped most useful lines of a current rsyslog's debug log; the filter now knows rsyslog 8.24 to 8.2608.
+Requirements: Splunk Enterprise 9.3 or later, or Splunk Cloud Platform; Splunk Enterprise Security 7.x or later; and the Tenable Add-on for Splunk (Splunkbase app 4060) collecting Tenable.io assets.
 
-\- The return codes are rebuilt from rsyslog's source (321 codes). Queue limits are read from the debug log into a KV store table, which an app upgrade keeps.
+The Installation tab covers install, configuration, upgrade and uninstall. The Details tab lists the fields and knowledge objects the add-on provides.
 
-\- Older rsyslog versions without per-target counters (before 8.2504) get the forwarded count from the output's queue.
+Adapted from ZachTheSplunker&amp;#x27;s SA-CrowdstrikeDevices. Community add-on under the Apache License 2.0, not supported by Splunk or Tenable. Contact: Josh Solman, joshsolman@gmail.com.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/49347d02-ed1d-11f1-899e-92f899c18e5d.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Joshua Solman</dc:creator>
+      <pubDate>Tue, 01 Dec 2026 00:37:54 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7831/#v1.2.0</guid>
+    </item>
+    <item>
+      <title>TA_tshark (Network Input for Windows and Linux) - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/4921/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- DHCP for IPv4
 
-\- Upgrading: install over 1.0.5 on search heads and indexers. If you set your index in rsyslog_index_and_sourcetype, set it also in rsyslog_insight_stats, rsyslog_insight_debug and rsyslog_insight_internal. The folder support/ left by 1.0.5 is no longer used and can be deleted.
+\- New sourcetype tshark:dhcp: 24 DHCP fields separated by tabs, UTC time, with a scripted input for Windows and Linux and a hardened systemd unit. The Linux script detects tshark older than 3.0, which still calls the protocol bootp; the systemd unit's comments give the change for it.
 
-\- Tested with Splunk 10.4.4 (pages also in 9.4.18 and 10.6.2) and the rsyslog of CentOS 7, Red Hat and Rocky Linux 8 to 10, Debian 12 and 13, Ubuntu 22.04 to 26.04 and openSUSE Leap 16; passes AppInspect, Splunk's package check, for Splunk Enterprise.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;See for every host whether rsyslog loses events, in which queue, and why: events in, forwarded and lost, queue
-fill and outputs that stop, counted across restarts, with rsyslog&amp;#x27;s debug log made readable.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/8279397a-ecca-11f1-9574-8e57cd8ba2f7.png&quot;&gt;</description>
+\- CIM data model Network_Sessions, DHCP dataset: tags network, session and dhcp, the fields dest_mac, dest_ip, dest_nt_host, src_ip, lease_duration and signature.
+
+\- Tested in Splunk 10.4.4 with tshark 1.10 to 4.6 on 13 distributions, and with the Windows script and tshark 4.6 on Windows 11 reading the test packets from a file: no field wrong (known limits are listed in the README). A live capture on Linux with the shipped script gave every packet identical to a reference capture.
+
+\- README: a VPN or security client that tunnels the machine's traffic can hide outgoing packets from Npcap, the Windows capture driver.
+
+\- DNS parsing unchanged.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;DNS capture on Windows with tshark (Wireshark), also on Linux, parsed into CIM DNS fields, with response times and fast index-time fields.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/8c8a0502-ed0b-11f1-9574-8e57cd8ba2f7.png&quot;&gt;</description>
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Pavel Prostin</dc:creator>
-      <pubDate>Mon, 30 Nov 2026 14:55:56 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/6407/#v2.0.0</guid>
+      <pubDate>Mon, 30 Nov 2026 22:28:39 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/4921/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>DNS Insight - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/1827/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- your own lists survive upgrades, a search entry in the menu
+
+\- Your approved DNS servers, your own additions to the tunneling allow list (new lookup dns_insight_allow_domains_local) and the seen domains are now kept in Splunk's KV store, so an upgrade no longer empties them. Fixed: 1.0.0 kept them as CSV files that every upgrade replaced; the README shows the two searches that copy 1.0.0 entries over.
+
+\- The menu entry &quot;Search the DNS data&quot; opens a search that starts with the app's data macro; the plain search page left the menu.
+
+\- The toolkit panel uses the toolkit's new name, Splunk AI Toolkit (formerly Machine Learning Toolkit). It is still shown only when the toolkit is installed.
+
+\- Tested with Splunk 10.4.4; passes AppInspect including the Splunk Cloud checks.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;See what your network asks DNS, which names fail, how fast your DNS servers answer, and which domains carry data
+out through DNS tunneling, from packet captures with tshark or tcpdump.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/7cb3f4ee-ed0b-11f1-9d99-2e560ba98e09.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Pavel Prostin</dc:creator>
+      <pubDate>Mon, 30 Nov 2026 22:21:50 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/1827/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>TA-tcpdump (Network Input for Linux) - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/4818/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- New sourcetype tcpdump:dhcp: a disabled input that reuses the shipped capture script with the DHCP ports, and a hardened systemd unit. Reads the option format of tcpdump 4.9 and of 4.99 and newer, epoch time and the layout of DHCP Insight 0.0.x (-tttt -ev).
+
+\- The parsing of tcpdump:dhcp moved here from DHCP Insight: install TA-tcpdump on the search heads, indexers and forwarders.
+
+\- CIM data model Network_Sessions, DHCP dataset: tags network, session and dhcp, the fields dest_mac, dest_ip, dest_nt_host, src_ip, lease_duration and signature.
+
+\- Addresses, message type and options are read line by line from the start, so a crafted host name cannot fake them; eight hostile host names are part of the release test.
+
+\- Tested in Splunk 10.4.4 with tcpdump 4.9.2 to 4.99.6 on 13 distributions: no field wrong (known limits are listed in the README). A live capture on Linux with the shipped script gave every packet identical to a reference capture. DNS parsing unchanged.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;DNS capture with tcpdump on Linux, parsed into CIM DNS fields, with TTLs, EDNS details and fast index-time fields.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/9cc896c2-ed0b-11f1-aca5-367143cad343.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Pavel Prostin</dc:creator>
+      <pubDate>Mon, 30 Nov 2026 22:20:07 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/4818/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>MS Graph for Office 365 - Federal - v2.0.3 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/8464/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; SOAR&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Fixed `run query` to return up to 10 emails by default when no `limit` is specified.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This app connects to Office 365 national cloud deployments (US Government GCC High L4 and DoD L5) using the Microsoft Graph API to support investigative and generic actions related to email messages and calendar events&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/e67d997a-ed0b-11f1-9574-8e57cd8ba2f7.svg&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
+      <pubDate>Mon, 30 Nov 2026 22:18:10 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8464/#v2.0.3</guid>
+    </item>
+    <item>
+      <title>MS Graph for Office 365 - v4.1.7 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/5824/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; SOAR&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Fixed `run query` to return up to 10 emails by default when no `limit` is specified.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This app connects to Office 365 using the MS Graph API to support investigate and generic actions related to the email messages and calendar events&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/7e6de9b6-ed0b-11f1-914d-1a3afdcb0865.svg&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
+      <pubDate>Mon, 30 Nov 2026 22:15:18 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/5824/#v4.1.7</guid>
+    </item>
+    <item>
+      <title>Flare Splunk App - v1.0.5 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/9219/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects cyber threat intelligence from Flare&amp;#x27;s CTI platform, including ransom leaks, stealer logs, compromised credentials, and dark web activity, with CIM-compliant field extractions and dashboards.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Flare integrates Splunk with Flare&amp;#x27;s Threat Intelligence platform to collect cyber threat intelligence events via API. The app ingests ransom leaks, stealer logs, compromised credentials, lookalike domains, and dark web activity, enabling security teams to monitor external threats targeting their organization. Events are normalized to the Common Information Model (CIM) and mapped to the Alerts, Malware, Network Resolution (DNS), and Threat Intelligence data models. The app includes dashboards for threat visualization, saved searches for reporting on leaked credentials and severity distributions, and configuration options for filtering events by tenant, severity, and source type. Security operations teams can use Flare to assess risk posture, track credential exposure, and respond to emerging threats discovered through dark web monitoring and external attack surface analysis.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/34767e68-ed06-11f1-899e-92f899c18e5d.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Flare Inc</dc:creator>
+      <pubDate>Mon, 30 Nov 2026 21:47:54 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/9219/#v1.0.5</guid>
+    </item>
+    <item>
+      <title>ThreatMon App for Splunk - v2.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7848/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;**Screenshots on the Alarm page.** The screenshots of an alarm's findings (phishing pages, dark web and paste site posts, leaks, black market listings) are shown on the Alarm page, each with the finding it belongs to, with Previous / Next and Download. The app downloads them through the External API on the Splunk server, so analysts need no ThreatMon dashboard login and the API key never reaches the browser.
+
+- Downloaded only when you click **Show screenshots**, and never stored or indexed in Splunk.
+- Needs the new capability `threatmon_screenshots` (admin, sc_admin and the role `threatmon_analyst`): screenshots of stealer logs and leaks can show passwords that the indexed events mask. Every view is logged with the user.
+- Only the screenshots of alarms the app indexed can be shown, chosen by position, never by file name.
+- A screenshot ThreatMon no longer has is shown as &quot;not available&quot;.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;ThreatMon alarms with two-way status, takedown and data removal, IOC feed lookups, Digital Footprint, CISO Dashboard and CVE intelligence in Splunk.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;ThreatMon App for Splunk connects the ThreatMon threat intelligence and digital risk protection platform to Splunk Enterprise and Splunk Cloud Platform. Every ThreatMon alarm arrives in Splunk as a CIM-mapped event, the alarm status stays in sync in both directions, and analysts can request takedowns and data removals without leaving Splunk.
+
+ThreatMon indicators (IPs, IP:port pairs, domains, URLs, hashes and C2 servers) are kept in a lookup with ready-made searches against your network, DNS, web and endpoint data. The Digital Footprint, the CISO Dashboard with the Brainify Risk Score and CVE intelligence complete the picture. Each feature can be switched on or off on the Setup page.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/d7402dd4-ed00-11f1-914d-1a3afdcb0865.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">ThreatMon IT</dc:creator>
+      <pubDate>Mon, 30 Nov 2026 21:03:20 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7848/#v2.1.0</guid>
+    </item>
+    <item>
+      <title>Snyk TA for Splunk - v1.2.2 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7297/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects security vulnerability and project data from the Snyk platform via REST API, providing modular inputs for issues, organizations, and projects with dedicated sourcetypes.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Snyk Add-On for Splunk collects security vulnerability and project data from the Snyk platform through its REST API. The add-on provides three modular inputs that retrieve issues, organizations, and projects from Snyk accounts, normalizing the data into distinct sourcetypes for analysis within Splunk. Each input type connects to the Snyk API using configurable authentication credentials and regional endpoints, enabling security teams to centralize vulnerability management data alongside other enterprise security telemetry. The add-on includes configuration dashboards to manage API credentials, regional endpoints, and input collection schedules, making Snyk security findings accessible for correlation, reporting, and alerting workflows within the Splunk platform.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/4e6b6814-ecfd-11f1-84af-ea70fd6f6a89.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Joseph Puhnaty</dc:creator>
+      <pubDate>Mon, 30 Nov 2026 20:40:21 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7297/#v1.2.2</guid>
+    </item>
+    <item>
+      <title>Log10x App - v1.3.2 [New App Release]</title>
+      <link>https://splunkbase.splunk.com/app/9866/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- Overview and Health run with the default \`tenx-events\` macro, which names compact events by their indexed source type.
+
+\- \`tx\` reads its stored search plans with a new internal command instead of \`map\`, which Splunk flags as a risk in a search opened from a link.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Send Splunk the logs that sampling and filters keep out to fit the license, on that same license. Compact events take a fraction of the volume and expand back byte-identical at search time; classic dashboards keep their SPL, and one command covers the search bar, saved searches, alerts and the REST API.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;With the Log10x App, Splunk can index compact log events and still search, chart and alert on the original lines. The 10x Receiver stores each event as a template hash plus the values that change, so a stream of repeated patterns takes less of the license. On the OpenTelemetry demo, Splunk&amp;#x27;s license meter counted 63.91% fewer bytes, encoded events and templates included, and every line expanded back byte-identical with the Receiver settings in the installation steps (measurement: https://github.com/log-10x/benchmarks/tree/main/splunk-license). The same license then holds more: sources that were sampled, filtered or kept out of Splunk to stay under the limit can come back, or the license can be smaller.
+
+To search by what the lines say, write the tx macro in front of an ordinary search: index=my_index `tx` &amp;quot;payment failed&amp;quot; NOT retry. It runs as native SPL in the search bar, Dashboard Studio, saved searches and alerts, and NOT, OR, groups, phrases, field conditions, and values such as IP addresses and hostnames behave as they do on the original data. Classic dashboards keep their SPL: the browser sends each panel&amp;#x27;s search to the app, which rewrites it on the server. An alert created in the app&amp;#x27;s Compile Alert view is compiled once into a native saved search.
+
+The 10x Receiver produces compact events, and it is free on up to 10 nodes (https://www.log10x.com/pricing). No sign-up is required: with no license token it runs the full product on up to 10 nodes, air-gapped, with no expiry (https://doc.log10x.com/manage/license/). The app itself is open source under the MIT license.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/290e4d52-ecf8-11f1-993b-ea670710bbbf.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Tal Weiss</dc:creator>
+      <pubDate>Mon, 30 Nov 2026 20:01:56 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/9866/#v1.3.2</guid>
+    </item>
+    <item>
+      <title>Splunk Cloud Connect - v2.0.1 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/8772/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Cloud Connect enables licensed CMP Splunk deployments to connect with select Splunk Cloud Platform and Security features in commercial AWS regions.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Splunk Cloud Connect is a Splunk Enterprise app that provides license-based connectivity between a self-managed Splunk Enterprise deployment and select Splunk Cloud Platform and Security features in supported commercial AWS regions.
+
+Cloud Connect supports specific cloud extensions. Review the documentation for the feature(s) you want to use to determine whether Cloud Connect is required.
+
+Supported integrations include:
+* Splunk Enterprise Security cloud extensions, including Threat Intelligence Management and Detection Studio.
+* Supported Splunk AI Toolkit capabilities.
+* Supported Splunk IT Service Intelligence capabilities.
+* Supported Splunk AI Assistant capabilities.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/7a465e5c-ecf4-11f1-84af-ea70fd6f6a89.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
+      <pubDate>Mon, 30 Nov 2026 19:34:57 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8772/#v2.0.1</guid>
+    </item>
+    <item>
+      <title>Advisory IOC Sweeper - v1.5.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10322/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New Firewall Blocking: analysts request blocks with an end date, approvers approve, and blocks expire by themselves.
+* Lists for any firewall (plain text, Check Point CSV, MD5 files for Cisco), optional push to Palo Alto and FortiGate.
+* Block targets, Test connection, guardrails (private ranges, DNS resolvers, well-known services, your own never-block list), pause and delete that clean up the firewall, full audit to \_internal and an optional index.
+* Block selected IOCs straight from an advisory, with the block status of each indicator.
+* Hardened after an independent QA review; every finding fixed.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Upload a threat advisory (PDF, scanned PDF, DOCX, XLSX, EML, HTML or screenshot), review its IOCs and sweep 15 CIM data models with tstats in minutes. New: block IOCs on any firewall with approval and automatic expiry, through lists or push to Palo Alto and FortiGate. Plus drill-down, sweep history, an executive PDF report, Alert Builder and STIX/EDL exports. On-prem.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Advisory IOC Sweeper accepts threat advisories in multiple file formats, extracts and refangs indicators of compromise, sweeps Common Information Model data models to identify matching events, and blocks confirmed indicators on your firewalls with an approval step and an automatic end date. The app processes uploaded PDFs (text or scanned), DOCX, XLSX, EML, HTML, plain text files and screenshots to extract IPv4 and IPv6 addresses, network ranges, domains, URLs, email addresses, file hashes (MD5, SHA1, SHA256, SHA512), file names, CVE identifiers and MITRE ATT&amp;amp;CK technique IDs. It refangs indicators that were defanged for safe sharing and presents candidates in a review screen with supporting context and rule-based pre-selection. After analysts commit the selected indicators, the app runs tstats sweeps across 18 datasets in 15 CIM data models. Results can be exported as CSV, JSON, STIX 2.1 and External Dynamic Lists, and the Alert Builder turns advisories into scheduled searches or Enterprise Security detections. New in 1.5.0, Firewall Blocking: analysts request blocks, approvers approve, and each block is removed from every firewall when it expires. Blocks reach any firewall through published lists (Palo Alto EDL, FortiGate threat feeds, Check Point, Cisco, Sophos, Juniper) and can be pushed directly to Palo Alto and FortiGate within about a minute. Guardrails refuse private ranges, public DNS resolvers and well-known services, and every action is audited.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/8ddad948-ec95-11f1-a831-ce4d42b94eed.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">ARAFAT MALIK</dc:creator>
+      <pubDate>Mon, 30 Nov 2026 19:04:13 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10322/#v1.5.0</guid>
     </item>
     <item>
       <title>Atlas Software Platform for Splunk - v5.3.0 [Version Update]</title>
@@ -383,18 +570,6 @@ If you have any questions, please contact us from https://www.invicti.com/contac
       <guid>https://splunkbase.splunk.com/app/5511/#v1.7.6</guid>
     </item>
     <item>
-      <title>Advisory IOC Sweeper - v1.5.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10322/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New Firewall Blocking: analysts request blocks with an end date, approvers approve, and blocks expire by themselves.
-* Lists for any firewall (plain text, Check Point CSV, MD5 files for Cisco), optional push to Palo Alto and FortiGate.
-* Block targets, Test connection, guardrails (private ranges, DNS resolvers, well-known services, your own never-block list), pause and delete that clean up the firewall, full audit to \_internal and an optional index.
-* Block selected IOCs straight from an advisory, with the block status of each indicator.
-* Hardened after an independent QA review; every finding fixed.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Upload a threat advisory (PDF, scanned PDF, DOCX, XLSX, EML, HTML or screenshot), review its IOCs and sweep 15 CIM data models with tstats in minutes. New: block IOCs on any firewall with approval and automatic expiry, through lists or push to Palo Alto and FortiGate. Plus drill-down, sweep history, an executive PDF report, Alert Builder and STIX/EDL exports. On-prem.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Advisory IOC Sweeper accepts threat advisories in multiple file formats, extracts and refangs indicators of compromise, sweeps Common Information Model data models to identify matching events, and blocks confirmed indicators on your firewalls with an approval step and an automatic end date. The app processes uploaded PDFs (text or scanned), DOCX, XLSX, EML, HTML, plain text files and screenshots to extract IPv4 and IPv6 addresses, network ranges, domains, URLs, email addresses, file hashes (MD5, SHA1, SHA256, SHA512), file names, CVE identifiers and MITRE ATT&amp;amp;CK technique IDs. It refangs indicators that were defanged for safe sharing and presents candidates in a review screen with supporting context and rule-based pre-selection. After analysts commit the selected indicators, the app runs tstats sweeps across 18 datasets in 15 CIM data models. Results can be exported as CSV, JSON, STIX 2.1 and External Dynamic Lists, and the Alert Builder turns advisories into scheduled searches or Enterprise Security detections. New in 1.5.0, Firewall Blocking: analysts request blocks, approvers approve, and each block is removed from every firewall when it expires. Blocks reach any firewall through published lists (Palo Alto EDL, FortiGate threat feeds, Check Point, Cisco, Sophos, Juniper) and can be pushed directly to Palo Alto and FortiGate within about a minute. Guardrails refuse private ranges, public DNS resolvers and well-known services, and every action is audited.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/8ddad948-ec95-11f1-a831-ce4d42b94eed.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">ARAFAT MALIK</dc:creator>
-      <pubDate>Mon, 30 Nov 2026 08:23:57 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10322/#v1.5.0</guid>
-    </item>
-    <item>
       <title>Octopus Energy app for Splunk - v1.2.0+74817e2 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/7340/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-octopusenergy/releases/tag/v1.2.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Import your Octopus Mini live usage, Intelligent tariff charge times/slots, collect your Gas/Electricity meter readings or pull in the latest Octopus Agile tariff day-ahead prices! This app will cover all your Octopus Energy data needs and give you an insight into your energy usage and help you make decisions from your data.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/39d58848-ebf5-11f1-a274-264289aeb1f7.png&quot;&gt;</description>
@@ -416,67 +591,6 @@ If you have any questions, please contact us from https://www.invicti.com/contac
       <guid>https://splunkbase.splunk.com/app/5452/#v1.1.0</guid>
     </item>
     <item>
-      <title>TA_tshark (Network Input for Windows and Linux) - v1.0.2 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/4921/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- tested on Windows 11, fixed field layout, response times, Linux support
-
-\- Windows (the main platform): tested on Windows 11 Pro (build 26200) with Wireshark 4.6.10, Npcap 1.90 and the Universal Forwarder 10.4.4: the shipped scripted input captured under the forwarder's own service account (NT SERVICE\SplunkForwarder), and all 50 DNS messages of the test were identical to an independent capture of the same traffic; the test packets read with Windows tshark: no field wrong. The default interface is now the name &quot;Ethernet&quot; (number 1 is often a virtual adapter).
-
-\- New sourcetype tshark:dns: 35 DNS fields separated by tabs (tshark -T fields), UTC time, response time per answer; needs tshark 2.6 or newer. The old tshark:port53 stays readable (time stamps and line breaking added, reply code typo fixed).
-
-\- Linux support: scripted input and a hardened systemd unit (dedicated user, only the capture privileges); Windows: scripted input for Npcap. inputs.conf and scripts are now included.
-
-\- Index-time fields for DNS Insight's fast views.
-
-\- CIM data model Network_Resolution: every field of its DNS dataset that the layout can contain (also query_count, name, authority_answer_count, additional_answer_count), checked in Splunk.
-
-\- Tested in Splunk 10.4.4 with tshark 2.6 to 4.6 on 12 distributions: no field wrong (known limits are listed in the README).&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;DNS capture on Windows with tshark (Wireshark), also on Linux, parsed into CIM DNS fields, with response times and fast index-time fields.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/d6f664b6-ec1e-11f1-a539-061bfc140162.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Pavel Prostin</dc:creator>
-      <pubDate>Mon, 30 Nov 2026 03:01:36 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/4921/#v1.0.2</guid>
-    </item>
-    <item>
-      <title>TA-tcpdump (Network Input for Linux) - v1.0.1 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/4818/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- parsing moved here, crafted names cannot fake addresses or reply codes
-
-\- New sourcetype tcpdump:dns (tcpdump -l -nn -tt -vvv): UTC time, the question in every response, TTLs and EDNS. The old tcpdump:port53 and port53tttt stay readable.
-
-\- The parsing moved here from DNS Insight and was rewritten: client and server addresses, ports, ID, flags and reply code are read before the DNS name, so a crafted name cannot change them; an independent review tried nine kinds of crafted packets.
-
-\- Hardened systemd unit (dedicated user, only the capture privilege); the scripted input no longer needs capture rights on the system tcpdump.
-
-\- Index-time fields for DNS Insight's fast views.
-
-\- CIM data model Network_Resolution: every field of its DNS dataset that the layout can contain (also query_count, name, authority_answer_count, additional_answer_count), checked in Splunk.
-
-\- Tested in Splunk 10.4.4 with tcpdump 4.9.2 to 4.99.6 on 13 distributions: no field wrong (known limits are listed in the README).&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;DNS capture with tcpdump on Linux, parsed into CIM DNS fields, with TTLs, EDNS details and fast index-time fields.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/b061bbd8-ec10-11f1-94e4-c6d6df673619.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Pavel Prostin</dc:creator>
-      <pubDate>Mon, 30 Nov 2026 03:01:34 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/4818/#v1.0.1</guid>
-    </item>
-    <item>
-      <title>DNS Insight - v1.0.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/1827/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- rebuilt dashboards, new tunneling score, 80 to 200 times faster summary views
-
-\- Seven views (Overview, Top Names and Clients, Errors, Performance, Tunneling and Security, Domain Details, Data Check) with shared filters and drilldowns; the old view names link to the new ones.
-
-\- New DNS tunneling score from six signals per registered domain and client (Public Suffix List, allow list for anti-virus and block-list lookups); lab test: 5 of 5 tunnel tools found, 0 of 8 kinds of normal traffic flagged. Machine Learning Toolkit outliers when that app is installed.
-
-\- New: newly seen domains, fast flux, DNS servers outside an approved list, response time percentiles per server and unanswered queries (no more slow transaction command).
-
-\- Summary views count index-time fields with tstats: 80 to 203 times faster on 2 million events; client and server filters use TERM().
-
-\- Parsing moved into TA_tshark and TA-tcpdump 1.0.0: install one of them on the search heads too. Index macro dns_insight_index for your DNS index.
-
-\- Tested with Splunk 10.4.4; passes AppInspect including the Splunk Cloud checks.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;See what your network asks DNS, which names fail, how fast your DNS servers answer, and which domains carry data
-out through DNS tunneling, from packet captures with tshark or tcpdump.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/4b26d4a6-ec0b-11f1-abba-924c10462372.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Pavel Prostin</dc:creator>
-      <pubDate>Mon, 30 Nov 2026 03:00:46 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/1827/#v1.0.0</guid>
-    </item>
-    <item>
       <title>License Usage Dashboard - v5.0.2 [New App Release]</title>
       <link>https://splunkbase.splunk.com/app/3178/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Updated release to follow the Semantic Versioning 2.0.0 format.
@@ -487,35 +601,6 @@ Made minor changes.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Dennis Raesner</dc:creator>
       <pubDate>Mon, 30 Nov 2026 03:00:27 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/3178/#v5.0.2</guid>
-    </item>
-    <item>
-      <title>CCX Extensions for Wiz - v1.0.3 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7233/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Added support for the `wiz:detections` sourcetype
-* CIM Alert mapping and event typing&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;About Us:
-CyberCX is Australia’s greatest force of cyber security experts. Our highly skilled professional services team operates a 24x7 on-shore security operations centre (SOC) servicing corporate and public sector organisations across Australia and New Zealand, specialising in Security Operations services leveraging Splunk.
-
-Description:
-The CCX Extensions for Wiz looks to provide a single field extraction bundle for Wiz logs.
-This TA was built using a large dataset and endeavours to be the most CIM compliant comprehensive field extraction TA available for Wiz.
-
-Fully compatible with Splunk Enterprise and Splunk Cloud, built by an Ops team for Ops teams.
-
-This Technical Add-on does not replace the public Wiz Add-on For Splunk (https://splunkbase.splunk.com/app/6676) but works as an additional extension to be deployed on Search Heads (only).
-
-Currently, this add-on provides additional extraction and CIM compliance support for the following sourcetypes:
-
-- wiz:issues
-- wiz:userAuditLogs
-- wiz:vulnerabilities
-- wiz:detections
-
-Features:
-
-- This TA currently supports logtypes tagged under the following CIM datamodels: Alerts, Authentication, Change and Vulnerabilities.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/3a3c3aac-ec5e-11f1-a274-264289aeb1f7.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Matthew Orme</dc:creator>
-      <pubDate>Mon, 30 Nov 2026 01:40:36 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7233/#v1.0.3</guid>
     </item>
     <item>
       <title>NetFlow and SNMP Analytics for Splunk (Preview) - v0.3.1 [Version Update]</title>
@@ -1162,24 +1247,6 @@ SPL search generation from natural language, search optimization, search explana
       <guid>https://splunkbase.splunk.com/app/7362/#v1.0.4</guid>
     </item>
     <item>
-      <title>Log10x App - v1.3.1 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/9866/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- The app opens on Overview: compact events for the chosen time range, the event text volume they save and the reduction, per index and source type. A row opens a \`tx\` search of that source.
-
-\- Health replaces Diagnostics: six checks, from compact events arriving to every event expanding, including that a search returns the same event as was indexed.
-
-\- The app's navigation holds four pages: Overview, Health, Search and Alerts.
-
-\- Through \`txf\`, an alias of a field that only a lookup sets equals raw, empty where the raw event has none, such as the Windows add-on's \`category\` and the FortiGate add-on's \`vendor_transport\`.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Send Splunk the logs that sampling and filters keep out to fit the license, on that same license. Compact events take a fraction of the volume and expand back byte-identical at search time; classic dashboards keep their SPL, and one command covers the search bar, saved searches, alerts and the REST API.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;With the Log10x App, Splunk can index compact log events and still search, chart and alert on the original lines. The 10x Receiver stores each event as a template hash plus the values that change, so a stream of repeated patterns takes less of the license. On the OpenTelemetry demo, Splunk&amp;#x27;s license meter counted 63.91% fewer bytes, encoded events and templates included, and every line expanded back byte-identical with the Receiver settings in the installation steps (measurement: https://github.com/log-10x/benchmarks/tree/main/splunk-license). The same license then holds more: sources that were sampled, filtered or kept out of Splunk to stay under the limit can come back, or the license can be smaller.
-
-To search by what the lines say, write the tx macro in front of an ordinary search: index=my_index `tx` &amp;quot;payment failed&amp;quot; NOT retry. It runs as native SPL in the search bar, Dashboard Studio, saved searches and alerts, and NOT, OR, groups, phrases, field conditions, and values such as IP addresses and hostnames behave as they do on the original data. Classic dashboards keep their SPL: the browser sends each panel&amp;#x27;s search to the app, which rewrites it on the server. An alert created in the app&amp;#x27;s Compile Alert view is compiled once into a native saved search.
-
-The 10x Receiver produces compact events, and it is free on up to 10 nodes (https://www.log10x.com/pricing). No sign-up is required: with no license token it runs the full product on up to 10 nodes, air-gapped, with no expiry (https://doc.log10x.com/manage/license/). The app itself is open source under the MIT license.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/e1f9ebe6-e91a-11f1-98c5-d26edefc8050.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Tal Weiss</dc:creator>
-      <pubDate>Wed, 25 Nov 2026 21:59:54 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/9866/#v1.3.1</guid>
-    </item>
-    <item>
       <title>GitHub - v4.0.1 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/5792/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; SOAR&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Bump SOAR SDK version.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This app integrates with GitHub to support various investigative and issue-based actions&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/25868b68-e91a-11f1-877d-2e3e77a563a0.svg&quot;&gt;</description>
@@ -1457,49 +1524,6 @@ Independent project, not affiliated with or endorsed by Broadcom or VMware. VMwa
       <guid>https://splunkbase.splunk.com/app/10404/#v1.0.2</guid>
     </item>
     <item>
-      <title>Splunk AI Toolkit - v6.3.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/2890/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;This release introduces Agent Scheduling, with one-time and recurring runs and optional result emails. MCP tools let users create, run, and schedule agents, view results and conversation history, and respond to approval requests. Users can also browse templates, manage Skills, discover and test connections, attach Skills, MCP tools, and knowledge bases, and switch LLM connections by name. The release also adds a structured output editor and new REST APIs and MCP tools for bulk agent management and configuration import and export.
-
-The interface has updated navigation and consistent Splunk UI styling across agent management, Connections, Showcase, and experiments. These updates include light and dark themes and shared search controls across experiment workflows.
-
-The release adds apply PRUNE to reduce large log result sets to a configurable number of events, with optional context to guide which events it keeps. Searches already within the requested limit pass through unchanged.
-
-Cisco Deep Time Series Model (CDTSM) adds seven forecasting and anomaly detection examples, side-by-side comparisons with DensityFunction, and optional settings to reduce false alarms and detect missing recurring bursts. Scheduled anomaly intervals now end at the last threshold breach.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Splunk AI Toolkit delivers new SPL commands, custom visualizations, assistants, and examples to explore a variety of ML concepts.
-
-Each assistant includes end-to-end examples with datasets, plus the ability to apply the visualizations and SPL commands to your own data. You can inspect the assistant panels and underlying code to see how it all works.
-
-AI Toolkit Quick Reference Guide: https://docs.splunk.com/images/3/3f/Splunk-MLTK-QuickRefGuide-2019-web.pdf
-
-
-
-Generative AI:
-With release 5.6, AI Toolkit supports Generative AI, allowing customers to integrate Large Language Models (LLMs) and Time Series Foundational Models directly into their search pipelines.
-
-Agentic Capabilities:
-With release 6.0.0, AI Toolkit introduces Agent Launchpad, enabling customers to create AI agents directly within the app, connect their own MCP servers, Knowledge bases and build agentic workflows.
-
-Assistants:
-* Predict Numeric Fields (Linear Regression): e.g. predict median house values.
-* Predict Categorical Fields (Logistic Regression): e.g. predict customer churn.
-* Detect Numeric Outliers (distribution statistics): e.g. detect outliers in IT Ops data.
-* Detect Categorical Outliers (probabilistic measures): e.g. detect outliers in diabetes patient records.
-* Forecast Time Series: e.g. forecast data center growth and capacity planning.
-* Cluster Numeric Events: e.g. cluster business anomalies to reduce noise.
-
-
-
-Smart Assistants (new assistants with revamped UI and better ml pipeline/experiment management):
-
-* Smart Forecasting Assistant:: e.g. forecasting app logons with special days.
-* Smart Outlier Detection Assistant: e.g. find anomalies in supermarket purchases.
-* Smart Clustering Assistant: e.g. cluster houses by property descriptions.
-* Smart Prediction Assistant: e.g. predict vulnerabilities in firewall data.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/2e52a0cc-e8a4-11f1-98c5-d26edefc8050.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
-      <pubDate>Wed, 25 Nov 2026 17:19:19 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/2890/#v6.3.0</guid>
-    </item>
-    <item>
       <title>FTD and ASA Syslog Field Extractions Add-on for Cisco Secure Firewall - v1.1.3 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/10286/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* `cisco:asa`: TCP and UDP teardowns (302014 / 302016) whose destination user contains a dot or an @, typical of remote access VPN users, are now parsed: action, addresses, ports, users, duration, bytes. Cisco Security Cloud's 302014 / 302016 rule doesn't parse these lines.
@@ -1606,84 +1630,6 @@ This TA should be installed only on Splunk forwarders, both UF&amp;#x27;s and HF
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Sideview, LLC - Partner</dc:creator>
       <pubDate>Wed, 25 Nov 2026 08:04:11 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/4434/#v8.5.0</guid>
-    </item>
-    <item>
-      <title>Supporting App for CUBE - v0.8.1 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/8614/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;- New field cube_legs, one per CUBE leg, alongside legs. Requires Cisco CDR Reporting and Analytics 9.0.1, which sums them per call on Investigate Calls.
-- Fixed a bug where CUBE legs that never connected (busy, no answer, invalid number, or cancelled while ringing) counted as answered, with a duration of 0. Corrects data already indexed too.
-- CUBE durations and connect times are faster to search on data indexed by TA_cube 0.8.1, which now writes them at index time.
-- The time range options in the TimePicker module have been updated to group less used time ranges into an &quot;Other&quot; submenu.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This app implements various field extraction configuration and Sideview conventions so as to allow CDR and also syslog data from CUBE to be not only searched in Splunk effectively, but also to be pulled into Sideview&amp;#x27;s commercial &amp;quot;Cisco CDR Reporting and Analytics&amp;quot; solution and investigated and analyzed there.
-
-NOTE that this Supporting App is designed to be always deployed with Sideview&amp;#x27;s &amp;quot;Supporting Add-on for CUBE&amp;quot; ALSO deployed on the Indexing and/or Forwarding tiers. That &amp;quot;Add-on&amp;quot; component contains crucial index-time configuration to index the data into Splunk correctly, and the index-time configuration in that TA is NOT duplicated in this app here.  Therefore if you intend to set up a standalone deployment you will need both the TA and the SA.
-
-These two apps are furthermore designed to work with Sideview&amp;#x27;s commercial &amp;quot;Cisco CDR Reporting and Analytics&amp;quot; app. When all three components are present and deployed to the right tiers, users can navigate, troubleshoot and build ad-hoc charts and reports around your CUBE data, within the the Cisco CDR app&amp;#x27;s complex user interfaces.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/4900fa84-e8a6-11f1-877d-2e3e77a563a0.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Sideview, LLC - Partner</dc:creator>
-      <pubDate>Wed, 25 Nov 2026 08:01:13 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8614/#v0.8.1</guid>
-    </item>
-    <item>
-      <title>Supporting Add-on for CUBE - v0.8.1 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/8613/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;- Fixed a bug where a CUBE leg that never connected (busy, no answer, invalid number, or cancelled while ringing) was indexed with a duration of 0 rather than none, so it counted as answered.  SA_cube 0.8.1 corrects legs indexed before this release.
-- New index-time field dateTimeConnect, the leg's connect time, or 0 if it never connected.  With SA_cube 0.8.1 it makes CUBE searches faster.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This app provides the index-time configuration to ingest the CDR data from Cisco Unified Border Element aka &amp;quot;CUBE&amp;quot;.       It is designed to be used in conjunction with Sideview&amp;#x27;s &amp;quot;SA_cube&amp;quot; app, aka &amp;quot;Supporting App for CUBE&amp;quot;, deployed on your Search Head tier.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/22565c94-e8a6-11f1-8542-2e585a8bbf0e.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Sideview, LLC - Partner</dc:creator>
-      <pubDate>Wed, 25 Nov 2026 08:00:08 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8613/#v0.8.1</guid>
-    </item>
-    <item>
-      <title>Supporting App for Cisco Meeting Server - v0.6.4 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/8413/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;- Fixed a bug, introduced in 0.6.3, where Cisco Meeting Server calls merged together over longer time ranges, giving inflated concurrency, repeated rows and a &quot;Limit of '100' for values reached&quot; message.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This is a Supporting App designed to be deployed alongside Sideview&amp;#x27;s commercial &amp;quot;Cisco CDR Reporting and Analytics&amp;quot; app.  It provides the Splunk configuration to ingest the CDR data from Cisco Meeting Server. Additionally it contains various pieces of Splunk configuration and logic that are used by Cisco CDR Reporting and Analytics, to make the CMS CDR work within its user interfaces.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/0931dd98-e8a5-11f1-8542-2e585a8bbf0e.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Sideview, LLC - Partner</dc:creator>
-      <pubDate>Wed, 25 Nov 2026 07:52:22 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8413/#v0.6.4</guid>
-    </item>
-    <item>
-      <title>Sideview Supporting App for Webex - v0.9.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/8429/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* The per-user statistics on the Webex call detail page no longer draw empty charts for records that have no value for the chosen statistic.
-* The per-user statistics on the Webex call detail page now chart latency once, as &quot;shared&quot;, because Webex reports the same latency for both directions.
-* Webex calls now have callingPartyName and calledPartyName, from the Webex user on each record: the caller on outgoing legs, the called party on incoming ones.
-* Webex calls now have orig_device_type and dest_device_type, and meeting participants orig_device_type, for example webexapp_teams, webexapp_windows, teams_device or wxc_device.
-* Webex calls now have clientType, as meeting participants already did, and new panels on the home page chart clientType for calls and for meetings.
-* Webex calls from a desk phone now have the phone model as origProductName or destProductName.
-* On Webex meeting quality records, the participant's hardware model is now origProductName rather than origDeviceName.
-- Webex calls now have cause_description, from Webex's &quot;Call outcome reason&quot; (for example Normal or UnassignedNumber).
-- Webex meeting participants now have callingPartyName, and callingPartyNumber where Webex has a phone number for them.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This Supporting App adapts data indexed via Splunk&amp;#x27;s &amp;quot;Cisco Webex Add-on for Splunk&amp;quot; allowing users to leverage that data within Sideview&amp;#x27;s commercial app &amp;quot;Cisco CDR Reporting and Analytics&amp;quot;.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/df9a476a-e8a2-11f1-8542-2e585a8bbf0e.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Sideview, LLC - Partner</dc:creator>
-      <pubDate>Wed, 25 Nov 2026 07:38:12 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8429/#v0.9.0</guid>
-    </item>
-    <item>
-      <title>Sideview Supporting Add-on for Webex - v1.0.2 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10065/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;- Webex meeting participants can now be found by their phone number in the Calls page, where Webex has one for them.  Applies to newly indexed data only.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This Supporting App makes some small index-time modifications to the data ingested via Splunk&amp;#x27;s &amp;quot;Cisco Webex Add-on for Splunk&amp;quot;.  This patches some problems in that app and also allows for various improved functionality.  It is designed for use with our SA_sideview_webex which you install on your Search Head tier.
-
-Both of those apps uses together allow users to leverage all of this webex data within Sideview&amp;#x27;s commercial app &amp;quot;Cisco CDR Reporting and Analytics&amp;quot;&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/7ecc6888-e8a1-11f1-8c3c-26281efc7d25.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Sideview, LLC - Partner</dc:creator>
-      <pubDate>Wed, 25 Nov 2026 07:27:00 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10065/#v1.0.2</guid>
-    </item>
-    <item>
-      <title>Supporting App for AXL - v1.2.12 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/4640/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;- Fixed a bug where the Device Detail page showed a Python traceback when no AXL connection had been set up yet. It now says the app has not yet been configured.
-- Fixed a bug in Update Credentials where an empty or invalid host, port, username or password was saved and showed a Python traceback. It now says what is wrong and saves nothing.
-- Update Credentials now has a &quot;test connection&quot; link next to each publisher, which runs ciscoaxlhealth for it in a new tab.
-- Fixed a bug in Update Credentials where the Edit Password field showed the new password as it was typed, and where a failed edit or delete showed no error message.
-- The time range options in the TimePicker module have been updated to group less used time ranges into an &quot;Other&quot; submenu.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This is a Supporting Add-on designed to be used with Sideview&amp;#x27;s App &amp;quot;Cisco CDR Reporting and Analytics&amp;quot;.  
-
-This app uses Cisco AXL to retrieve device information from CUCM for all devices known to the system, including users (names, departments, email addresses, etc...) and lines associated with the devices, model name, security profile and calling search space, protocol, and more.
-
-This app also provides 2 custom search commands,  &amp;quot;ciscoaxl&amp;quot; and &amp;quot;ciscoaxlquery&amp;quot; that could be used more generically to query and retrieve any information you can get from AXL.
-
-NOTE:  You can install this app from Splunkbase but in order to use it, you&amp;#x27;ll have to contact Sideview to get a 90 day trial license.  https://sideviewapps.com/documentation/supporting-axl-for-cisco-cdr-reporting-analytics-installation-and-setup
-
-Contact us with any questions!&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/a6252948-e8a0-11f1-877d-2e3e77a563a0.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Sideview, LLC - Partner</dc:creator>
-      <pubDate>Wed, 25 Nov 2026 07:22:14 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/4640/#v1.2.12</guid>
     </item>
   </channel>
 </rss>
