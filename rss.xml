@@ -6,7 +6,692 @@
     <description>a list of Newly/updated Splunk apps</description>
     <atom:link href="https://peax-splunk.github.io/splunkbase_rss_feed/rss.xml" rel="self"/>
     <language>en-us</language>
-    <lastBuildDate>Thu, 03 Dec 2026 08:30:48 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 06:55:40 +0000</lastBuildDate>
+    <item>
+      <title>Splunk Infrastructure Monitoring Add-on - v1.3.2 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/5247/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;[https://help.splunk.com/en/splunk-it-service-intelligence/extend-itsi-and-ite-work/splunk-infrastructure-monitoring-add-on/1.3/overview/release-notes-for-splunk-infrastructure-monitoring-add-on](https://help.splunk.com/en/splunk-it-service-intelligence/extend-itsi-and-ite-work/splunk-infrastructure-monitoring-add-on/1.3/overview/release-notes-for-splunk-infrastructure-monitoring-add-on)&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Splunk Infrastructure Monitoring Add-on provides the following features to ingest Infrastructure Monitoring metrics and event data into Splunk.
+
+Modular input:
+
+The Splunk Infrastructure Monitoring modular input uses Infrastructure Monitoring SignalFlow computations to stream metrics from Infrastructure Monitoring into Splunk using a long-standing modular input job. You can use this metrics data in Splunk apps with a persistent cache and query mechanism.
+
+Custom search command:
+
+The Splunk Infrastructure Monitoring Add-on includes an SPL command called &amp;#x27;sim&amp;#x27; that accesses your Infrastructure Monitoring instance and brings metrics and events data into Splunk without adding the information to any of your indexes. This means you can use SPL to further manipulate and use the Infrastructure Monitoring data once it&amp;#x27;s in your Splunk environment. The add-on also enables Splunk IT Service Intelligence (ITSI) correlation searches to bring useful data into ITSI.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/0f2eeb9c-ed8b-11f1-9b37-a60c309b68fe.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 05:29:12 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/5247/#v1.3.2</guid>
+    </item>
+    <item>
+      <title>Log10x App - v1.3.5 [New App Release]</title>
+      <link>https://splunkbase.splunk.com/app/9866/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* The first field replay after the app is installed or upgraded reads every compact event, whenever it was indexed, so `tx` gives the add-on fields of events indexed before the install too.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Send Splunk the logs that sampling and filters keep out to fit the license, on that same license. Compact events take a fraction of the volume and expand back byte-identical at search time; classic dashboards keep their SPL, and one command covers the search bar, saved searches, alerts and the REST API.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;With the Log10x App, Splunk can index compact log events and still search, chart and alert on the original lines. The 10x Receiver stores each event as a template hash plus the values that change, so a stream of repeated patterns takes less of the license. On the OpenTelemetry demo, Splunk&amp;#x27;s license meter counted 63.91% fewer bytes, encoded events and templates included, and every line expanded back byte-identical with the Receiver settings in the installation steps (measurement: https://github.com/log-10x/benchmarks/tree/main/splunk-license). The same license then holds more: sources that were sampled, filtered or kept out of Splunk to stay under the limit can come back, or the license can be smaller.
+
+To search by what the lines say, write the tx macro in front of an ordinary search: index=my_index `tx` &amp;quot;payment failed&amp;quot; NOT retry. It runs as native SPL in the search bar, Dashboard Studio, saved searches and alerts, and NOT, OR, groups, phrases, field conditions, and values such as IP addresses and hostnames behave as they do on the original data. Classic dashboards keep their SPL: the browser sends each panel&amp;#x27;s search to the app, which rewrites it on the server. An alert created in the app&amp;#x27;s Compile Alert view is compiled once into a native saved search.
+
+The 10x Receiver produces compact events, and it is free on up to 10 nodes (https://www.log10x.com/pricing). No sign-up is required: with no license token it runs the full product on up to 10 nodes, air-gapped, with no expiry (https://doc.log10x.com/manage/license/). The app itself is open source under the MIT license.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/50cec602-ef99-11f1-989e-dae5543f87a6.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Tal Weiss</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 04:18:47 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/9866/#v1.3.5</guid>
+    </item>
+    <item>
+      <title>Splunk Add-On for OpenTelemetry Collector - v0.166.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7125/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Add-On with Splunk OpenTelemetry Collector v0.166.0
+
+[Release Notes](https://github.com/signalfx/splunk-otel-collector/releases/tag/v0.166.0)&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Use the Splunk Add-on for OpenTelemetry Collector to collect traces and metrics for Splunk Observability Cloud.
+To learn more about how Splunk Observability Cloud works with your environment to provide data, see https://help.splunk.com/en/splunk-observability-cloud/get-started&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/d5a09cc8-ef91-11f1-ab11-62f8837eda3c.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 03:37:33 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7125/#v0.166.0</guid>
+    </item>
+    <item>
+      <title>Splunk Add-On for OpenTelemetry Collector (for Windows x86_64) - v0.166.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/8699/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Add-On with Splunk OpenTelemetry Collector v0.166.0
+
+[Release Notes](https://github.com/signalfx/splunk-otel-collector/releases/tag/v0.166.0)&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Use the Splunk Add-on for OpenTelemetry Collector (for Windows x86_64)  to collect traces and metrics for Splunk Observability Cloud on Windows amd64  machines.
+To learn more about how Splunk Observability Cloud works with your environment to provide data, see https://help.splunk.com/en/splunk-observability-cloud/get-started&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/aba4f568-ef91-11f1-86df-e6fd4c89635f.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 03:28:49 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8699/#v0.166.0</guid>
+    </item>
+    <item>
+      <title>Splunk Add-On for OpenTelemetry Collector (for Linux x86_64) - v0.166.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/8698/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Add-On with Splunk OpenTelemetry Collector v0.166.0
+
+[Release Notes](https://github.com/signalfx/splunk-otel-collector/releases/tag/v0.166.0)&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Use the Splunk Add-on for OpenTelemetry Collector (for Linux x86_64)  to collect traces and metrics for Splunk Observability Cloud on Linux amd64  machines.
+To learn more about how Splunk Observability Cloud works with your environment to provide data, see https://help.splunk.com/en/splunk-observability-cloud/get-started&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/67b64280-ef91-11f1-989e-dae5543f87a6.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 03:26:23 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8698/#v0.166.0</guid>
+    </item>
+    <item>
+      <title>Splunk Connect for OTLP - v0.166.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/8704/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Splunk Connect for OTLP v0.166.0
+
+[Release Notes](https://github.com/signalfx/splunk-otel-collector/releases/tag/v0.166.0)&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Splunk Connect for OTLP is a technical addon that exposes a OTLP endpoint for consumption of logs, traces and metrics. OTLP stands for OpenTelemetry Protocol, a standard communication protocol to transmit signals using Protobuf over gRPC or HTTP.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 03:20:05 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8704/#v0.166.0</guid>
+    </item>
+    <item>
+      <title>API Data Input - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/8292/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;### Splunk 10 support
+
+* Works with Splunk Enterprise 10.x and its Python 3.13 runtime.
+* Fixed the Manage page sometimes showing no inputs, or staying on &quot;loading…&quot;, on Splunk 10.
+* Fixed tabs and controls losing their styling after being clicked.
+* The app's pages now show icons in the Splunk 10 sidebar navigation.
+
+### Security
+
+* External APIs now have their SSL certificates verified by default. If an API uses a self-signed certificate, turn off **Verify SSL certificate** on that input.
+* **Action may be needed after upgrading:** inputs that call APIs with self-signed or otherwise untrusted certificates will fail until you turn off **Verify SSL certificate** on them.
+
+### Reliability
+
+* Scheduled inputs no longer occasionally run twice for the same schedule time, which could create duplicate events.
+* Requests to external APIs now time out instead of hanging, so one slow API can no longer stop every other input.
+* KV Store outputs now handle API responses with more than 1,000 records.
+* After a Splunk restart, inputs wait longer for the KV Store to start, and no longer log an error while it does.
+
+### Other improvements
+
+* Updated the user interface components to their current stable versions.
+* The package is about 45% smaller.
+* Browsers no longer offer to autofill form fields (for example, suggesting contacts in Safari).
+* The API URL field now starts empty instead of pre-filled with an example URL.
+
+**Compatibility:** tested on Splunk Enterprise 10.6. Existing inputs and settings carry over when you upgrade.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Polls external REST APIs on a schedule and ingests JSON response data into Splunk indexes or KV store collections, with UI-driven configuration for managing multiple inputs.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This Splunk app simplifies the data onboarding process, especially for non-technical users. Pull data from any JSON REST API into Splunk indexes or KV Store collections, with a visual form to preview, filter and reshape the data and a cron schedule for each input. No code required.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/c7f89080-ef7d-11f1-9050-5af2b8d9a4f1.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Jacob Anderson</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 01:05:39 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8292/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>CX Diag - v1.1.2 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10495/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Production release 1.1.2 updates the Splunk CX Diag workflow with direct links to the published Cisco CXD customer guidance for token creation, app-based collection, CLI and PowerShell upload, existing bundles, browser upload, and troubleshooting. It also includes the current diagnostic generation and upload experience.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Generate and upload Splunk diagnostic bundles to Cisco CXD service requests.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Splunk CX Diag helps Splunk Enterprise administrators and support engineers generate, retain, review, and upload diagnostic bundles to an existing Cisco CXD service request. It provides a guided GUI plus Linux CLI/SSH and Python-independent Windows Universal Forwarder workflows, with legacy and modern Splunk Enterprise package tracks.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/d2623df6-ef68-11f1-9050-5af2b8d9a4f1.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Tony Welsh</dc:creator>
+      <pubDate>Thu, 03 Dec 2026 22:30:02 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10495/#v1.1.2</guid>
+    </item>
+    <item>
+      <title>Proofpoint Email Security App For Splunk - Remote Syslog - v1.1.1 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/3727/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Updated to support new Splunk Versions&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Splunk users can get a better handle on overall security posture by correlating Proofpoint Email Protection data with other security and machine-generated data. The Proofpoint Email Security App For Splunk allows users to use the Email data model against filtering and mail logs without further customizations, and eliminates the need to understand PPS  filtering data format.
+
+• Delivers visibility into today’s advanced attacks such as ransomware, business email compromise (BEC), impostor, and credential phishing attacks
+• Automates sending of email  flter logs from Email Protection to Splunk Enterprise and Splunk Enterprise Security, from one or many sources
+• Provides visibility into email activity, threats and data exfiltration by attackers and malicious insiders
+• Consolidates reporting and provides comprehensive visibility by correlating email and other data sources in Splunk&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/8b68d34a-eebb-11f1-b489-16e33b06b25f.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Proofpoint Splunk Integrations</dc:creator>
+      <pubDate>Thu, 03 Dec 2026 21:35:07 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/3727/#v1.1.1</guid>
+    </item>
+    <item>
+      <title>Proofpoint Email Security Add-On using Remote Syslog - v1.0.11 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/3080/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Updated to support new Slunk Versions.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Customers interested in integrating Proofpoint Protection Server (PPS) logs with Splunk can utilize this custom-built add-on. This technology add-on focuses on normalizing the filter logs based on the Splunk Common Information Model (CIM) for email.
+
+By normalizing filtering data produced by PPS to CIM-compliant Email data model, Splunk users can perform search, report or other operations they have built using the Email data model against PPS filtering data without further customizations, which eliminates the need to understand PPS filtering data format.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/3928a764-eeba-11f1-b14f-9666e1e908db.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Proofpoint Splunk Integrations</dc:creator>
+      <pubDate>Thu, 03 Dec 2026 21:27:23 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/3080/#v1.0.11</guid>
+    </item>
+    <item>
+      <title>Jamf Pro Add-on - v3.0.5 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/4729/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;# Jamf Pro Add-on for Splunk — Changelog
+
+***
+
+## Version 3.0.5
+
+### Bugs Fixed
+
+* **Bug fix:** An unhandled error caused by a null `lastContact` value on a device record terminated import runs. ([issue #6](https://github.com/Jamf-Concepts/jamf-pro-addon-for-splunk/issues/6)) This affected the Computer Inventory input when **Days since last check-in** was set. Computers that have never checked in are now treated as outside the check-in window. Thank you @Kirkov22 for reporting this and suggesting the fix.
+* **Bug fix:** The same kind of error stopped Mobile Device Inventory runs when **Days since last check-in** was set and a device had no inventory date.
+* **Bug fix:** Mobile Device Inventory runs failed if **Platforms** was left empty. An empty selection now means all platforms.
+* **Bug fix:** With **Event time format** set to *Last inventory update (report date)*, a computer with no inventory date produced no events. Its events are now written using the time of the import.
+* **Bug fix:** With **Skip unchanged** on, devices with no inventory date were re-imported on every run. They're now imported once, then skipped until they report inventory.
+
+### Updates
+
+* Unexpected errors during an import run are now reported as `jamf:input:error` events instead of appearing only in Splunk's internal logs. A run that stops part way no longer advances the Skip unchanged checkpoint, so the next run picks up where it left off.
+* **Days since last check-in** is deprecated. Skip unchanged already leaves out devices that haven't sent new inventory, so this setting now only affects the first run, or runs with Skip unchanged off.
+
+## Version 3.0.4
+
+&gt; **Compatibility Note:** This release requires Splunk Enterprise or Splunk Cloud Platform **10.2 or later** (i.e., the Splunk versions that support the Python 3.13 interpreter.)
+
+&gt; Jamf is no longer publishing a Python 3.9-compatible version of this add-on on Splunkbase. Python 3.9 is end of life and continued support would require the inclusion of Python packages that have unpatched vulnerabilities and outdated cryptography libraries. Additionally, Splunk Cloud 10.6 drops 3.9 support entirely and the current version of Splunk AppInspect will not permit Splunkbase release of add-ons pinned to Python 3.9. If your Splunk environment only has Python 3.9 available, you'll need to upgrade Splunk before installing this or future versions of the add-on. Please contact Jamf Support if you are unable to update to a modern version of Splunk.
+
+### Updates
+
+The only change is moving the Computer Inventory input from the `v1/computers-inventory` Jamf Pro API endpoint to the more modern /v4 endpoint. The structure of the JSON data returned by the v1 and v4 endpoints is similar so most reports and queries should continue to work without change, with one notable exception — the date-time when a device last contacted Jamf Pro.
+
+* /v1: general.lastContactTime
+* /v4: general.lastContact
+
+We felt it would be confusing if we patched a key to something other than what the API documents to maintain backwards compatibility. Therefore, we've chosen to store this key as the Jamf Pro API provides it. As a result, if you have queries that reference this key, update them to use the new key. If you have a time-series analysis that looks at a computer's records over time that references this key, use the coalesce function to ensure that your query works no matter which API version sourced the event:
+
+```bash
+eval last_contact = coalesce('general.lastContact', 'general.lastContactTime')
+```
+
+
+
+***
+
+## Version 3.0.3
+
+### Bugs Fixed
+
+* **JSON fields from Computer and Mobile Device inventory are now extracted and searchable.** Events from the Computer Inventory and Mobile Device Inventory inputs are indexed as JSON, but their sourcetypes were configured so Splunk performed no field extraction — the raw event was visible in search results, yet individual fields (e.g. computer name, hardware, operating system, extension attributes) could not be searched, filtered, or reported on. All `jssUapiComputer:*` and `jssMobileDevice:*` sourcetypes now use JSON key-value mode, so their fields are parsed automatically. This is a search-time change, so fields are also extracted from events that were already indexed before the upgrade — no re-indexing is required.
+
+### Maintenance
+
+* The add-on version is now defined in a single place (`globalConfig.json`) and propagated to every other file (app metadata, package, and the Jamf Pro User-Agent) at build time, so the reported version can no longer drift between them.
+
+***
+
+## Version 3.0.0
+
+Version 3 is a major release. **The accompanying** [**Upgrade Guide**](Splunk-Add-On-for-Jamf%20Pro_v3-Upgrade-Guide.md) **should be reviewed before installing this version.**
+
+### Splunk Version Compatibility
+
+* Migrated from Splunk Add-on Builder (AOB) to the Universal Configuration Console (UCC) framework.
+* Upgraded Python runtime from 3.9 to 3.13. All bundled packages are now resolved at build time against Python 3.13, replacing cp39 compiled extensions that could not load under Splunk Enterprise 10.2.
+
+### New Features
+
+* **Account-driven credentials.** Jamf Pro URL, username/client ID, and password/secret are now configured once on a separate Account settings section and referenced by name from each input. Create, edit, and test accounts on the new **Configuration → Accounts** tab.
+* **In-place upgrade from v2.12.x.** On first run after upgrade, the add-on automatically migrates each existing input into the new account-driven model.
+* **Test Credentials button** on the Account form. Probes the Jamf Pro instance with entered credentials and returns verified/invalid/error feedback before save. Enforces HTTPS and rejects private/reserved/metadata IP ranges (SSRF protection).
+* **Explicit Authentication type dropdown** on the Account form (`API Client` or `Username + Password`). Replaces the 2.x convention of prefixing the username with `client:`; accounts upgraded from 2.x are auto-corrected on first run.
+* **Test Endpoint button** on the Custom API Query input form. Probes the configured endpoint against stored credentials before save, so typos are caught at edit time rather than via silent post-save failure.
+* `skip_unchanged` checkpointing on Computer and Mobile Device inputs. The add-on remembers each record's content hash between polls and suppresses events for records whose payload is byte-identical to the last fetched copy.
+* **Unified input error reporting.** Every operator-actionable failure from any input writes an event to both the add-on's input log and a searchable `sourcetype=jamf:input:error` index event. Each event carries a `category` field — `config`, `auth`, `endpoint`, or `record` — for filtering and alerting.
+* **Event time format** option on the Computer Inventory input: choose between time of import, last inventory update, or last contact time.
+* **Auth Type column** in the Accounts table shows &quot;API Client&quot; or &quot;User Account&quot; at a glance.
+* Daily polling (86400 seconds) is now the default interval for all three inputs.
+
+### Security
+
+* To guard against proxy-in-the-middle attacks, TLS certificate validation is now enforced on all connections to Jamf Pro. If your Jamf Pro server still uses a self-signed or private CA certificate, either update your Jamf Pro to use a publicly-trusted certificate or install your private certificate authority's trust chain in your Splunk server's CA-Cert store before upgrading.
+
+### Bugs Fixed
+
+* Many errors arising from incorrectly-configured inputs have been remediated. Error handling and logging have been modernized across the add-on.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This add-on supports scheduled imports of Jamf Pro data into Splunk. Dedicated options are available for Computers and Mobile Devices. Options for other data objects are also available.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/7505f784-ef53-11f1-ab11-62f8837eda3c.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Jamf Integrations</dc:creator>
+      <pubDate>Thu, 03 Dec 2026 20:56:22 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/4729/#v3.0.5</guid>
+    </item>
+    <item>
+      <title>Adjutant AI Domain Workspace - v0.3.0 [New App Release]</title>
+      <link>https://splunkbase.splunk.com/app/9691/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;# Adjutant AI Domain Workspace 0.3.0 (beta)
+
+**The Domain Workspace now runs.** Version 0.1.0 was a clickable preview
+with no searches and no data. Version 0.3.0 is the first working release
+on Splunkbase: a governed workspace over a **Domain Model**, where people
+ask questions in plain language and every answer arrives as a verified
+panel. (Version 0.2.0 was an internal milestone and was never published,
+so everything built since the preview is in this release.)
+
+## Requirements
+
+- Splunk Enterprise **9.4 or later**, on premises (built and validated on
+  10.4.1), on a single instance or a search head.
+- The **Adjutant AI** app, version **2.5.9 or later**. The workspace runs
+  its searches through it, and the Adjutant AI app keeps the workspace's
+  state in its KV Store. Its license must include the Domain Workspace.
+- For the demo: the separate **Cycle Finance demo app**
+  (`itmip_adjutantai_domainworkspace_demo`). This app is the engine and
+  holds no Domain Model of its own; opened alone, it says that no Domain
+  Model is bound, which is correct.
+
+## What you can do in 0.3.0
+
+### Work in perspectives
+
+- A vertical stack of **perspectives**, chosen for your role. Each has its
+  own tabs, a **Cockpit** of attention rules (silence means normal),
+  headline stat tiles and an **Answers** tab. The demo includes Payments
+  detail, Order to Cash, Financial crime, Compliance and an Executive
+  cockpit over a fictitious Dutch bicycle retailer.
+- **About this Domain Model** on every perspective: purpose, owner,
+  audiences, capabilities, known limitations, and how much data your
+  installation actually holds, and how fresh it is.
+- Panels behave like objects: a toolbar with pop-out and full screen,
+  Explain, About, data-quality findings and quicklinks, plus Splunk's own
+  Open in Search, Export, Inspect and Refresh. Click a panel and your next
+  question is about that panel; click again to widen back to the tab.
+- Cockpit alerts are **findings** with a severity, next steps and a proof
+  panel. *Show the evidence* jumps to that proof panel.
+
+### Ask, and see the plan first
+
+- Ask in plain language. A question is matched against the Domain Model's
+  own tested question bank inside Splunk, with **no AI model call**, and
+  you see what will run before anything runs.
+- Questions are matched in **your own language** first, then the same
+  language for another region, then the model's default language.
+  Accented letters match their unaccented forms.
+- Every search is built on the server from typed values, so typed free
+  text can never become SPL. It runs **as you**, under your existing
+  Splunk permissions, and its receipt is checked before the result is
+  recorded.
+- A question the workspace refuses is written to your Organisation's audit
+  index (with Adjutant AI 2.8.2 or later). Declared identifiers and numbers
+  of four or more digits are masked first. The workspace says &quot;The refusal
+  is logged&quot; only when it was.
+
+### Know how far to trust a panel
+
+- **Four assurance chips** on every panel, never one badge: *query* (the
+  search receipt and any search messages), *contract* (the result's shape
+  against what the model declares), *semantic* (a pass only for questions
+  tested against known correct answers) and *presentation* (anything that
+  could not be shown as intended).
+- After each answer, its claims are listed, each with what kind of claim
+  it is: observed fact, calculation, rule inference, your own assertion,
+  or missing. The server determines these labels, never the browser.
+- **Explain** describes a panel's change points, extremes and contributors,
+  computed in your browser from the rows shown. Every sentence is labelled
+  fact or calculation. No model call; nothing leaves the page.
+- **Peek** shows the exact rows a panel was drawn from. Hovering a moment
+  on one time chart shows the same moment on the time charts beside it,
+  without running a search.
+- Time charts can show **markers**, such as a maintenance window or the
+  moment an attention rule fired, and each marker names its source. A
+  marker without a declared source is refused.
+
+### See what is blocked, and why
+
+- Every panel knows which indexes, sourcetypes, lookups and eventtypes it
+  depends on, and the app measures what your installation actually has.
+  The result is worked out **per viewer**, so there is never a silent empty
+  panel:
+  - a feed nobody onboarded reads *&quot;Blocked: feed not onboarded&quot;*, with
+    the route to onboard it;
+  - an index your roles cannot search reads *&quot;Blocked: no permission&quot;*,
+    with a contact route.
+- **Data quality, measured.** A health refresh checks, per source, whether
+  Splunk's search-time field extraction silently drops fields at the end
+  of large events. It reads the limits that are actually in effect on your
+  instance (other apps can change them), not the defaults. Affected panels
+  still show their numbers, marked **degraded**, with a strip that names
+  the fields that may be incomplete and the share of events affected.
+  Findings come with remediation steps your deployment can carry out.
+
+### Work cases with the Interactive Report (first version)
+
+- A report turns a recurring question into a **work queue**. Each result
+  row becomes one work item, and the same finding on a later run is the
+  same item, never a duplicate.
+- Claim items, add notes, close, reopen or mark for investigation. Every
+  action is written to the audit index, and the report's **ledger** shows
+  those events, as far as your permissions allow.
+- Run a report on demand, or enable its schedule. Its scheduled search is
+  created **disabled**.
+- **Export the queue to Excel**, with a sheet stating who generated it.
+- See who else has the report open.
+
+### Keep and prove your work
+
+- **Sessions.** If you saved changes in another window, the two are
+  merged, or the save is refused and names what both windows changed. A
+  save retried after a lost connection is stored once.
+- **Evidence snapshots** are created on the server, sealed with a hash,
+  and checked again when reopened.
+
+### For administrators
+
+- The **Domain Model inspector** lists every part of the model with its
+  hash, layer, dependencies and per-viewer verdict.
+- **Materialize** creates and updates the model's Splunk objects, with a
+  status for each one. A search someone edited by hand is **reported as
+  drift and left alone**; only an explicit *Repair drift* puts it back.
+- **Health refresh** re-measures what your installation holds. It can run
+  under a service account you configure, and if that account cannot sign
+  in, it says so instead of falling back to admin.
+- **Customer overlays**: adjust the model's panels, knowledge entries,
+  tabs and perspectives without changing the vendor version, and revert
+  at any time.
+- Two tools ship in `bin/`: `adw_selftest.py` proves an installation end
+  to end, checking answers against known correct results, and puts back
+  everything it changed. `adw_demo_ingest.py` loads the demo data, also
+  on a Search Head Cluster.
+- A **Getting started** view: from install to a working demo in about ten
+  minutes.
+
+### When something goes wrong, it says so
+
+- If the workspace cannot start, it names the reason: the Adjutant AI app
+  is not installed or not enabled, did not answer within 30 seconds, speaks
+  a different API version, is older than 2.5.9, or its license does not
+  include the Domain Workspace.
+- A panel that fails while drawing shows &quot;This panel did not render&quot;, with
+  a reference to quote, and the rest of the workspace keeps working.
+  *Show again* redraws it from the data already fetched, without running a
+  search.
+
+## For Domain Model authors
+
+Attention rules, their card texts, stat tiles, value order, compared
+columns, the default perspective and the Ask box example are all declared
+in the Domain Model. The workspace carries no vocabulary of its own.
+
+## Changed since the 0.1.0 preview
+
+- The clickable preview is gone: the &quot;About this preview&quot; view and the
+  &quot;Domain Workspace (interactive preview)&quot; view no longer ship. The working
+  workspace replaces them.
+- The demo moved into its own app, the Cycle Finance demo app. This app
+  is the engine.
+
+## Known limitations
+
+- This is a beta over a demo domain. Bringing your own Domain Model is not
+  self-service yet.
+- Customer overlays cannot change a search (SPL) yet; the workspace
+  refuses that by name.
+- The work queue exports to Excel only; PDF is declined for now.
+- The demo data is synthetic and dated. Regenerate it for a fresh demo
+  day with one command.
+- One demo feed, `lease_ledger`, is deliberately missing, so you can see
+  the blocked state.
+
+## Privacy and security
+
+- No telemetry, no phone-home and no external scripts, fonts or CDNs.
+  Nothing leaves your Splunk instance.
+- Every interactive search runs as the logged-in viewer, under their own
+  Splunk permissions.
+- The app ships no enabled inputs, no indexes and no enabled scheduled
+  searches.
+
+## Upgrading
+
+- From 0.1.0, no action is required: install over it and restart Splunk.
+  To see the workspace with data, install the demo app and load its data
+  (see the installation notes).&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;A three-minute clickable preview of the Adjutant AI Domain Workspace (mockup): interact with Splunk in plain language and get verified panels and answers instead, governed, on-premises, under your own RBAC. Fictitious data, no searches, no setup. See the concept, then tell us what your domain needs.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;At first glance this looks like another dashboard. That is exactly the misunderstanding this preview exists to correct, and it takes three minutes to see why.
+
+A dashboard answers the questions somebody predicted. The Adjutant Domain Workspace answers the question you actually have, and can defend the answer. Anyone on the business side asks in plain language. Before anything runs, the plan is shown: which reviewed search, which parameters, what it costs. Execution happens under the asker&amp;#x27;s own Splunk roles. The answer arrives as a verified panel, every claim labelled as fact, calculation or interpretation. The AI never writes search language and never produces a number; Splunk computes everything. And when the data cannot answer, the workspace says so and names the missing feed, instead of showing a confident guess or an empty panel.
+
+What ships here is a clickable mockup with fictitious data (a bicycle retailer&amp;#x27;s finance domain) and a guided tour, deliberately released before the code so early eyes can shape the product. The next release adds a narrated walkthrough video; the one after adds the running Domain Workspace. Nothing in this app runs searches, stores data, or calls anything external.
+
+If you run a SOC. Your world already contains everything here under different names. The Domain Model is your use case library made executable, with entities and relations instead of a wiki page. The question bank is your detection catalogue&amp;#x27;s little sibling for investigation questions, proven nightly. The Interactive Report is your triage queue with stable work items instead of a spreadsheet export. Per viewer honesty is your RBAC, finally reflected in what the assistant is willing to promise. The first shipped domain is finance because fraud made a vivid demo, but the runtime is domain generic by constraint: a security Domain Model runs on the identical engine, and the roadmap&amp;#x27;s first-light model over _internal is the same idea pointed at Splunk itself.
+
+Feedback, criticism and design partner interest: eduard.lekanne@thedutchdatadifference.nl. Tell me which claim you do not believe; that is the most useful mail you can send.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/3ff98174-ef3e-11f1-989e-dae5543f87a6.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Eduard Lekanne</dc:creator>
+      <pubDate>Thu, 03 Dec 2026 17:36:35 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/9691/#v0.3.0</guid>
+    </item>
+    <item>
+      <title>Zero Networks Add-on for Splunk - v2.0.11 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/6539/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Added support for Activity Sync logs from Zero Networks.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Bring Zero Networks visibility into Splunk. This add-on collects Zero Networks audit logs and ingests network, RPC and identity activity streamed via Activity Sync, providing field extractions so security teams can investigate access, monitor segmentation policy changes and correlate Zero Networks events with the rest of their data.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/94d570fc-ef3b-11f1-8424-22e86dcad864.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Nicholas DiCola</dc:creator>
+      <pubDate>Thu, 03 Dec 2026 17:23:53 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/6539/#v2.0.11</guid>
+    </item>
+    <item>
+      <title>Securosys Primus HSM App for Splunk - v1.2.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/4236/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;## What's new in 1.2.0
+
+**Primus HSM v2 firmware is being dropped.**
+Version 1.2.0 targets PrimusHSM v3 firmware only.
+All v2-specific content has been removed.
+
+**Renamed (clean naming convention)**
+| Was | Now |
+| --- | --- |
+| HSM Device Details v3.x | **HSM Device Details** |
+| HSM User Details v3.x | **HSM User Details** |
+| Billing Report v3.x | **Billing Report** |
+| User Activity Report v3.x | **User Activity Report** |
+
+**Alert and Reports query changes**
+The queries of both default Alerts and Report have been updated
+and are now standardized across.
+Removed duplication and redundancy in the queries as well as optimized the search patterns.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Securosys Primus HSM App for Splunk provides operators of Primus HSM appliances with a superior monitoring option.
+The Primus HSM App works on syslog events and supports all Securosys Primus HSM Series appliances.
+The app allows operators to keep track of all devices of their HSM clusters on central dashboards and reports.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/af7b45e8-ef28-11f1-b489-16e33b06b25f.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Securosys SA</dc:creator>
+      <pubDate>Thu, 03 Dec 2026 17:03:02 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/4236/#v1.2.0</guid>
+    </item>
+    <item>
+      <title>Hurricane Labs Add-on for Proofpoint Cloud Threat Response (CTR) - v1.0.7 [New App Release]</title>
+      <link>https://splunkbase.splunk.com/app/10579/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;The Inputs page no longer fails with `CredentialNotExistException ... realm=TA-proofpoint_ctr, user=&lt;another add-on's input&gt;` on Splunk instances where another add-on's input in `inputs.conf` holds an encrypted (masked) value, such as Splunk Cloud search heads. The add-on now reads and decrypts only its own `proofpoint_ctr_incidents://` stanzas. This also fixes editing, enabling or disabling an input and deleting an account in the same situation.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This add-on collects Proofpoint Cloud Threat Response incidents from the Threat Protection Incidents API using a modular input. Events are written to Splunk as JSON with sourcetype proofpoint:ctr. The app includes field extractions, CIM-oriented search-time field aliases, eventtypes, tags, and macros for Email, Alert, and Change use cases.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Hurricane Labs</dc:creator>
+      <pubDate>Thu, 03 Dec 2026 15:13:36 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10579/#v1.0.7</guid>
+    </item>
+    <item>
+      <title>Recorded Future App for Splunk - v3.4.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/4920/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;## 3.4.0] (2026-12-03)
+
+### Improvements
+
+* Identity lookups can now be accessed if you have the identity
+  module.
+* Added an Autonomous Threat Operations (ATO) dashboard that brings
+  Detect profiles and results together with Threat Hunt profiles,
+  runs, and results.
+* Added the **Smaller Correlation Bundles** setting to reduce Search
+  Head Cluster replication size.
+* Introduced compatibility with Splunk 10.6
+
+### Deprecations
+
+* The legacy URL lookup endpoint
+  (`/services/TA-recordedfuture/lookup_url`, which calls
+  `/lookup/url`) is deprecated and will be removed by the end of July 2027.
+  Use the `/services/TA-recordedfuture/enrich` endpoint instead.
+
+### Bugfixes
+
+* Fixed multivalue alert fields being flattened when alerts are
+  indexed into a summary index.
+* Fixed oversized Playbook Alerts being dropped instead of reduced to
+  fit the KV Store document-size limit.
+* Added validation to prevent Sigma searches without an index from
+  running across unintended indexes.
+* Fixed automatic ATO Threat Hunt execution being unavailable when
+  only Sigma Rule Targets are configured.
+* Fixed ATO Sigma Rule Validation failing when a Sigma rule contains a
+  dotted field name.
+* Fixed drill-down links in Splunk ES Findings and the Classic Alerts
+  dashboard when Splunk passes the `deeplink` token as
+  `form.deeplink`.
+* Fixed risk-list fetching during setup so it does not depend on the
+  `is_configured` flag being present or persisted first.
+* Fixed per-category Playbook Alert ingestion failures being silently
+  skipped; failures are logged and retried on a later run.
+* Fixed ATO Detect hits from Datamodel correlations showing Mode
+  &quot;Index&quot; and the index as Target in the Detect Results of the ATO
+  dashboard; they now show Mode &quot;Datamodel&quot; and the datamodel and
+  dataset as Target. Hits stored by app versions before 3.4 are not
+  updated and still show Mode &quot;Index&quot;.
+* Fixed Datamodel correlation hits being stored without a unique ID,
+  which made the nightly back-fill store every hit again. Existing
+  Datamodel and Regular correlation searches are updated automatically
+  after the next risk list download. Deprecated Splunk ES (Accelerated
+  Data Model) correlations are not updated: open and save each one
+  again to apply the fix (saving converts it to a Datamodel
+  correlation).
+
+### Changes
+
+* Removed `state_change_requires_restart = true` from the `[install]`
+  stanza in `app.conf` to address Splunk Cloud compatibility
+  requirements.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Recorded Future app for Splunk
+
+Make fast and informed incident verdicts, expand detection incidents in your network and monitoring of emerging external threats to your organization. See the power of Recorded Future and Splunk together.
+
+Current version of Enterprise Security in-support: 8.7.x, 8.6.x, 8.5.x
+
+Start a free 30-day trial: https://go.recordedfuture.com/splunk-integration-trial
+
+Configure Guide for Splunk Enterprise &amp;amp; Enterprise Security: https://assets.recordedfuture.com/Install%20Guides/Splunk-v2-Installation-Guide.pdf
+
+Known issues:
+- After upgrading the application on Splunk 10, two versions of the app run simultaneously for approximately 10 minutes. During this period, the UI is served from the new version, while the backend processes from both the old and new versions are active in parallel. This can lead to unexpected frontend behavior.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/37c85d98-ef22-11f1-8c0e-9e9876674e16.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Recorded Future</dc:creator>
+      <pubDate>Thu, 03 Dec 2026 15:00:31 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/4920/#v3.4.0</guid>
+    </item>
+    <item>
+      <title>Apto Solutions Telemetry Technical Add-on - v2.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7262/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;November 11, 2026 • Version 2.1.0
+
+\- New data feed risk based score added to improve MTTR and MTTD
+
+\- New monthly reporting searches packaged with app to reduce platform impact when manually running searches.
+
+\- Resolved bug with dormant user searches causing certain user groups to be ommited.
+
+\- Resolved bug causing license usage information to not be collected correctly.
+
+\- New utility macros added to provide improved investigative capabilitites.
+
+\- Resolved bug in the error message text presented when mis-configuring the API Endpoint URL field.&amp;#x20;
+
+\- Increased the maximum allowed length of the API Endpoint URL to 250 characters.
+
+\- New search to pull certificate expiry inventory for proactive alerting on when certificates are due to expire and need to be refreshed.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Experience enhanced security and stability with the Apto Telemetry App for Splunk. This app integrates seamlessly with Apto’s Operate and Support services, providing a proactive and methodological approach to managing and monitoring your Splunk platform.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/139fedc6-ef29-11f1-8c0e-9e9876674e16.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Apto Solutions</dc:creator>
+      <pubDate>Thu, 03 Dec 2026 14:58:54 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7262/#v2.1.0</guid>
+    </item>
+    <item>
+      <title>Threat Hunting Essentials - v1.3.193 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7633/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits, etc.
+
+It is a must-have app, which hunts for presence of advanced persistent threats (APTs), threat actors, state-sponsored attackers, malware, and exploits in your organization&amp;#x27;s assets. All detected malware, exploits, and threat actors are mapped to the MITRE ATT&amp;amp;CK framework, providing deep insight into potential risks.
+
+Threat Hunting Essentials detects a wide range of malware tools used by threat actors, including:
+
+1. Backdoor.
+2. Worms.
+3. Ransomware.
+4. Bots.
+5. Trojan horses.
+6. Keyloggers.
+7. Rootkits.
+8. Spyware.
+9. Fileless malware.
+10. Cryptojacking.
+11. Wiper malware.
+12. Adware.
+14. Viruses
+15. P2P-Worm
+16. Internet Worms
+17. Net-worm
+18. Clickjacking
+19. Cryptominer
+20. Fileless malware
+
+You can easily configure the scan interval in the app’s settings. The real-time scan feature continuously monitors for threats in near real-time, as allowed by Splunk.
+
+Information Use: Your email address is used to improve detection logic based on your feedback. Additionally, we may notify you about app upgrades, updates, or changes to features, user agreements, or the privacy policy.
+
+For Premium Version - Contact sales https://www.avertpoint.com/contactus.html&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/e399618c-ef0c-11f1-a291-36cfba5a9fb7.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Cyber Essentials Avertpoint</dc:creator>
+      <pubDate>Thu, 03 Dec 2026 14:36:13 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7633/#v1.3.193</guid>
+    </item>
+    <item>
+      <title>Add-on for Salesforce ITSM - v1.0.0 [New App Release]</title>
+      <link>https://splunkbase.splunk.com/app/10600/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;The initial release of the Salesforce ITSM add-on for Splunk integrates Splunk with the Salesforce CMDB and Service Graph, automatically keeping your configuration items (CIs) up to date using the data you already collect.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Discover infrastructure and applications from your Splunk data and keep your Salesforce CMDB populated with up-to-date configuration items and relationships.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/9e78b732-eedb-11f1-9ba1-ba683a81a020.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Salesforce Inc</dc:creator>
+      <pubDate>Thu, 03 Dec 2026 12:04:31 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10600/#v1.0.0</guid>
+    </item>
+    <item>
+      <title>Gigamon - CIM - v1.5.2 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7509/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;This release adds CEF mappings alongside the existing JSON mappings. CEF AMI attributes are mapped from their CEF field names to the corresponding CIM fields, while the existing JSON mappings remain available.
+
+| Dataset name                   | CEF AMI attributes                                                                                                                                                            | JSON AMI attributes                                                                                                       |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| DNS                            | GigamonMdata_dns_host_type, GigamonMdata_dns_host_addr, GigamonMdata_dns_host_addr6, GigamonMdata_dns_host                                                                    | dns_host_type, dns_host_addr, dns_host_addr6, dns_host                                                                    |
+| DNS                            | GigamonMdata_dns_reverse_addr, GigamonMdata_dns_reverse_addr6, GigamonMdata_dns_tunneling, GigamonMdata_dns_message_type                                                      | dns_reverse_addr, dns_reverse_addr6, dns_tunneling, dns_message_type                                                      |
+| DNS                            | GigamonMdata_dns_arcount, GigamonMdata_dns_ancount, GigamonMdata_dns_nscount, GigamonMdata_dns_qdcount                                                                        | dns_arcount, dns_ancount, dns_nscount, dns_qdcount                                                                        |
+| DNS                            | GigamonMdata_dns_name, GigamonMdata_dns_query, GigamonMdata_dns_query_type, GigamonMdata_dns_reply_code                                                                       | dns_name, dns_query, dns_query_type, dns_reply_code                                                                       |
+| DNS                            | GigamonMdata_dns_transaction_id, GigamonMdata_dns_response_time, GigamonMdata_dns_ttl                                                                                         | dns_transaction_id, dns_response_time, dns_ttl                                                                            |
+| Certificates                   | GigamonMdata_ssl_validity_not_before, GigamonMdata_ssl_validity_not_after, GigamonMdata_ssl_cipher_suite_id, GigamonMdata_ssl_protocol_version                                | ssl_validity_not_before, ssl_validity_not_after, ssl_cipher_suite_id, ssl_protocol_version                                |
+| Certificates                   | GigamonMdata_ssl_ext_sig_algorithm_scheme, GigamonMdata_ssl_ext_sig_algorithm_sig, GigamonMdata_ssl_certificate_signature_algo_oid, GigamonMdata_ssl_cert_ext_key_purpose_oid | ssl_ext_sig_algorithm_scheme, ssl_ext_sig_algorithm_sig, ssl_certificate_signature_algo_oid, ssl_cert_ext_key_purpose_oid |
+| Certificates                   | GigamonMdata_ssl_issuer, GigamonMdata_ssl_certificate_issuer_e, GigamonMdata_ssl_certificate_subject_e, GigamonMdata_ssl_certificate_dn_subject                               | ssl_issuer, ssl_certificate_issuer_e, ssl_certificate_subject_e, ssl_certificate_dn_subject                               |
+| Certificates                   | GigamonMdata_ssl_certificate_issuer_cn, GigamonMdata_ssl_certificate_issuer_l, GigamonMdata_ssl_certificate_issuer_o                                                          | ssl_certificate_issuer_cn, ssl_certificate_issuer_l, ssl_certificate_issuer_o                                             |
+| Certificates                   | GigamonMdata_ssl_certificate_issuer_st, GigamonMdata_ssl_certificate_issuer_ou, GigamonMdata_ssl_certificate_issuer_street                                                    | ssl_certificate_issuer_st, ssl_certificate_issuer_ou, ssl_certificate_issuer_street                                       |
+| Certificates                   | GigamonMdata_ssl_common_name, GigamonMdata_ssl_certificate_subject_key_value_raw, GigamonMdata_ssl_serial_number, GigamonMdata_ssl_session_id                                 | ssl_common_name, ssl_certificate_subject_key_value_raw, ssl_serial_number, ssl_session_id                                 |
+| Certificates                   | GigamonMdata_ssl_certif_sha1, GigamonMdata_ssl_certif_md5                                                                                                                     | ssl_certif_sha1, ssl_certif_md5                                                                                           |
+| Web                            | GigamonMdata_http_code, GigamonMdata_http_method, GigamonMdata_http_host, GigamonMdata_http_version                                                                           | http_code, http_method, http_host, http_version                                                                           |
+| Web                            | GigamonMdata_http_uri, GigamonMdata_http_uri_full, GigamonMdata_http_uri_path, GigamonMdata_http_user_agent                                                                   | http_uri, http_uri_full, http_uri_path, http_user_agent                                                                   |
+| Web                            | GigamonMdata_http_content_encoding, GigamonMdata_http_file_type, GigamonMdata_http_mime_type, GigamonMdata_http_cache_control                                                 | http_content_encoding, http_file_type, http_mime_type, http_cache_control                                                 |
+| Web                            | GigamonMdata_http_referer, GigamonMdata_http_referer_server, GigamonMdata_http_cookie, GigamonMdata_category                                                                  | http_referer, http_referer_server, http_cookie, category                                                                  |
+| Web                            | GigamonMdata_http_rtt, GigamonMdata_http_server, GigamonMdata_http_server_agent                                                                                               | http_rtt, http_server, http_server_agent                                                                                  |
+| Network Traffic                | src, dst, GigamonMdataSrcIpv6, GigamonMdataDstIpv6                                                                                                                            | src_ip, dst_ip, src_ipv6, dst_ipv6                                                                                        |
+| Network Traffic                | spt, dpt, sMac, dMac                                                                                                                                                          | src_port, dst_port, src_mac, dst_mac                                                                                      |
+| Network Traffic                | proto, GigamonMdataIpVer, GigamonApplicationName, GigamonFlowID                                                                                                               | protocol, ip_version, app_name, id                                                                                        |
+| Network Traffic                | GigamonInitiatorOctets, GigamonResponderOctets, GigamonInitiatorPackets, GigamonResponderPackets                                                                              | src_bytes, dst_bytes, src_packets, dst_packets                                                                            |
+| Network Traffic                | deviceInboundInterface, GigamonMdataEgressIntfID, GigamonMdata_ingress_vlan_id, generator (extracted from the CEF message)                                                    | device_inbound_interface, egress_intf_id, ingress_vlan_id, generator                                                      |
+| Network Traffic                | GigamonMdata_tcp_cnx_duration, GigamonMdata_udp_cnx_duration, GigamonMdata_ip_ttl                                                                                             | tcp_cnx_duration, udp_cnx_duration, ip_ttl                                                                                |
+| Network Traffic                | GigamonMdata_icmp_code, GigamonMdata_icmp_typeval, GigamonMdataTcpFlags, GigamonMdata_tcp_flag_reset                                                                          | icmp_code, icmp_typeval, tcp_flags, tcp_flag_reset                                                                        |
+| Network Traffic                | GigamonMdata_ip_wrong_crc, GigamonMdata_tcp_wrong_crc, GigamonMdata_tcp_loss_count, GigamonMdata_tcp_rtt, GigamonMdata_tcp_rtt_app                                            | ip_wrong_crc, tcp_wrong_crc, tcp_loss_count, tcp_rtt, tcp_rtt_app                                                         |
+| Authentication (mapping group) | GigamonMdata_krb5_login, GigamonMdata_krb5_krb5_crealm, GigamonMdata_krb5_err_text, GigamonMdata_krb5_error_code, GigamonMdata_krb5_message_type                              | krb5_login, krb5_krb5_crealm, krb5_err_text, krb5_error_code, krb5_message_type                                           |
+| Authentication (mapping group) | GigamonMdata_smb_ntlm_user, GigamonMdata_smb_ntlm_domain, GigamonMdata_smb_ntlm_workstation                                                                                   | smb_ntlm_user, smb_ntlm_domain, smb_ntlm_workstation                                                                      |
+| Authentication (mapping group) | GigamonMdata_ldap_login, GigamonMdata_ldap_ntlm_auth_user, GigamonMdata_ldap_ntlm_domain, GigamonMdata_ldap_ntlm_workstation, GigamonMdata_ldap_result_code                   | ldap_login, ldap_ntlm_auth_user, ldap_ntlm_domain, ldap_ntlm_workstation, ldap_result_code                                |
+| Authentication (mapping group) | GigamonMdata_http_ntlm_user, GigamonMdata_http_ntlm_auth_user, GigamonMdata_http_ntlm_domain, GigamonMdata_http_ntlm_workstation                                              | http_ntlm_user, http_ntlm_auth_user, http_ntlm_domain, http_ntlm_workstation                                              |
+| Authentication (mapping group) | GigamonMdata_dcerpc_ntlm_user, GigamonMdata_dcerpc_ntlm_domain, GigamonMdata_ntlm_error, GigamonMdata_ntlm_message_type                                                       | dcerpc_ntlm_user, dcerpc_ntlm_domain, ntlm_error, ntlm_message_type                                                       |
+| Authentication (mapping group) | GigamonMdata_http_auth_username, GigamonMdata_http_proxy_login, GigamonMdata_radius_login                                                                                     | http_auth_username, http_proxy_login, radius_login                                                                        |
+| DHCP (mapping group)           | GigamonMdata_dhcp_yiaddr, GigamonMdata_dhcp_chaddr, GigamonMdata_dhcp_ip_lease_time                                                                                           | dhcp_yiaddr, dhcp_chaddr, dhcp_ip_lease_time                                                                              |
+| Email / SMTP (mapping group)   | GigamonMdata_smtp_sender_email, GigamonMdata_smtp_receiver_email, GigamonMdata_smtp_receiver_rcptto                                                                           | smtp_sender_email, smtp_receiver_email, smtp_receiver_rcptto                                                              |
+| Email / SMTP (mapping group)   | GigamonMdata_smtp_attach_filename, GigamonMdata_smtp_attach_size_decoded, GigamonMdata_smtp_message_id, GigamonMdata_smtp_subject                                             | smtp_attach_filename, smtp_attach_size_decoded, smtp_message_id, smtp_subject                                             |&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Gigamon CIM Add-On for Splunk streamlines the integration and normalization of Gigamon telemetry ingested in JSON and CEF formats. It maps Gigamon-specific fields to Splunk Common Information Model (CIM) data models, improving the visibility and analysis of Gigamon-generated data in Splunk. The add-on includes a custom Gigamon data model with four datasets—DNS, Certificates, Web, and Network Traffic—and extensive attribute mappings across DNS, Web, Email/SMTP, Authentication, Certificates, and Network Traffic, as well as DHCP&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/3dbc77dc-ee0c-11f1-8eb5-ce71692b4c37.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Gigamon Inc.</dc:creator>
+      <pubDate>Thu, 03 Dec 2026 09:59:35 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7509/#v1.5.2</guid>
+    </item>
+    <item>
+      <title>Detection Review for Enterprise Security - v1.0.2 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10587/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Status filter at the top, next to Detection app: pick one or more annotation status values (prod,
+test, dev, ... and missing for detections without one). The whole library follows it: configuration
+matrix and KPIs, library tables, MITRE coverage, silent and top firing detections, skipped searches and the
+production / non-production volume charts. Default All. Matching ignores case.
+Selected detection picker at the top: choose a detection (type to filter) from any tab, or pick
+No detection selected to clear it. Clicking a detection in the matrix, a table or the analytic story peers
+still works and updates the picker.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Review your Enterprise Security detections in one dashboard: library health, configuration checks against your own standards, MITRE ATT&amp;amp;CK coverage, run times and Findings, with a guided setup.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Detection Review for Enterprise Security puts everything you need to review your Splunk Enterprise Security (ES) correlation searches in one tabbed Dashboard Studio dashboard.
+
+It shows the health of the whole detection library (enabled detections, skipped searches, cron spread, configuration checks across every detection, enrichment coverage), MITRE ATT&amp;amp;CK coverage and gaps, and, for any detection you select: its configuration checked against your standards, scheduler run times, the Findings and Intermediate Findings it produced, a tuning workbench that profiles field values in its Findings, MITRE mapping and entity reuse.
+
+A guided setup sets the indexes and lookups, which correlation searches count as your library, and your detection standards: naming convention, minimum description and next-steps length, allowed severities and security domains, and whether each check fails, is flagged for review or is off. Test buttons run your settings against your own detections before you save.
+
+The app is read-only: it creates no lookups, KV store collections, summary indexes or saved searches. It includes seven custom Dashboard Studio visualizations built for this review.
+
+Requirements: Splunk Enterprise 10.4 or later, or the equivalent Splunk Cloud Platform release, with Splunk Enterprise Security 8.x. Splunk Security Essentials is optional (MITRE ATT&amp;amp;CK matrix).
+
+Community app under the Apache License 2.0, not supported by Splunk. Contact: Josh Solman, joshsolman@gmail.com.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/fad15d4a-eef9-11f1-8eb5-ce71692b4c37.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Joshua Solman</dc:creator>
+      <pubDate>Thu, 03 Dec 2026 09:19:44 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10587/#v1.0.2</guid>
+    </item>
     <item>
       <title>Alert Backfill Manager - v1.4.8 [New App Release]</title>
       <link>https://splunkbase.splunk.com/app/10570/</link>
@@ -51,29 +736,6 @@ The Splunk Add-on for Sysmon provides the inputs and CIM-compatible knowledge to
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
       <pubDate>Thu, 03 Dec 2026 05:58:08 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/5709/#v5.0.2</guid>
-    </item>
-    <item>
-      <title>Proofpoint Email Security App For Splunk - v1.1.1 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/3727/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Updated to support new Splunk Versions&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Splunk users can get a better handle on overall security posture by correlating Proofpoint Email Protection data with other security and machine-generated data. The Proofpoint Email Security App For Splunk allows users to use the Email data model against filtering and mail logs without further customizations, and eliminates the need to understand PPS  filtering data format.
-
-• Delivers visibility into today’s advanced attacks such as ransomware, business email compromise (BEC), impostor, and credential phishing attacks
-• Automates sending of email  flter logs from Email Protection to Splunk Enterprise and Splunk Enterprise Security, from one or many sources
-• Provides visibility into email activity, threats and data exfiltration by attackers and malicious insiders
-• Consolidates reporting and provides comprehensive visibility by correlating email and other data sources in Splunk&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/8b68d34a-eebb-11f1-b489-16e33b06b25f.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Proofpoint Splunk Integrations</dc:creator>
-      <pubDate>Thu, 03 Dec 2026 03:03:00 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/3727/#v1.1.1</guid>
-    </item>
-    <item>
-      <title>Proofpoint Email Security Add-On using Remote Syslog - v1.0.11 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/3080/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Updated to support new Slunk Versions.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Customers interested in integrating Proofpoint Protection Server (PPS) logs with Splunk can utilize this custom-built add-on. This technology add-on focuses on normalizing the filter logs based on the Splunk Common Information Model (CIM) for email.
-
-By normalizing filtering data produced by PPS to CIM-compliant Email data model, Splunk users can perform search, report or other operations they have built using the Email data model against PPS filtering data without further customizations, which eliminates the need to understand PPS filtering data format.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/3928a764-eeba-11f1-b14f-9666e1e908db.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Proofpoint Splunk Integrations</dc:creator>
-      <pubDate>Thu, 03 Dec 2026 03:00:58 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/3080/#v1.0.11</guid>
     </item>
     <item>
       <title>Supporting App for AXL - v1.2.13 [Version Update]</title>
@@ -268,14 +930,6 @@ Atlas combines Presidio&amp;#x27;s deep Splunk expertise with purpose-built soft
       <guid>https://splunkbase.splunk.com/app/5831/#v6.0.3</guid>
     </item>
     <item>
-      <title>Hilo by Hydro-Quebec - v3.0.14 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/10565/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collect Hilo (Hydro-Québec) thermostat, energy and weather data from one or more accounts into Splunk, with Dashboard Studio dashboards, alerts and AI-written insights. Unofficial; French interface.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Hilo brings the data from your Hilo smart thermostats (Hydro-Québec) into Splunk. It collects room temperature, setpoint, heating power and demand, whole-home smart-meter power, water heater and outdoor weather from one or more Hilo accounts, and turns them into dashboards, alerts and plain-language insights. Use it to see which rooms heat the most, spot thermostats that stopped reporting, track daily energy and estimated cost, and get a 24-hour outlook written by the Splunk-hosted LLM. Multi-account, tokens stored encrypted in Splunk, dark-theme Dashboard Studio dashboards, interface in French. Unofficial: not affiliated with or endorsed by Hilo or Hydro-Québec.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/1f28dfb6-ea7b-11f1-a274-264289aeb1f7.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">alexandre argeris</dc:creator>
-      <pubDate>Wed, 02 Dec 2026 19:49:04 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10565/#v3.0.14</guid>
-    </item>
-    <item>
       <title>FTD and ASA Syslog Field Extractions Add-on for Cisco Secure Firewall - v1.1.5 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/10286/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;**1.1.5**
@@ -336,82 +990,6 @@ Please login to your Synack Client Portal for configuration options or email Syn
       <guid>https://splunkbase.splunk.com/app/10280/#v1.11.1</guid>
     </item>
     <item>
-      <title>AI AgentGuardrails MCP Security - v1.2.0 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/10542/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;&amp;#x20;**v1.2.0 — Configurable DLP Entity Filtering &amp; MCP Call Source Governance**
-
-
-
-**New Features**
-
-\* \*\*Interactive DLP Settings UI (\`Settings\` view):\*\* Administrators can now choose which sensitive entity categories are masked or pseudonymized by default across the stack (AWS keys, JWT tokens, Bearer headers, Basic Auth, PEM private keys, \`password\`/\`secret\`/\`api_key\`/\`token\` parameters, internal RFC 1918 IPs, and email addresses).
-
-\* \*\*Per-Search DLP Overrides:\*\* Added \`mask_types\` and \`exclude_types\` arguments to \`| guardrails\` (e.g., \`| guardrails exclude_types\=internal_ip\`) to customize redaction rules on a per-query basis.
-
-\* \*\*MCP &amp; API Call Source Filtering (\`Guardrails Overview\`):\*\* Added a multi-select filter to isolate and monitor traffic by caller type (\`MCP via AI model / agent\`, \`MCP via curl / script\`, and \`REST API\`).
-
-
-
-**Improvements &amp; Fixes**
-
-\* \*\*MCP Protection Coverage KPI:\*\* Replaced raw search counts with a dedicated \`% MCP searches protected by | guardrails\` metric and surfaced unprotected MCP queries at the top of the audit table.
-
-\* \*\*Noise Reduction:\*\* Excluded Splunk Cloud internal monitoring accounts (\`internal_observability\`) via the \`ai_guardrails_ignored_users\` macro and refined signature \`PI-012\` to eliminate false positives on Kubernetes event logs.
-
-\* \*\*Resilient Audit Submission:\*\* Switched to single-event JSON submission with explicit search warning banners if \`ai_guardrails_audit\` is missing or lacks \`edit_tcp\` permissions.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Zero-config AI security &amp;amp; DLP add-on for Splunk MCP Server and AI agents. Blocks MITRE ATLAS AML.T0051 prompt injections, masks secrets, pseudonymizes IPs/emails, caps event volume, and audits all MCP/API queries.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;AI Agent Guardrails &amp;amp; MCP Security (TA-agent-guardrails) protects Splunk Enterprise and Splunk Cloud environments from prompt injection attacks, sensitive data exposure, and excessive SVC/token consumption when queried by AI agents (Splunk MCP Server, Claude, Cursor, LangChain, LangGraph, n8n, or REST API scripts).
-
-It provides a global streaming SPL command (| guardrails) that quarantines MITRE ATLAS AML.T0051 prompt injections inside raw logs, masks credentials and secrets, deterministically pseudonymizes internal IPs and email addresses per session, enforces event limits, and gives SOC and FinOps teams full visibility over all AI/MCP queries hitting the stack.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/82e5495c-e979-11f1-ac61-e2367d5af1d9.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Wed, 02 Dec 2026 15:40:22 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10542/#v1.2.0</guid>
-    </item>
-    <item>
-      <title>Wingmen Add-on for wingpy - v1.7.0 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/10556/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Initial release. Compatible with wingpy 1.7.0 and newer.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Technology Add-on that ingests wingpy newline-delimited JSON logs, extracts fields at search time, and maps selected fields to CIM-oriented names.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Technology Add-on for wingpy (https://wingpy.net) generated Splunk-compatible NDJSON log files.
-
-A common challenge in network automation is proper logging in scripts and smaller deployments. With wingpy you get verbose logging built-in without any hassle - as well as a format that&amp;#x27;s tailormade for Splunk. Audit your automation scripts like a pro!
-
-Wingpy is an open source REST API Client for Python made for network engineers. You never have to think about complexities of authentication, pagination, logging, rate limiting and so much more. The Splunk integration is just another thing that makes it a no-brainer.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Emil Commerou</dc:creator>
-      <pubDate>Wed, 02 Dec 2026 15:39:05 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10556/#v1.7.0</guid>
-    </item>
-    <item>
-      <title>USTA Public Repository Leaks for Splunk - v1.0.0 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/10557/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects public repository leak intelligence from the USTA API and provides dashboards to monitor and analyze repository leak tickets discovered by USTA threat intelligence.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The USTA Public Repository Leak Intelligence for Splunk app collects public repository leak intelligence data from the USTA API (usta.prodaft.com) and indexes it in Splunk for security monitoring and analysis. The app enables organizations to track and investigate repository leak tickets discovered by USTA threat intelligence services. It provides a modular input that connects to the USTA platform using an API token and retrieves leak intelligence data at configurable intervals. Upon initial deployment, the app collects up to 90 days of historical data if no checkpoint exists, ensuring comprehensive visibility into recently discovered leaks. The app includes dedicated dashboards for monitoring data collection health, configuring inputs and accounts, and analyzing repository leak tickets. Organizations can use this app to identify exposed credentials, keys, or sensitive data discovered in public repositories and take remedial action.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/2679a1fc-ea4d-11f1-98c5-d26edefc8050.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">PRODAFT Intelligence</dc:creator>
-      <pubDate>Wed, 02 Dec 2026 15:38:31 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10557/#v1.0.0</guid>
-    </item>
-    <item>
-      <title>Windows JSON for Splunk - v1.0.0 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/10548/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\### v1.0.0 - Initial Release
-
-\* \*\*Automatic JSON Parsing:\*\* Configured \`KV_MODE \= auto\` across \`XmlWinEventLog:\*\`, \`WinEventLog:\*\`, and Sysmon sourcetypes.
-
-\* \*\*Non-Destructive Field Aliasing:\*\* Mapped nested Windows JSON fields (\`Event.EventData.\*\`, \`Event.System.\*\`) to the standard flat field names expected by \`Splunk_TA_windows\` without overwriting existing fields on native Windows events.
-
-\* \*\*Timestamp Resilience:\*\* Added conditional \`date\_\*\` field reconstruction when missing from JSON payloads.
-
-\* \*\*Splunk Cloud &amp; AppInspect Ready:\*\* Validated with Splunk AppInspect 4.4.0 (0 errors, 0 warnings) for both Splunk Cloud Platform and Splunk Enterprise deployments.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Normalizes JSON-formatted Windows Event Logs (XmlWinEventLog, WinEventLog, and Sysmon) ingested via Cribl or data pipelines so Splunk_TA_windows can perform native CIM mapping without overwriting existing fields.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Windows JSON for Splunk solves a common ingestion challenge when routing Windows Event Logs through modern telemetry pipelines (such as Cribl Stream, Vector, or Fluent Bit) that convert native Windows XML or Classic events into JSON payloads before sending them to Splunk.
-
-Out of the box, Splunk_TA_windows expects flat key-value pairs or native XML structures and fails to extract fields or apply Common Information Model (CIM) tags to nested JSON events. Rather than duplicating or conflicting with official Splunk CIM logic, this lightweight add-on enables automatic JSON key-value extraction (KV_MODE = auto) and maps nested JSON structures (such as Event.EventData.* and Event.System.*) into the exact flat field names expected by Splunk_TA_windows—without overwriting native Windows events or breaking existing Splunk Enterprise Security detections.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/9ef6133a-e99f-11f1-ac61-e2367d5af1d9.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Wed, 02 Dec 2026 15:26:01 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10548/#v1.0.0</guid>
-    </item>
-    <item>
-      <title>Hurricane Labs Add-on for Proofpoint Cloud Threat Response (CTR) - v1.0.6 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/10579/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Initial Splunkbase release&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This add-on collects Proofpoint Cloud Threat Response incidents from the Threat Protection Incidents API using a modular input. Events are written to Splunk as JSON with sourcetype proofpoint:ctr. The app includes field extractions, CIM-oriented search-time field aliases, eventtypes, tags, and macros for Email, Alert, and Change use cases.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Hurricane Labs</dc:creator>
-      <pubDate>Wed, 02 Dec 2026 14:49:48 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10579/#v1.0.6</guid>
-    </item>
-    <item>
       <title>SonicWall Cloud Secure Edge App for Splunk - v1.0.0 [New App Release]</title>
       <link>https://splunkbase.splunk.com/app/10581/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Dashboards, alerts, and reports for SonicWall Cloud Secure Edge (CSE) events collected by the SonicWall Cloud Secure Edge Add-on for Splunk. Watch collection health, review access and sign-ins, check device trust, and investigate Internet Access and malware blocks across one or many CSE tenants. Requires the add-on.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Dashboards, alerts, and reports for SonicWall Cloud Secure Edge (CSE) events. Requires the
@@ -441,24 +1019,6 @@ Community add-on under the Apache License 2.0. Not affiliated with, or supported
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Joshua Solman</dc:creator>
       <pubDate>Wed, 02 Dec 2026 14:47:14 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/10585/#v1.0.0</guid>
-    </item>
-    <item>
-      <title>Detection Review for Enterprise Security - v1.0.0 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/10587/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Review your Enterprise Security detections in one dashboard: library health, configuration checks against your own standards, MITRE ATT&amp;amp;CK coverage, run times and Findings, with a guided setup.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Detection Review for Enterprise Security puts everything you need to review your Splunk Enterprise Security (ES) correlation searches in one tabbed Dashboard Studio dashboard.
-
-It shows the health of the whole detection library (enabled detections, skipped searches, cron spread, configuration checks across every detection, enrichment coverage), MITRE ATT&amp;amp;CK coverage and gaps, and, for any detection you select: its configuration checked against your standards, scheduler run times, the Findings and Intermediate Findings it produced, a tuning workbench that profiles field values in its Findings, MITRE mapping and entity reuse.
-
-A guided setup sets the indexes and lookups, which correlation searches count as your library, and your detection standards: naming convention, minimum description and next-steps length, allowed severities and security domains, and whether each check fails, is flagged for review or is off. Test buttons run your settings against your own detections before you save.
-
-The app is read-only: it creates no lookups, KV store collections, summary indexes or saved searches. It includes seven custom Dashboard Studio visualizations built for this review.
-
-Requirements: Splunk Enterprise 10.4 or later, or the equivalent Splunk Cloud Platform release, with Splunk Enterprise Security 8.x. Splunk Security Essentials is optional (MITRE ATT&amp;amp;CK matrix).
-
-Community app under the Apache License 2.0, not supported by Splunk. Contact: Josh Solman, joshsolman@gmail.com.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/c74db83e-ee58-11f1-8c0e-9e9876674e16.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Joshua Solman</dc:creator>
-      <pubDate>Wed, 02 Dec 2026 14:46:21 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10587/#v1.0.0</guid>
     </item>
     <item>
       <title>EOL Intelligence Free - v0.3.1 [New App Release]</title>
@@ -532,37 +1092,6 @@ https://atoropygin.gumroad.com/l/eol-intelligence-pro&lt;/p&gt;&lt;img height=&q
       <guid>https://splunkbase.splunk.com/app/10603/#vnull</guid>
     </item>
     <item>
-      <title>GitLab Control for Splunk - v1.0.0 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/10551/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Initial public release (v1.0.0) of Control Plane for GitLab:
-
-
-
-\- End-to-End CI/CD &amp; 3D Topology Observability: Interactive 3D request flow and animated ECharts analytics correlating GitLab pipelines, webhooks, audit logs, container registries, and Envoy ingress gateways.
-
-\- Real-Time Stack &amp; Pod Loss Detection: Dedicated monitoring view and scheduled alert detecting missing GitLab workloads, disappeared Kubernetes pods, or silent nodes.
-
-\- Governed One-Click Rollback Action: Custom alert action and workflow action supporting dry-run simulation and live execution via GitLab REST API v4 (\`play\` on manual rollback jobs or \`retry\` on the last healthy deployment job), restricted to \`admin\` / \`sc_admin\` roles with encrypted credential storage.
-
-\- Security, Permissions &amp; AI Coding Agent Auditing: Tracks Git clones, artifact downloads, SSH keys, \`CI_JOB_TOKEN\` usage, container CVE scans (Trivy), and API calls from CLI or AI coding agents.
-
-\- Built-In Self-Diagnostic View: Validates macro configuration (\`gcp_index\`), event ingestion volumes, indexing lag, and KV Store synchronization immediately after installation.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;End-to-end DevSecOps observability, real-time Kubernetes stack loss detection, security auditing, and governed one-click CI/CD rollback automation for GitLab in Splunk.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Control Plane for GitLab provides end-to-end DevSecOps observability, real-time Kubernetes workload monitoring, and governed CI/CD rollback automation inside Splunk Cloud and Splunk Enterprise.
-
-Native GitLab interfaces silo telemetry by project and do not correlate Git activity with underlying Kubernetes pods, API gateways (Envoy), cloud identity providers, or container vulnerability scanners. Control Plane for GitLab bridges these blind spots by unifying GitLab audit events, pipeline webhooks, CI/CD runner logs, container registry telemetry, and ingress gateway traffic into a single interactive control plane.
-
-Key Capabilities:
-- End-to-End CI/CD &amp;amp; 3D Topology Observability: Visualize live request flows from external/internal clients through Ingress gateways, Workhorse, Rails, Sidekiq, and Kubernetes CI runners with interactive 3D topologies and animated ECharts analytics.
-- Real-Time Stack &amp;amp; Pod Loss Detection: Automatically detects missing GitLab workloads, disappeared Kubernetes pods, or silent nodes by comparing rolling 5-minute activity against a 30-minute baseline.
-- Governed One-Click Rollback Action: Includes a built-in custom alert action and workflow action allowing authorized administrators (admin / sc_admin) to safely trigger manual rollback jobs or retry the last known healthy deployment via the GitLab REST API v4, complete with dry-run simulation and full audit logging.
-- Security, Permissions &amp;amp; AI Coding Agent Auditing: Tracks repository clones, artifact downloads, SSH key usage, CI_JOB_TOKEN cross-project authentications, container CVE scans (Trivy), and API usage by CLI tools or AI coding agents.
-- Built-In Self-Diagnostic View: Includes a dedicated Diagnostic dashboard to validate event volumes, sourcetype routing, indexing latency, and KV Store synchronization immediately after installation.
-
-Disclaimer: Control Plane for GitLab is an independent community application and is not affiliated with, endorsed by, or sponsored by GitLab Inc. or Splunk Inc.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/e709cd76-e9de-11f1-877d-2e3e77a563a0.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Wed, 02 Dec 2026 13:55:11 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10551/#v1.0.0</guid>
-    </item>
-    <item>
       <title>Inno Studio - vnull [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/10568/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Build Splunk dashboards inside Splunk and compile them into standalone Splunk apps that run on plain Splunk — no add-on, no licence. Air-gap friendly, offline keys. Paid annual subscription.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Inno Studio is a dashboard workbench that runs inside your Splunk. You design views and panels with a live preview against your own data, and when a dashboard set is ready, Studio compiles it into a standalone Splunk app (.spl).
@@ -579,44 +1108,6 @@ This is a paid product sold as an annual subscription, priced by the number of S
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Inno Software</dc:creator>
       <pubDate>Wed, 02 Dec 2026 13:47:13 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/10568/#vnull</guid>
-    </item>
-    <item>
-      <title>Threat Hunting Essentials - v1.3.192 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7633/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits, etc.
-
-It is a must-have app, which hunts for presence of advanced persistent threats (APTs), threat actors, state-sponsored attackers, malware, and exploits in your organization&amp;#x27;s assets. All detected malware, exploits, and threat actors are mapped to the MITRE ATT&amp;amp;CK framework, providing deep insight into potential risks.
-
-Threat Hunting Essentials detects a wide range of malware tools used by threat actors, including:
-
-1. Backdoor.
-2. Worms.
-3. Ransomware.
-4. Bots.
-5. Trojan horses.
-6. Keyloggers.
-7. Rootkits.
-8. Spyware.
-9. Fileless malware.
-10. Cryptojacking.
-11. Wiper malware.
-12. Adware.
-14. Viruses
-15. P2P-Worm
-16. Internet Worms
-17. Net-worm
-18. Clickjacking
-19. Cryptominer
-20. Fileless malware
-
-You can easily configure the scan interval in the app’s settings. The real-time scan feature continuously monitors for threats in near real-time, as allowed by Splunk.
-
-Information Use: Your email address is used to improve detection logic based on your feedback. Additionally, we may notify you about app upgrades, updates, or changes to features, user agreements, or the privacy policy.
-
-For Premium Version - Contact sales https://www.avertpoint.com/contactus.html&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/b8fb2f24-ee43-11f1-a291-36cfba5a9fb7.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Cyber Essentials Avertpoint</dc:creator>
-      <pubDate>Wed, 02 Dec 2026 12:57:39 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7633/#v1.3.192</guid>
     </item>
     <item>
       <title>Splunk Add-on for Stream Forwarders - v8.1.8 [Version Update]</title>
@@ -657,72 +1148,6 @@ This add-on provides the inputs and CIM-compatible knowledge to use with other S
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
       <pubDate>Wed, 02 Dec 2026 09:12:24 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/3110/#v6.3.4</guid>
-    </item>
-    <item>
-      <title>Gigamon - CIM - v1.5.2 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7509/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;This release adds CEF mappings alongside the existing JSON mappings. CEF AMI attributes are mapped from their CEF field names to the corresponding CIM fields, while the existing JSON mappings remain available.
-
-| Dataset name                   | CEF AMI attributes                                                                                                                                                            | JSON AMI attributes                                                                                                       |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| DNS                            | GigamonMdata_dns_host_type, GigamonMdata_dns_host_addr, GigamonMdata_dns_host_addr6, GigamonMdata_dns_host                                                                    | dns_host_type, dns_host_addr, dns_host_addr6, dns_host                                                                    |
-| DNS                            | GigamonMdata_dns_reverse_addr, GigamonMdata_dns_reverse_addr6, GigamonMdata_dns_tunneling, GigamonMdata_dns_message_type                                                      | dns_reverse_addr, dns_reverse_addr6, dns_tunneling, dns_message_type                                                      |
-| DNS                            | GigamonMdata_dns_arcount, GigamonMdata_dns_ancount, GigamonMdata_dns_nscount, GigamonMdata_dns_qdcount                                                                        | dns_arcount, dns_ancount, dns_nscount, dns_qdcount                                                                        |
-| DNS                            | GigamonMdata_dns_name, GigamonMdata_dns_query, GigamonMdata_dns_query_type, GigamonMdata_dns_reply_code                                                                       | dns_name, dns_query, dns_query_type, dns_reply_code                                                                       |
-| DNS                            | GigamonMdata_dns_transaction_id, GigamonMdata_dns_response_time, GigamonMdata_dns_ttl                                                                                         | dns_transaction_id, dns_response_time, dns_ttl                                                                            |
-| Certificates                   | GigamonMdata_ssl_validity_not_before, GigamonMdata_ssl_validity_not_after, GigamonMdata_ssl_cipher_suite_id, GigamonMdata_ssl_protocol_version                                | ssl_validity_not_before, ssl_validity_not_after, ssl_cipher_suite_id, ssl_protocol_version                                |
-| Certificates                   | GigamonMdata_ssl_ext_sig_algorithm_scheme, GigamonMdata_ssl_ext_sig_algorithm_sig, GigamonMdata_ssl_certificate_signature_algo_oid, GigamonMdata_ssl_cert_ext_key_purpose_oid | ssl_ext_sig_algorithm_scheme, ssl_ext_sig_algorithm_sig, ssl_certificate_signature_algo_oid, ssl_cert_ext_key_purpose_oid |
-| Certificates                   | GigamonMdata_ssl_issuer, GigamonMdata_ssl_certificate_issuer_e, GigamonMdata_ssl_certificate_subject_e, GigamonMdata_ssl_certificate_dn_subject                               | ssl_issuer, ssl_certificate_issuer_e, ssl_certificate_subject_e, ssl_certificate_dn_subject                               |
-| Certificates                   | GigamonMdata_ssl_certificate_issuer_cn, GigamonMdata_ssl_certificate_issuer_l, GigamonMdata_ssl_certificate_issuer_o                                                          | ssl_certificate_issuer_cn, ssl_certificate_issuer_l, ssl_certificate_issuer_o                                             |
-| Certificates                   | GigamonMdata_ssl_certificate_issuer_st, GigamonMdata_ssl_certificate_issuer_ou, GigamonMdata_ssl_certificate_issuer_street                                                    | ssl_certificate_issuer_st, ssl_certificate_issuer_ou, ssl_certificate_issuer_street                                       |
-| Certificates                   | GigamonMdata_ssl_common_name, GigamonMdata_ssl_certificate_subject_key_value_raw, GigamonMdata_ssl_serial_number, GigamonMdata_ssl_session_id                                 | ssl_common_name, ssl_certificate_subject_key_value_raw, ssl_serial_number, ssl_session_id                                 |
-| Certificates                   | GigamonMdata_ssl_certif_sha1, GigamonMdata_ssl_certif_md5                                                                                                                     | ssl_certif_sha1, ssl_certif_md5                                                                                           |
-| Web                            | GigamonMdata_http_code, GigamonMdata_http_method, GigamonMdata_http_host, GigamonMdata_http_version                                                                           | http_code, http_method, http_host, http_version                                                                           |
-| Web                            | GigamonMdata_http_uri, GigamonMdata_http_uri_full, GigamonMdata_http_uri_path, GigamonMdata_http_user_agent                                                                   | http_uri, http_uri_full, http_uri_path, http_user_agent                                                                   |
-| Web                            | GigamonMdata_http_content_encoding, GigamonMdata_http_file_type, GigamonMdata_http_mime_type, GigamonMdata_http_cache_control                                                 | http_content_encoding, http_file_type, http_mime_type, http_cache_control                                                 |
-| Web                            | GigamonMdata_http_referer, GigamonMdata_http_referer_server, GigamonMdata_http_cookie, GigamonMdata_category                                                                  | http_referer, http_referer_server, http_cookie, category                                                                  |
-| Web                            | GigamonMdata_http_rtt, GigamonMdata_http_server, GigamonMdata_http_server_agent                                                                                               | http_rtt, http_server, http_server_agent                                                                                  |
-| Network Traffic                | src, dst, GigamonMdataSrcIpv6, GigamonMdataDstIpv6                                                                                                                            | src_ip, dst_ip, src_ipv6, dst_ipv6                                                                                        |
-| Network Traffic                | spt, dpt, sMac, dMac                                                                                                                                                          | src_port, dst_port, src_mac, dst_mac                                                                                      |
-| Network Traffic                | proto, GigamonMdataIpVer, GigamonApplicationName, GigamonFlowID                                                                                                               | protocol, ip_version, app_name, id                                                                                        |
-| Network Traffic                | GigamonInitiatorOctets, GigamonResponderOctets, GigamonInitiatorPackets, GigamonResponderPackets                                                                              | src_bytes, dst_bytes, src_packets, dst_packets                                                                            |
-| Network Traffic                | deviceInboundInterface, GigamonMdataEgressIntfID, GigamonMdata_ingress_vlan_id, generator (extracted from the CEF message)                                                    | device_inbound_interface, egress_intf_id, ingress_vlan_id, generator                                                      |
-| Network Traffic                | GigamonMdata_tcp_cnx_duration, GigamonMdata_udp_cnx_duration, GigamonMdata_ip_ttl                                                                                             | tcp_cnx_duration, udp_cnx_duration, ip_ttl                                                                                |
-| Network Traffic                | GigamonMdata_icmp_code, GigamonMdata_icmp_typeval, GigamonMdataTcpFlags, GigamonMdata_tcp_flag_reset                                                                          | icmp_code, icmp_typeval, tcp_flags, tcp_flag_reset                                                                        |
-| Network Traffic                | GigamonMdata_ip_wrong_crc, GigamonMdata_tcp_wrong_crc, GigamonMdata_tcp_loss_count, GigamonMdata_tcp_rtt, GigamonMdata_tcp_rtt_app                                            | ip_wrong_crc, tcp_wrong_crc, tcp_loss_count, tcp_rtt, tcp_rtt_app                                                         |
-| Authentication (mapping group) | GigamonMdata_krb5_login, GigamonMdata_krb5_krb5_crealm, GigamonMdata_krb5_err_text, GigamonMdata_krb5_error_code, GigamonMdata_krb5_message_type                              | krb5_login, krb5_krb5_crealm, krb5_err_text, krb5_error_code, krb5_message_type                                           |
-| Authentication (mapping group) | GigamonMdata_smb_ntlm_user, GigamonMdata_smb_ntlm_domain, GigamonMdata_smb_ntlm_workstation                                                                                   | smb_ntlm_user, smb_ntlm_domain, smb_ntlm_workstation                                                                      |
-| Authentication (mapping group) | GigamonMdata_ldap_login, GigamonMdata_ldap_ntlm_auth_user, GigamonMdata_ldap_ntlm_domain, GigamonMdata_ldap_ntlm_workstation, GigamonMdata_ldap_result_code                   | ldap_login, ldap_ntlm_auth_user, ldap_ntlm_domain, ldap_ntlm_workstation, ldap_result_code                                |
-| Authentication (mapping group) | GigamonMdata_http_ntlm_user, GigamonMdata_http_ntlm_auth_user, GigamonMdata_http_ntlm_domain, GigamonMdata_http_ntlm_workstation                                              | http_ntlm_user, http_ntlm_auth_user, http_ntlm_domain, http_ntlm_workstation                                              |
-| Authentication (mapping group) | GigamonMdata_dcerpc_ntlm_user, GigamonMdata_dcerpc_ntlm_domain, GigamonMdata_ntlm_error, GigamonMdata_ntlm_message_type                                                       | dcerpc_ntlm_user, dcerpc_ntlm_domain, ntlm_error, ntlm_message_type                                                       |
-| Authentication (mapping group) | GigamonMdata_http_auth_username, GigamonMdata_http_proxy_login, GigamonMdata_radius_login                                                                                     | http_auth_username, http_proxy_login, radius_login                                                                        |
-| DHCP (mapping group)           | GigamonMdata_dhcp_yiaddr, GigamonMdata_dhcp_chaddr, GigamonMdata_dhcp_ip_lease_time                                                                                           | dhcp_yiaddr, dhcp_chaddr, dhcp_ip_lease_time                                                                              |
-| Email / SMTP (mapping group)   | GigamonMdata_smtp_sender_email, GigamonMdata_smtp_receiver_email, GigamonMdata_smtp_receiver_rcptto                                                                           | smtp_sender_email, smtp_receiver_email, smtp_receiver_rcptto                                                              |
-| Email / SMTP (mapping group)   | GigamonMdata_smtp_attach_filename, GigamonMdata_smtp_attach_size_decoded, GigamonMdata_smtp_message_id, GigamonMdata_smtp_subject                                             | smtp_attach_filename, smtp_attach_size_decoded, smtp_message_id, smtp_subject                                             |&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Gigamon CIM  Add-On is a specialized extension for Splunk designed to streamline the integration and normalization of Gigamon data (Data ingested in JSON format)  within the Common Information Model (CIM). This add-on facilitates the mapping of Gigamon-specific fields to the corresponding CIM data model, enhancing the overall visibility and comprehension of Gigamon-generated data within the Splunk platform. As part this we have also created a new Datamodel named &amp;quot;Gigamon:  this has 4 new datasets 1) DNS 2) Certificates 3) web 4) Network Traffic. 
-There are 19 attributes corresponding to this. sourcetype=gigamon:traffic
-Name	                Tag(s)
-dns_host_addr	                gigamon_dns
-dns_tunneling	                gigamon_dns
-http_code	                        gigamon_web
-http_content_encoding	gigamon_web
-http_file_type	                        gigamon_web
-http_rtt	                                gigamon_web
-http_server	                        gigamon_web
-http_server_agent	                gigamon_web
-http_uri	                                gigamon_web
-http_user_agent	                gigamon_web
-http_version	                        gigamon_web
-ip_wrong_crc	                        gigamon_communicate gigamon_network
-ssl_cipher_suite_id	        gigamon_certificate gigamon_ssl
-ssl_ext_sig_algorithm_scheme	gigamon_certificate gigamon_ssl
-tcp_flag_reset	               gigamon_communicate gigamon_network
-tcp_loss_count	              gigamon_communicate gigamon_network
-tcp_rtt	                              gigamon_communicate gigamon_network
-tcp_rtt_app	                     gigamon_communicate gigamon_network
-tcp_wrong_crc	             gigamon_communicate gigamon_network&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/3dbc77dc-ee0c-11f1-8eb5-ce71692b4c37.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Gigamon Inc.</dc:creator>
-      <pubDate>Wed, 02 Dec 2026 05:10:56 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7509/#v1.5.2</guid>
     </item>
     <item>
       <title>Gotify Alert Action - v2.2.1 [Version Update]</title>
@@ -846,20 +1271,6 @@ These lookup-tables are compatible with the Threat Intelligence Framework of Spl
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Tenable, Inc</dc:creator>
       <pubDate>Tue, 01 Dec 2026 20:04:58 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/4060/#v8.1.0</guid>
-    </item>
-    <item>
-      <title>Log10x App - v1.3.2 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/9866/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- Overview and Health run with the default \`tenx-events\` macro, which names compact events by their indexed source type.
-
-\- \`tx\` reads its stored search plans with a new internal command instead of \`map\`, which Splunk flags as a risk in a search opened from a link.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Send Splunk the logs that sampling and filters keep out to fit the license, on that same license. Compact events take a fraction of the volume and expand back byte-identical at search time; classic dashboards keep their SPL, and one command covers the search bar, saved searches, alerts and the REST API.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;With the Log10x App, Splunk can index compact log events and still search, chart and alert on the original lines. The 10x Receiver stores each event as a template hash plus the values that change, so a stream of repeated patterns takes less of the license. On the OpenTelemetry demo, Splunk&amp;#x27;s license meter counted 63.91% fewer bytes, encoded events and templates included, and every line expanded back byte-identical with the Receiver settings in the installation steps (measurement: https://github.com/log-10x/benchmarks/tree/main/splunk-license). The same license then holds more: sources that were sampled, filtered or kept out of Splunk to stay under the limit can come back, or the license can be smaller.
-
-To search by what the lines say, write the tx macro in front of an ordinary search: index=my_index `tx` &amp;quot;payment failed&amp;quot; NOT retry. It runs as native SPL in the search bar, Dashboard Studio, saved searches and alerts, and NOT, OR, groups, phrases, field conditions, and values such as IP addresses and hostnames behave as they do on the original data. Classic dashboards keep their SPL: the browser sends each panel&amp;#x27;s search to the app, which rewrites it on the server. An alert created in the app&amp;#x27;s Compile Alert view is compiled once into a native saved search.
-
-The 10x Receiver produces compact events, and it is free on up to 10 nodes (https://www.log10x.com/pricing). No sign-up is required: with no license token it runs the full product on up to 10 nodes, air-gapped, with no expiry (https://doc.log10x.com/manage/license/). The app itself is open source under the MIT license.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/290e4d52-ecf8-11f1-993b-ea670710bbbf.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Tal Weiss</dc:creator>
-      <pubDate>Tue, 01 Dec 2026 19:36:51 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/9866/#v1.3.2</guid>
     </item>
     <item>
       <title>Splunk Network Intelligence - v26.11.0 [Version Update]</title>
@@ -1625,128 +2036,6 @@ Credit to Hurricane Labs who built the foundations to this app which included da
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Adam Liquorish</dc:creator>
       <pubDate>Sun, 29 Nov 2026 06:01:56 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/8846/#v2.7.3</guid>
-    </item>
-    <item>
-      <title>Graphlens - v1.25.2 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/9168/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Provides interactive, Neo4j-like relationship-graph exploration for data stored in Splunk, enabling visual entity relationship discovery with node expansion, filtering, path finding, and event drill-down.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;GraphLens provides interactive, Neo4j-like relationship-graph exploration for data already stored in Splunk. The app enables visual entity relationship discovery through an interactive graph interface with node expansion, filtering, path finding, and drill-down to supporting events. GraphLens is an independent, third-party Splunk application that does not require, embed, or connect to Neo4j or any other external graph database. Splunk itself serves as the data store, search engine, security boundary, and application platform. GraphLens adds browser-side rendering and state management along with a small set of bounded, pre-approved searches. The app supports use cases including security investigation, Splunk knowledge-object lineage, logging and detection-use-case catalogues, application dependency mapping, and identity relationship exploration. It functions as a generic graph explorer rather than a single hard-coded use case.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/6035ebb2-eba6-11f1-8462-a68fabc84ae4.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Adam Liquorish</dc:creator>
-      <pubDate>Sun, 29 Nov 2026 03:39:53 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/9168/#v1.25.2</guid>
-    </item>
-    <item>
-      <title>Technical Add-On for NetAsq Firewalls - v1.0.3 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7599/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Technical Add-On for NetAsq Firewalls:
-This Add-on is CIM 5.X compliant.
-It contains the parsing rules  for the Authentication Data Model.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Giuseppe Cusello</dc:creator>
-      <pubDate>Sat, 28 Nov 2026 03:02:57 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7599/#v1.0.3</guid>
-    </item>
-    <item>
-      <title>Qumulo Add-On for Splunk - v1.0.5 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7597/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This Add-On provides elementary extractions and compliance elements with CIM 5.X for use in ITSI and ES.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Giuseppe Cusello</dc:creator>
-      <pubDate>Sat, 28 Nov 2026 03:02:28 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7597/#v1.0.5</guid>
-    </item>
-    <item>
-      <title>Darktrace App for Splunk - v2.2.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/3539/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;v2.2.0
-
-New
-
-\- New Email dashboard (&quot;Darktrace / EMAIL Alerts&quot;) for Darktrace / EMAIL
-
-&amp;#x20; alerts, added to the app navigation.
-
-&amp;#x20; \- Filters: timeframe, direction, tag, action, sender and recipient.
-
-&amp;#x20; \- Summary panels with drilldown: Total Emails, Inbound, Outbound and
-
-&amp;#x20;   Actioned Emails.
-
-&amp;#x20; \- Charts: Anomaly Score Distribution, Top Link Hosts, Top Senders, Top
-
-&amp;#x20;   Recipients, Top Tags, Top Actions, Alerts Over Time by Direction and by
-
-&amp;#x20;   Tag, and Most Shared Attachments.
-
-&amp;#x20; \- Alerts table with links through to the alert in Darktrace.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Darktrace is a global leader in cyber security artificial intelligence, delivers complete AI-powered solutions in its mission to free the world of cyber disruption. Its technology continuously learns and updates its knowledge of &amp;#x27;you&amp;#x27; for an organization and applies that understanding to achieve an optimal state of cyber security. Breakthrough innovations from its R&amp;amp;D Centers have resulted in over 145 patent applications filed. Darktrace employs over 2,200 people around the world and protects c.8,800 organizations globally from advanced cyber-threats.
-
-The Darktrace Splunk app brings the power of Darktrace self learning to Splunk - insights from Darktrace&amp;#x27;s AI can be correlated against alerts from internal threat intelligence tools and other elements of your organization&amp;#x27;s security stack. The custom Workflow Integration data format allows model breach alerts, system status and AI Analyst incidents to be populated within the connected Splunk instance. Alert data is Splunk CIM compatible for enhanced integration across logs.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/3bc714d0-ea62-11f1-ac61-e2367d5af1d9.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Darktrace PLC</dc:creator>
-      <pubDate>Sat, 28 Nov 2026 03:01:07 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/3539/#v2.2.0</guid>
-    </item>
-    <item>
-      <title>Log Continuity Manager for Splunk - v1.2.10 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/8958/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;# Log Continuity Manager v1.2.10
-
-**Release Type:** Monitoring Accuracy &amp; Reliability Update
-
-### Fixed
-
-* Fixed incorrect `healthy` status when log interruption thresholds were exceeded.
-* Corrected epoch-based interruption calculations and UTC timestamp formatting.
-* Improved handling of missing or invalid Last Event timestamps.
-* Fixed potential reuse of outdated timestamps when monitoring target identities change.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Log Continuity Manager provides KV Store-backed log interruption monitoring, Last Event tracking, recovery history, reliable email notification workflows, Mass Interruption policies, and Dashboard Studio-based operational visibility for Splunk Enterprise environments.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Log Continuity Manager for Splunk helps teams detect, monitor, manage, and investigate log ingestion interruptions across hosts, indexes, sources, and sourcetypes.
-
-The app provides automated target discovery, continuity monitoring, real-time interruption detection, recovery tracking, maintenance management, redundancy-aware monitoring, and operational dashboards. It also supports Mass Interruption monitoring with configurable Host Count and Percentage thresholds, scoped policies, and interruption, reminder, and recovery email notifications.
-
-Version 1.2.10 improves notification reliability with safe claim recovery, duplicate delivery protection, and enhanced notification diagnostics. It also includes improved Last Event detection, persistent timestamp tracking for long-running interruptions, and more reliable host matching to reduce false-positive alerts.
-
-Designed for Splunk Enterprise environments, including Search Head Cluster deployments, the app helps security and operations teams maintain continuous log visibility, quickly identify ingestion gaps, and improve monitoring reliability.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/771a1d12-ea84-11f1-a274-264289aeb1f7.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Furkan KILINC</dc:creator>
-      <pubDate>Fri, 27 Nov 2026 17:29:37 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8958/#v1.2.10</guid>
-    </item>
-    <item>
-      <title>Cisco Secure Access - v1.0.4 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/9057/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; SOAR&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Refactored connector app setup, action modules, and request dispatch for improved maintainability.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Cisco Secure Access API actions for Splunk SOAR&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/e6ad4762-ea2a-11f1-98c5-d26edefc8050.svg&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
-      <pubDate>Fri, 27 Nov 2026 06:22:31 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/9057/#v1.0.4</guid>
-    </item>
-    <item>
-      <title>VersionControl For SplunkCloud - v1.0.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/5061/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;README.md updates, minor update to restore the archived app.
-
-Removed app.manifest file.
-
-
-
-Bumping version number as this is working without an issue.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Version Control for Splunk app exists to allow backup and restore of Splunk knowledge objects
-
-This version exists to allow use in the Splunk Cloud environments, this application provides the dashboards, saved searches and macros required.
-The Version Control for Splunk application ( https://splunkbase.splunk.com/app/4355/ ) is required to do the actual backup/restore work
-
-This version exists to be installed within Splunk Cloud instances&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/3cb409ec-e97d-11f1-8542-2e585a8bbf0e.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Gareth Anderson</dc:creator>
-      <pubDate>Fri, 27 Nov 2026 03:01:52 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/5061/#v1.0.0</guid>
-    </item>
-    <item>
-      <title>ThreatBook TI - v1.0.2 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/8541/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Support ThreatBook Advanced Threat Intelligence CN API integration.
-* Bug fixes and User experience improvements.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;ThreatBook Cloud API for Splunk integrates ThreatBook threat intelligence with Splunk, enabling security teams to enrich IPs, domains, URLs, and file hashes with real-time threat intelligence.
-The app provides SPL search commands and automation capabilities to help analysts quickly investigate indicators and enhance security monitoring workflows with ThreatBook intelligence.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;ThreatBook TI for Splunk provides a seamless integration between Splunk and ThreatBook’s high-fidelity threat intelligence. Key features include:
-
-On-Demand Enrichment: Use SPL commands to instantly enrich logs with reputation data.
-Automated Correlation: Schedule periodic scans of raw indexes or CIM-compliant data models to detect malicious activity.
-Dual-Region Support: Native support for both China and Global API endpoints to match your business requirements.
-Visual Insights: High-performance dashboards for tracking detection trends, geographic distribution, and threat landscapes.
-Smart Caching: Local KVStore caching to optimize API performance and reduce operational costs.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/273cdcce-e982-11f1-8b52-eeb7f49ce91d.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Hui Wang</dc:creator>
-      <pubDate>Thu, 26 Nov 2026 10:21:43 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8541/#v1.0.2</guid>
     </item>
   </channel>
 </rss>
