@@ -6,30 +6,169 @@
     <description>a list of Newly/updated Splunk apps</description>
     <atom:link href="https://peax-splunk.github.io/splunkbase_rss_feed/rss.xml" rel="self"/>
     <language>en-us</language>
-    <lastBuildDate>Fri, 04 Dec 2026 15:33:36 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 22:54:39 +0000</lastBuildDate>
     <item>
-      <title>CIM Assessment Toolkit (CAT) - v2.15.1 [Version Update]</title>
+      <title>Self-Resurrecting Lookup Alerts (SRLA) - v1.1.1 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7791/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Unarchiving my app (no significant changes)&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Do you have critically important lookups that power some of your Splunk solutions?  Have those lookups ever been accidentally deleted?  Does your current mitigation cause other problems (hint: I assure you that it does)? If so, this app can help you permanetnly solve this problem!
+Here is how to CONFIGURE it:
+1: Run the &amp;quot;TEST: SRLA_timeformat_next_scheduled_time&amp;quot; search and adjust the &amp;quot;SRLA_timeformat_next_scheduled_time&amp;quot; macro until the &amp;quot;TEST: SRLA_timeformat_next_scheduled_time&amp;quot; field has a value of &amp;quot;PASS&amp;quot;.
+Here is how to DEMO it:
+2: Run the &amp;quot;CREATE: Self-Resurrecting_Lookup_Alerts&amp;quot; whenever you need to (re)create the test lookup file which is protected when you
+3: ENABLE the &amp;quot;ALERT: Self-Resurrecting_Lookup_Alerts&amp;quot; scheduled search and let it run at least once to create a search job artifact that is the ephemeral backup of the lookup data.
+Here is how to TEST it:
+4: Delete the &amp;quot;Self-Resurrecting_Lookup_Alerts.csv&amp;quot; file and watch as the next run of the &amp;quot;ALERT: Self-Resurrecting_Lookup_Alerts&amp;quot; automatically resurrects the lookup data!
+Here is now to DEPLOY it:
+5: Read the &amp;quot;Description&amp;quot; of the &amp;quot;ALERT: Self-Resurrecting_Lookup_Alerts&amp;quot; schedued search for advanced configuration choices.
+6: Clone the &amp;quot;ALERT: Self-Resurrecting_Lookup_Alerts&amp;quot; scheduled search (name it whatever you like; it doesn&amp;#x27;t matter), and update the argument of the macro inside to be the name of the lookup definition pointing to the lookup data that you desire to protect.data that you desire to protect.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Gregg Woodcock</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 22:40:12 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7791/#v1.1.1</guid>
+    </item>
+    <item>
+      <title>Proofpoint On Demand Email Security App - v2.1.3 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/4328/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Updated to meet Splunk requirements&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Splunk users can get a better handle on overall security posture by correlating Proofpoint on Demand Email Protection data with other security and machine-generated data. The Proofpoint On Demand Email Security App For Splunk allows users to query Email threat intelligence for message traceability, monitoring and reporting. 
+
+• Delivers visibility into today’s advanced attacks such as ransomware, business email compromise (BEC), impostor, and credential phishing attacks
+• Automates sending of Email filtering and routing logs from Proofpoint On Demand to Splunk Enterprise from one or many sources
+• Provides visibility into email activity, threats and data exfiltration by attackers and malicious insiders
+• Consolidates reporting and provides comprehensive visibility by correlating email and other data sources in Splunk.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/d1ec973c-f02f-11f1-9fc4-92f372acbdc9.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Proofpoint Splunk Integrations</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 22:20:47 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/4328/#v2.1.3</guid>
+    </item>
+    <item>
+      <title>Pi-hole Insights for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10391/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Version 1.1.0 (use with Pi-hole Technology Add-on for Splunk 1.1.0)
+
+- Data &amp; CIM Check: data freshness per sourcetype (age in minutes, OK / STALE).
+- New alert Pi-hole - Query Data Gap (disabled by default): no DNS query events from the REST API input for more than 10 minutes.
+- Overview: query status uses pihole_status_effective, so answered queries that FTL leaves IN_PROGRESS show as ANSWERED.
+- Query Explorer: no longer sorts every event in the range before showing the latest 1000.
+- Server Health and DHCP &amp; Devices: notes explaining which input (FTL.log, pihole.log, DHCP server) the panels need when they are empty.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Dashboards and alerts for Pi-hole v6: DNS overview, query explorer, client activity, server health, blocklist effectiveness and DHCP. Requires the Pi-hole Technology Add-on for Splunk.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Pi-hole Insights for Splunk turns Pi-hole v6 data into ready-to-use Dashboard Studio dashboards: DNS volume and blocking overview, a filterable query explorer, per-client activity, server health (versions, gravity, CPU, memory, temperature, upstreams, FTL messages), adlist and regex filter effectiveness, and DHCP leases and network devices. Dashboards drill down from overview to individual clients and queries. It also ships alert templates for disabled blocking, new Pi-hole diagnosis messages, stale gravity lists and FTL errors. The data is collected and CIM-normalized by the Pi-hole Technology Add-on for Splunk (TA-pihole6), from the Pi-hole REST API or log files. Compatible with Splunk Enterprise and Splunk Cloud Platform 10.2 and later.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/a4dcc348-f025-11f1-8424-22e86dcad864.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Tahsin Güner</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 21:01:15 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10391/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Pi-hole Technology Add-on for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10390/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Version 1.1.0
+
+- Catch-up after outages: ranges older than 23 hours (after a Splunk, network or Pi-hole outage) are now read from the Pi-hole long-term query database (/api/queries?disk=true) in 6-hour steps per run, instead of being lost beyond the 24 hours FTL keeps in memory.
+- Cleaner error logging: splunkd errors (restart, expired session) are logged as one splunkd_unavailable warning instead of a full traceback tagged pihole_api_error. Pi-hole API errors are one line; tracebacks only at DEBUG level.
+- JSON null values are no longer indexed as the string &quot;null&quot; (cname, client.name, upstream, list_id ...).
+- New field pihole_status_effective: ANSWERED for queries that FTL leaves IN_PROGRESS although a reply was received.
+- Pi-hole connection timeouts are reported as Pi-hole API errors. Bundled Splunk SDK for Python 3.0.2.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collect Pi-hole v6 DNS queries, DHCP, system health and blocklist data through the REST API and log files, mapped to CIM Network Resolution and Network Sessions.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Pi-hole Technology Add-on for Splunk collects and normalizes data from Pi-hole v6 (FTL v6 and later) DNS sinkholes. It reads the Pi-hole REST API with an application password (DNS queries, statistics, upstream servers, system health, adlists, domains and regex filters, groups, clients, DHCP leases, network devices and blocking status) and parses the dnsmasq query log, DHCP log, FTL log and web server log. DNS queries are mapped to the CIM Network_Resolution data model and DHCP events to Network_Sessions, so Splunk Enterprise Security and ES Content Update DNS detections work with Pi-hole data. A companion app, Pi-hole App for Splunk, provides dashboards. Compatible with Splunk Enterprise and Splunk Cloud Platform 10.2 and later (Python 3.13 runtime).&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/4a648f90-f025-11f1-bac4-e21dc2a3127d.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Tahsin Güner</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 20:59:32 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10390/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Cisco CDR Reporting and Analytics - v9.2.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/669/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;- **Functionality** - Group Detail now has the same layout as the other detail pages, plus the group's extensions and a clickable table of the outside locations it calls.
+- **Functionality** - The Chart tab in Investigate Calls can now chart the call failure rate (%), over time or by gateway, site, device type or any other field.
+- **Functionality** - The quality field now has one value per call, the quality of the worst leg in the call.
+- **Performance** - The calls tables on the detail pages load much faster, typically 5 to 20 times faster for a site, gateway, number, device or group with thousands of calls. They show at most the newest 10,000 calls, and the heading says &quot;at least&quot; when there were more. Every detail page also has a &quot;see all calls&quot; link.
+- **Important** - The call quality thresholds for SCSR_overall and CSR_overall never took effect, and dividing by the whole call's duration hid a bad leg in a long call. Quality now grades SCSR and CSR on each call leg, using Cisco's SCSR bands. Thresholds you never edited are updated automatically, and a health check flags edited ones.
+- The app's setup and migration now run once per version, when the app is installed or updated, rather than on every restart. New clusters in your data are added to the clusters lookup at that time.
+- Updating the app now refreshes each selected data type from the app that defines it, so simultaneous updates to both Cisco CDR and to Supporting Apps will reach Investigate Calls without saving the data types page again.
+- Fixed a bug on Investigate Calls where legs and cvp_legs counted only a CVP call's outbound legs. Needs SA_cisco_ucce 0.2.0.
+- Fixed a bug on Investigate Calls where a Cisco Meeting Server leg with no value in a column showed the next leg's value there instead. Needs SA_cisco_meeting_server 0.7.0.
+- The &quot;About your data&quot; table on the home page now shows the number of meetings for Cisco Meeting Server data.
+- Fixed a bug in Gateway, Site and Device Detail where &quot;Calls over time&quot; counted a call twice if it had two legs of the same type or cause, introduced in 9.0.0.
+- Fixed a bug in Investigate Calls where a concurrency chart split by a field such as callBridge counted a call once for each of its legs.
+- Fixed a bug in Investigate Calls, the detail pages and the Call Detail CMR panel where the quality field ignored concealment, so a call that lost most of its audio could show as good.
+- Fixed a bug in Investigate Calls where a concurrency chart over hour_of_day was drawn over time instead, and choosing concurrency while charting over another field gave an empty chart.
+- Fixed a bug in Extension Detail and Outside Party Detail where entering more than one number showed calls in the summary but none in the calls table.
+- Clicking a chart in Extension, Outside Party or Gateway Detail now lists each matching call with all of its legs, rather than only the legs that matched.
+- The calls tables in Site, Device and Outside Party Detail now offer the call quality fields under Edit Fields.
+- Fixed a bug where links from the detail pages to Investigate Calls searched whichever system the user had last chosen there, rather than CUCM.
+- Fixed a bug on Investigate Calls where &quot;snap time range to this day&quot; (and hour, and minute) used the browser's timezone instead of the user's Splunk timezone. Needs Canary 2.3.8.
+- Fixed a bug in Investigate Calls where opening a saved report showed the cluster menu with no clusters selected, rather than all of them. Needs Canary 2.3.8.
+- Fixed a bug in Call Detail where opening the page with no call id erroneously ran a very expensive long-running search.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This commercial app is available as a 60 day trial and is compatible with both Splunk Enterprise and Splunk Cloud.  The app gives your team greatly increased visibility, monitoring, and reporting functionality around Cisco Unified Communications (aka CUCM / CallManager), whether you&amp;#x27;re a small organization with a hundred phones or one of the largest companies in the world.
+
+Whether troubleshooting individual calls or building high level reporting, it helps you visualize and understand in all areas: agents, users, and huntgroups; concurrency and utilization; call flow; call quality; call volume; devices; failed calls; locations and sites; and audits and compliance.
+
+Your team can trust it as their day-to-day tool for navigating call data from your Cisco CallManager deployment, and it can also become their main tool for building custom reports, alerts and dashboards around that data. This is true whether it’s a standard report you’d expect or a custom report that nothing else has been able to provide.
+
+Note that this isn&amp;#x27;t a package of content, but more a tank that allows you to drive around in your data.  You won’t find a leftnav full of canned CDR reports to click on (that &amp;quot;don&amp;#x27;t quite fit&amp;quot;).  Instead, you get an open flexible framework to investigate anything, drill down into anything, report on anything, over anything, by anything (occasionally with hands-on help from Sideview Support =).
+
+It is available as a free 60-day trial, and you can download and set it up today in less than 30 minutes.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/78becaac-f022-11f1-9050-5af2b8d9a4f1.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Sideview, LLC - Partner</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 20:40:42 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/669/#v9.2.0</guid>
+    </item>
+    <item>
+      <title>Canary - v2.3.8 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/4697/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;- **Critical** - Fixed a bug where charts, time range labels and the TimePicker showed times in the browser's timezone instead of the user's Splunk timezone, so a chart could disagree with a table of the same results.
+- Fixed a bug where a search that ran longer than about 90 seconds could stop with &quot;Search auto-canceled&quot; while its page was open, which 2.3.7's fix did not fully address.
+- PDFs and printing - Delivered PDFs are now one long page by default, in landscape, as wide as the chosen paper. To get pages of the paper's size, choose &quot;with page breaks&quot; on the Schedule PDF page.
+- PDFs and printing - PDFs now show the page's error and status messages, such as &quot;Search auto-canceled&quot;, instead of leaving them out.
+- PDFs and printing - Fixed a bug where a table too wide for the paper was cut off at the right edge in printed and scheduled PDFs. It is now scaled down to fit.
+- PDFs and printing - Fixed a bug where a printed or scheduled PDF of a page with a panel taller than one page started with a blank page.
+- PDFs and printing - In printed pages and PDFs, form selections now read as a sentence, without the wide gaps after each value.
+- PDFs and printing - Scheduled PDF attachments now keep the commas, parentheses and accented letters in the schedule's title, instead of replacing them with underscores.
+- Fixed a bug in the preferences menu where choosing &quot;Default System Timezone&quot; did not stick, and the page came back in the timezone chosen before.
+- Fixed a bug where, with a root_endpoint set in web.conf, the view editor and some fonts and arrow icons were requested without the root_endpoint.
+- Fixed a bug where a Button or Link with allowAutoSubmit set to False still submitted when the page loaded, if it also allowed soft submits. Update License pages sent an empty license on every load.
+- Fixed a bug where a CheckboxPulldown with dynamic options showed nothing selected, instead of every option, when opened from a saved report or a URL that had all of them selected.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Canary is essentially an alternate User Interface framework for Splunk.  It implements its own extensible view creation slash dashboarding system that other apps can use.   
+  
+It is a descendant of the old Sideview Utils (defunct for years now) but whereas Sideview Utils ran on top of Splunk’s “Advanced XML” systems, Canary does not.
+For a great deal more information about Canary, see our website ( https://sideviewapps.com/documentation/canary )
+
+NOTE: This app runs in python3 without any problems and without any changes required.  Splunk&amp;#x27;s &amp;quot;Upgrade Readiness App&amp;quot; may erroneously state that our apps do not run in python3 but it is wrong and please contact us if you have any questions about this.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/18cd8d5c-f01f-11f1-9fc4-92f372acbdc9.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Sideview, LLC - Partner</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 20:14:32 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/4697/#v2.3.8</guid>
+    </item>
+    <item>
+      <title>OpenAI Compliance Add-on for Splunk - v1.3.2 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/9737/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Parse ISO-8601 timestamps with or without fractional seconds.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;The OpenAI Compliance Add-on for Splunk enables organizations to securely ingest OpenAI resource data and compliance logs into Splunk. Achieve centralized visibility into your enterprise ChatGPT workspace for audit logging.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The OpenAI Compliance Add-on for Splunk provides a seamless integration between your enterprise OpenAI workspace and Splunk Enterprise or Splunk Cloud Platform. By automating the ingestion of compliance data and logs, this add-on helps administrators maintain oversight, monitor usage patterns, and support organizational security policies.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/522131ac-f007-11f1-9fc4-92f372acbdc9.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk Field Solutions</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 17:33:06 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/9737/#v1.3.2</guid>
+    </item>
+    <item>
+      <title>CX Diag - v1.1.4 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10495/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Modern production release 1.1.4. Includes the public Splunk CX Diag namespace, corrected browser upload validation for previously downloaded archives, protected staging, retained-diagnostic management, cleanup controls, and Python-independent Windows Universal Forwarder upload. Validated on Splunk Enterprise 10.6.0. This is an Enterprise-only package for Splunk Enterprise 10.2.x and later.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Generate and upload Splunk diagnostic bundles to Cisco CXD service requests.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Splunk CX Diag helps Splunk Enterprise administrators and support engineers generate, retain, review, and upload diagnostic bundles to an existing Cisco CXD service request. It provides a guided GUI plus Linux CLI/SSH and Python-independent Windows Universal Forwarder workflows, with legacy and modern Splunk Enterprise package tracks.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/93d8acc4-f007-11f1-8424-22e86dcad864.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Tony Welsh</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 17:26:04 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10495/#v1.1.4</guid>
+    </item>
+    <item>
+      <title>CIM Assessment Toolkit (CAT) - v2.15.2 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/8962/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Build 2026112904. Package \`CIM_Assessment_Toolkit_2151.spl\`. AppInspect: 0 errors, 0 failures. Splunk Enterprise 9.x and Splunk Cloud, search heads, standalone or distributed.
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Build 2026120301. Package \`CIM_Assessment_Toolkit_2152.spl\`. AppInspect: 0 errors, 0 failures. Splunk Enterprise 9.x and Splunk Cloud, search heads, standalone or distributed.
 
 **New Features:**
 
-* **Custom sourcetype inventory**. Company-specific sourcetypes now have their own lookup, cim_sourcetype_inventory_custom, read together with the shipped inventory everywhere CAT uses it. A custom row takes precedence field by field, and a blank custom cell falls through to the shipped value. CAT ships a header-only seed: upload your own file under a new filename, share it at App level, and point the lookup definition at it. Your file and the definition change survive upgrades. Do not add rows to the seed file, because an upgrade replaces it.
-* **Inventory reports**. cim_sourcetype_inventory_search shows the effective inventory (shipped plus custom) with an inventory_source column. cim_sourcetype_inventory_custom_search shows your custom rows as stored, for export. cim_sourcetype_inventory_custom_template returns the sourcetypes that still need a scope, most events first, in the inventory's 10 columns: export it, fill in the scopes, upload it under a new filename, and point the lookup definition at it.
-* **Mapping evidence lookback**. A mapped sourcetype that logs only now and then was listed as unmapped whenever the latest daily collection did not see it. A sourcetype now counts as mapped when any CIM data model returned it in a collection of the last 7 days (macro cim_mapped_evidence_lookback, default -7d@d). Analysis Duration is unchanged. The CIM Coverage KPI, the Unmapped Data tab, the daily coverage snapshot, and the report use the same rule.
-* **Mapping lost**. A sourcetype with earlier mapping evidence is reported as unmapped when today's collection has run, the sourcetype had events in the day that collection covered, and no data model returned it. It appears at the top of Unmapped Sourcetypes with a Last Mapped date, on the dashboard and in the report. Mapped Sourcetypes gains a Last Mapped column.
-* **Workload validation reports**. cim_workload_validation (one row per index and sourcetype, with a status and a finding) and cim_workload_validation_summary (one row per index, with a Pass, Pending, or Review result) validate the CIM mapping of one workload's indexes. Open in Search, replace the index list and the scope in the first line, run, and export the results. Mapping is judged per index. Keep the time range within the mapping evidence lookback (7 days by default); to validate a longer period, raise cim_mapped_evidence_lookback first.
-* **Scope for workload validation reports** (2.15.1). The second argument is the scope; both reports ship with &quot;all&quot;. &quot;security&quot; validates the sourcetypes labeled security or security, operational, which is what the dashboard's Security scope covers; &quot;operational&quot; works the same way. &quot;security,operational&quot; validates only the sourcetypes labeled with both. A semicolon separates entries, so &quot;security; operational&quot; lists every sourcetype with a known scope. The scope is read from the sourcetype inventory, your custom inventory first, and sourcetypes of unknown scope are always listed.
-* **Workload Validation Record by email** (2.15.1). A new report, cim_workload_validation_email, builds the validation as a Word record and emails it to the cim_report_recipients list, with the summary and the detail attached as CSV files. Open it in Search, replace the index list and the scope in the first line, and run. Email delivery must already be set up, as for the CIM Assessment Report.
+Custom sourcetype inventory, mapping evidence lookback, workload validation with an emailed Word record, the Splunk CIM 8.8.0 field reference, and two fixes. These notes cover 2.15.0, 2.15.1, and 2.15.2 together, for an upgrade from 2.14.3 or earlier. One new lookup (header-only seed); no change to the collection or to the existing lookup schemas.
 
-  **Report Features:**
-* What the record shows. The overall result (Pass, Pending, or Review, the worst result of any index), the indexes, scope, and period validated, the latest collection, a summary by index, the findings that require action, the sourcetypes pending collection, the mapped and excluded sourcetypes, a status key, and a sign-off block to fill in. It always covers the last 7 days. Nothing is built or sent when the index list returns no rows, so a mistyped index name does not email the recipients.
-* Where reports are saved (2.15.1). The record and the CIM Assessment Report are written to the search head before the email is sent, in var/run/splunk/CIM_Assessment_Toolkit/reports under the Splunk home directory, so a copy is there even when the email cannot be delivered. The documentation previously gave the wrong location.
-* The note that sourcetypes Splunk named itself (ending in -too_small or a number such as -2) are not listed now displays on the Unmapped Data tab. It was cut off as part of a table description.
+* **Custom sourcetype inventory**. Company-specific sourcetypes now have their own lookup, cim_sourcetype_inventory_custom, read together with the shipped inventory everywhere CAT uses it. A custom row takes precedence field by field, and a blank custom cell falls through to the shipped value. CAT ships a header-only seed: upload your own file under a new filename, share it at App level, and point the lookup definition at it. Your file and the definition change survive upgrades. Do not add rows to the seed file, because an upgrade replaces it.&amp;#xA;
+* **Inventory reports**. cim_sourcetype_inventory_search shows the effective inventory (shipped plus custom) with an inventory_source column. cim_sourcetype_inventory_custom_search shows your custom rows as stored, for export. cim_sourcetype_inventory_custom_template returns the sourcetypes that still need a scope, most events first, in the inventory's 10 columns: export it, fill in the scopes, upload it under a new filename, and point the lookup definition at it.&amp;#xA;
+* **Mapping evidence lookback**. A mapped sourcetype that logs only now and then was listed as unmapped whenever the latest daily collection did not see it. A sourcetype now counts as mapped when any CIM data model returned it in a collection of the last 7 days (macro cim_mapped_evidence_lookback, default -7d@d). Analysis Duration is unchanged. The CIM Coverage KPI, the Unmapped Data tab, the daily coverage snapshot, and the report use the same rule.&amp;#xA;
+* **Mapping lost**. A sourcetype with earlier mapping evidence is reported as unmapped when today's collection has run, the sourcetype had events in the day that collection covered, and no data model returned it. It appears at the top of Unmapped Sourcetypes with a Last Mapped date, on the dashboard and in the report. Mapped Sourcetypes gains a Last Mapped column.&amp;#xA;
+* **NEW! Workload validation reports**. cim_workload_validation (one row per index and sourcetype, with a status and a finding) and cim_workload_validation_summary (one row per index, with a Pass, Pending, or Review result) validate the CIM mapping of one workload's indexes. Open in Search, replace the index list and the scope in the first line, run, and export the results. Mapping is judged per index. Keep the time range within the mapping evidence lookback (7 days by default); to validate a longer period, raise cim_mapped_evidence_lookback first.&amp;#xA;
+* **Scope for workload validation** (2.15.1). The second argument is the scope; both reports ship with &quot;all&quot;. &quot;security&quot; validates the sourcetypes labeled security or security, operational, which is what the dashboard's Security scope covers; &quot;operational&quot; works the same way. &quot;security,operational&quot; validates only the sourcetypes labeled with both. A semicolon separates entries, so &quot;security; operational&quot; lists every sourcetype with a known scope. The scope is read from the sourcetype inventory, your custom inventory first, and sourcetypes of unknown scope are always listed.&amp;#xA;
+* **Workload Validation Record by email** (2.15.1). A new report, cim_workload_validation_email, builds the validation as a Word record and emails it to the cim_report_recipients list, with the summary and the detail attached as CSV files. Open it in Search, replace the index list and the scope in the first line, and run. Email delivery must already be set up, as for the CIM Assessment Report.&amp;#xA;
+* **What the record shows**. The overall result (Pass, Pending, or Review, the worst result of any index), the indexes, scope, and period validated, the latest collection, a summary by index, the findings that require action, the sourcetypes pending collection, the mapped and excluded sourcetypes, a status key, and a sign-off block to fill in. It always covers the last 7 days. Nothing is built or sent when the index list returns no rows, so a mistyped index name does not email the recipients.&amp;#xA;
+* **Where reports are saved** (2.15.1). The record and the CIM Assessment Report are written to the search head before the email is sent, in var/run/splunk/CIM_Assessment_Toolkit/reports under the Splunk home directory, so a copy is there even when the email cannot be delivered. The documentation previously gave the wrong location.&amp;#xA;
+* The note that **sourcetypes Splunk named itself (ending in -too_small or a number such as -2) are not listed** now displays on the Unmapped Data tab. It was cut off as part of a table description.&amp;#xA;
+* **Data Model Test**: nested datasets (2.15.2). Selecting a dataset that sits under another one (for example All_Changes.Account_Management in Change, or OS.Timesync in Performance) built a search such as | from datamodel:Change.All_Changes.Account_Management, which Splunk rejects with &quot;Failed to load object&quot;. The Generated SPL, the Results, and the Field Fill Rate searches now name the dataset by its own name, as | from datamodel requires (| from datamodel:Change.Account_Management). The Dataset picker still lists each dataset under its parent, and root datasets such as All_Changes are unaffected.&amp;#xA;
+* **Deprecated data models left out of Configured CIM Coverage** (2.15.2). The Configured CIM Coverage table on the TA Inventory view reads every data model that ships in Splunk_SA_CIM, including the two Splunk has deprecated, Change Analysis and Application State. Change Analysis has the same constraint as Change (tag\=change), so every sourcetype tagged for Change was also listed under Change_Analysis. Data models whose display name Splunk marks &quot;(Deprecated)&quot; are now left out. The dashboard, the collection, and the report already left them out.&amp;#xA;
+* **CIM 8.8.0 field reference** (2.15.2). The shipped catalog is now splunk_data_model_objects_fields_880.csv, generated from Splunk CIM 8.8.0 (1,523 field rows, up from 1,519). The only data model change in 8.8.0 is four optional fields on Network_Resolution.DNS: user, user_bunit, user_category, and user_priority. The splunk_data_model_objects_fields lookup definition points at the new file, and the 8.7.0 file is no longer shipped.&amp;#xA;
+* **Sourcetype inventory refreshed** to the December 3, 2026 version (2.15.2). cim_sourcetype_inventory.csv grows from 888 to 889 sourcetypes. The addition is snow:cmdb_ci_vm (ServiceNow CMDB virtual machine records; scope operational, data model Compute_Inventory.Virtual_OS). No rows removed or changed and no schema change.&amp;#xA;
 
-If you installed 2.15.0: the items marked 2.15.1 are what is new. The workload macro is now cim_workload_validation(2); the one-argument form is kept and validates every scope, so a copy of either workload report saved from 2.15.0 keeps running, and you add the second argument when you want a scope.
+**Note:** If you installed 2.15.0 or 2.15.1: the items marked with a later version are what is new. From 2.15.1 that is the four items marked 2.15.2. From 2.15.0, the workload macro is now cim_workload_validation(2); the one-argument form is kept and validates every scope, so a copy of either workload report saved from 2.15.0 keeps running, and you add the second argument when you want a scope.&amp;#xA;
 
-**Upgrade:** install over the existing version. CIM Coverage can rise, because infrequent mapped sourcetypes now count as mapped; coverage snapshots stored before the upgrade are not restated. Mapping evidence comes from summary rows written since 2.12.1, so when upgrading from an earlier version, mapped sourcetypes show as unmapped until the first collection after the upgrade (run \`| makeresults | sendalert cim_collect\` or wait for the 00:47 run). The shipped sourcetype inventory is unchanged (November 17, 2026 version, 888 sourcetypes). If you added your own rows to the shipped inventory file, move them to a custom inventory file so later upgrades keep them.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Measure and validate Splunk CIM compliance at the data model and dataset level — with field-mapping quality scoring, unmapped data discovery, prescribed-value validation, remediation priorities, data model testing, TA sourcetype coverage and inventory, and automated reporting.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The CIM Assessment Toolkit (CAT) measures and validates Common Information Model (CIM) compliance across your Splunk data models, down to the data model and dataset level.
+**Upgrade**: install over the existing version. From 2.14.3 or earlier, CIM Coverage can rise, because infrequent mapped sourcetypes now count as mapped; coverage snapshots stored before the upgrade are not restated. Mapping evidence comes from summary rows written since 2.12.1, so when upgrading from an earlier version, mapped sourcetypes show as unmapped until the first collection after the upgrade (run \`| makeresults | sendalert cim_collect\` or wait for the 00:47 run). The four new DNS fields appear in the field-level results after that collection as well. The upgrade replaces the shipped sourcetype inventory file, so a customized inventory uploaded under the same filename must be uploaded again afterward; if you added your own rows to the shipped inventory file, move them to a custom inventory file, which upgrades keep. If you pointed the splunk_data_model_objects_fields lookup definition at a catalog you uploaded, your override stays in effect: remove it to use the shipped 8.8.0 file.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Measure and validate Splunk CIM compliance at the data model and dataset level — with field-mapping quality scoring, unmapped data discovery, prescribed-value validation, remediation priorities, data model testing, TA sourcetype coverage and inventory, workload CIM validation, and automated reporting.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The CIM Assessment Toolkit (CAT) measures and validates Common Information Model (CIM) compliance across your Splunk data models, down to the data model and dataset level.
 
 CAT scores field-mapping quality, data quality, and prescribed-value compliance; surfaces unmapped sourcetypes and impact-ranked remediation priorities; monitors data model acceleration health; and generates a CIM Assessment Report and Workload Validation Record.
 
@@ -37,10 +176,12 @@ The CIM Assessment Report is a Word document summary of CIM coverage, compliance
 
 New in v2.15 is workload validation. When a new workload starts sending data, CAT can check the CIM mapping of that workload&amp;#x27;s indexes, sourcetype by sourcetype, and gives each index a Pass, Pending, or Review result. Run one report and CAT emails a Workload Validation Record (Word) with the findings that need action and a sign-off block, plus the summary and detail as CSVs - a dated record that the workload was checked for CIM compliance.
 
-The TA Inventory view adds four exportable tables that show which add-ons provide CIM normalization for which sourcetypes, and which app versions are installed - essential information for maintaining CIM coverage.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/d022880e-eff7-11f1-989e-dae5543f87a6.png&quot;&gt;</description>
+The TA Inventory view adds four exportable tables that show which add-ons provide CIM normalization for which sourcetypes, and which app versions are installed - essential information for maintaining CIM coverage.
+
+Now with CIM v8.8 reference.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/d022880e-eff7-11f1-989e-dae5543f87a6.png&quot;&gt;</description>
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">James Baxter</dc:creator>
-      <pubDate>Fri, 04 Dec 2026 15:32:48 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8962/#v2.15.1</guid>
+      <pubDate>Fri, 04 Dec 2026 15:42:39 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8962/#v2.15.2</guid>
     </item>
     <item>
       <title>Visualization Toolbox - v0.5.1 [Version Update]</title>
@@ -65,14 +206,6 @@ Code is available on Github -&amp;gt; https://github.com/hman-78/visualization_t
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Orca Security</dc:creator>
       <pubDate>Fri, 04 Dec 2026 14:50:51 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/5148/#v5.1.3</guid>
-    </item>
-    <item>
-      <title>CX Diag - v1.1.2 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10495/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Production release 1.1.2 updates the Splunk CX Diag workflow with direct links to the published Cisco CXD customer guidance for token creation, app-based collection, CLI and PowerShell upload, existing bundles, browser upload, and troubleshooting. It also includes the current diagnostic generation and upload experience.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Generate and upload Splunk diagnostic bundles to Cisco CXD service requests.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Splunk CX Diag helps Splunk Enterprise administrators and support engineers generate, retain, review, and upload diagnostic bundles to an existing Cisco CXD service request. It provides a guided GUI plus Linux CLI/SSH and Python-independent Windows Universal Forwarder workflows, with legacy and modern Splunk Enterprise package tracks.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/d2623df6-ef68-11f1-9050-5af2b8d9a4f1.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Tony Welsh</dc:creator>
-      <pubDate>Fri, 04 Dec 2026 13:47:15 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10495/#v1.1.2</guid>
     </item>
     <item>
       <title>Adjutant AI - v2.8.4 [New App Release]</title>
@@ -1091,26 +1224,6 @@ Contact us with any questions!&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&q
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Sideview, LLC - Partner</dc:creator>
       <pubDate>Thu, 03 Dec 2026 00:32:11 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/4640/#v1.2.13</guid>
-    </item>
-    <item>
-      <title>Canary - v2.3.7 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/4697/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;- Fixed a bug where the Events module showed no events in current versions of Chrome, which have removed the XSLT support it previously relied on.
-- Fixed a bug in the Events module where a highlighted search phrase lost the spaces between its words.
-- Fixed a security bug in the URLLoader module where HTML in a URL value was not escaped if the URL also happened to name a saved search, so the page could render it.
-- Fixed a bug where scheduled PDFs and PNGs failed to render when Splunk runs as a non-root user on Linux distributions that restrict user namespaces, such as Ubuntu 23.10 and later, introduced in 2.3.6.
-- Fixed a bug where dark-theme pages printed or scheduled as PDFs showed form field labels with no values, so the selected number, time range and options were missing.
-- Fixed a bug where charts in printed and scheduled PDFs kept their on-screen width, leaving a wide gap between each chart and its legend.
-- Fixed a bug where a scheduled PDF could be taken before a slow search on the page had finished, so its panel said &quot;Waiting for search to complete&quot;.
-- Fixed a bug where a search that ran longer than about a minute could stop with the message &quot;Search auto-canceled&quot;, even with its page still open.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Canary is essentially an alternate User Interface framework for Splunk.  It implements its own extensible view creation slash dashboarding system that other apps can use.   
-  
-It is a descendant of the old Sideview Utils (defunct for years now) but whereas Sideview Utils ran on top of Splunk’s “Advanced XML” systems, Canary does not.
-For a great deal more information about Canary, see our website ( https://sideviewapps.com/documentation/canary )
-
-NOTE: This app runs in python3 without any problems and without any changes required.  Splunk&amp;#x27;s &amp;quot;Upgrade Readiness App&amp;quot; may erroneously state that our apps do not run in python3 but it is wrong and please contact us if you have any questions about this.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/e034c7ec-eeae-11f1-b489-16e33b06b25f.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Sideview, LLC - Partner</dc:creator>
-      <pubDate>Thu, 03 Dec 2026 00:20:13 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/4697/#v2.3.7</guid>
     </item>
     <item>
       <title>Supporting App for Cisco Meeting Server - v0.7.0 [Version Update]</title>
@@ -2223,71 +2336,6 @@ Standard `studio_visualization` custom viz, dependency-free.&lt;/p&gt;&lt;img he
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
       <pubDate>Sun, 29 Nov 2026 12:31:49 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/9255/#v1.2.0+2b5b1cd</guid>
-    </item>
-    <item>
-      <title>Unifi Cloud Add-on for Splunk - v1.3.0+4c5f612 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7494/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-unifi-cloud/releases/tag/v1.3.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Collect Unifi cloud data directly into Splunk!
-Unifi Cloud API is in Beta and currently supports:
-* Devices
-* Hosts
-* Sites&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/d586a274-ebe4-11f1-8d40-0605abf0953b.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
-      <pubDate>Sun, 29 Nov 2026 11:07:24 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7494/#v1.3.0+4c5f612</guid>
-    </item>
-    <item>
-      <title>UK Open Data inputs - v1.2.0+ce1d2a5 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/8812/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-uk-open-data/releases/tag/v1.2.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Modular inputs for open UK datasets, with a configuration UI. Ingests UK Carbon Intensity (api.carbonintensity.org.uk — half-hourly national intensity + generation mix) and NHS England monthly A&amp;amp;E attendance statistics. No API key. Idempotent, checkpoint-based, safe to run on any interval.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;**UK Open Data** is a UCC-framework built add-on that brings two well-known open UK datasets into Splunk with no API key and no external dependencies beyond outbound HTTPS.
-
-
-**Carbon Intensity** — polls the National Grid ESO Carbon Intensity API (`api.carbonintensity.org.uk`) and indexes, per half-hourly settlement period, the national forecast/actual gCO₂/kWh and intensity band (`carbonintensity:national`) plus the generation mix by fuel type (`carbonintensity:generation`). Ideal for carbon-aware scheduling, ESG dashboards and &amp;quot;greenest time to run&amp;quot; decisions.
-
-
-**NHS A&amp;amp;E (monthly)** — scans the NHS England &amp;quot;A&amp;amp;E Attendances and Emergency Admissions&amp;quot; pages, downloads each monthly CSV you haven&amp;#x27;t already loaded, and indexes one event per provider plus a national TOTAL row (`nhs:ae:monthly`) — type 1/2/other attendances, 4-hour performance and over-4hr counts. Great for healthcare performance and public-sector analytics.
-
-
-Both inputs are **idempotent**: they checkpoint what they&amp;#x27;ve already indexed, so they&amp;#x27;re safe to run on any interval without creating duplicates. Carbon re-emits only un-settled recent periods until their actual value lands; NHS only loads months it hasn&amp;#x27;t seen.
-
-
-Built with the Splunk UCC framework — full configuration UI, per-input index/interval settings, and standard logging.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/efed8ab8-ebe1-11f1-8d40-0605abf0953b.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
-      <pubDate>Sun, 29 Nov 2026 10:46:55 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8812/#v1.2.0+ce1d2a5</guid>
-    </item>
-    <item>
-      <title>Stock market data collector - v1.2.0+2f9e7d4 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7706/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-stocks/releases/tag/v1.2.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Pull data into Splunk using AlphaVantage, Tiingo or Vanguard for your desired stocks, commodities and crypto.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
-      <pubDate>Sun, 29 Nov 2026 10:23:34 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7706/#v1.2.0+2f9e7d4</guid>
-    </item>
-    <item>
-      <title>NextDNS API Collector for Splunk - v1.3.0+29261d5 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7537/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-nextdns-api/releases/tag/v1.3.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Collect stats and even per-request logs from your NextDNS account using the NextDNS API!
-Grab your API key from https://my.nextdns.io/account to get started.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/6c20736e-ebda-11f1-bb11-026b2d3da2a9.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
-      <pubDate>Sun, 29 Nov 2026 09:53:36 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7537/#v1.3.0+29261d5</guid>
-    </item>
-    <item>
-      <title>Chart Screenshot alert action - v1.2.0+b413ba7 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/8817/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/viz-alert-snapshot/releases/tag/v1.2.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Send rich notifications containing screenshots of your visualisations&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Turn a Splunk alert&amp;#x27;s results into a real Splunk visualization image and deliver it where your team actually looks, with email, Telegram, Slack and Teams notifications - rendered server-side with Splunk&amp;#x27;s own bundled headless Chromium. No external browser, no bundled binary.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
-      <pubDate>Sun, 29 Nov 2026 09:41:07 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8817/#v1.2.0+b413ba7</guid>
-    </item>
-    <item>
-      <title>AirSpace Watch TA (tar1090 / dump1090) - v1.1.0+83c3a13 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/9301/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-airspace-watch/releases/tag/v1.1.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Splunk modular input that polls a local tar1090 / dump1090-fa receiver and emits one Splunk event per aircraft on every poll cycle. It is the production data source for our AirspaceWatch dashboard but could be used for a variety of logging/monitoring of Air traffic with an external ADS-B device &amp;amp; tar1090 and/or Vessel traffic if integrated with AIS.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Splunk modular input that polls a local tar1090 / dump1090-fa receiver and emits one Splunk event per aircraft on every poll cycle. It is the production data source for our AirspaceWatch dashboard but could be used for a variety of logging/monitoring of Air traffic with an external ADS-B device &amp;amp; tar1090 and/or Vessel traffic if integrated with AIS.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
-      <pubDate>Sun, 29 Nov 2026 09:34:40 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/9301/#v1.1.0+83c3a13</guid>
     </item>
   </channel>
 </rss>
