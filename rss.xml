@@ -6,7 +6,392 @@
     <description>a list of Newly/updated Splunk apps</description>
     <atom:link href="https://peax-splunk.github.io/splunkbase_rss_feed/rss.xml" rel="self"/>
     <language>en-us</language>
-    <lastBuildDate>Fri, 04 Dec 2026 06:55:40 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 15:33:36 +0000</lastBuildDate>
+    <item>
+      <title>CIM Assessment Toolkit (CAT) - v2.15.1 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/8962/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Build 2026112904. Package \`CIM_Assessment_Toolkit_2151.spl\`. AppInspect: 0 errors, 0 failures. Splunk Enterprise 9.x and Splunk Cloud, search heads, standalone or distributed.
+
+**New Features:**
+
+* **Custom sourcetype inventory**. Company-specific sourcetypes now have their own lookup, cim_sourcetype_inventory_custom, read together with the shipped inventory everywhere CAT uses it. A custom row takes precedence field by field, and a blank custom cell falls through to the shipped value. CAT ships a header-only seed: upload your own file under a new filename, share it at App level, and point the lookup definition at it. Your file and the definition change survive upgrades. Do not add rows to the seed file, because an upgrade replaces it.
+* **Inventory reports**. cim_sourcetype_inventory_search shows the effective inventory (shipped plus custom) with an inventory_source column. cim_sourcetype_inventory_custom_search shows your custom rows as stored, for export. cim_sourcetype_inventory_custom_template returns the sourcetypes that still need a scope, most events first, in the inventory's 10 columns: export it, fill in the scopes, upload it under a new filename, and point the lookup definition at it.
+* **Mapping evidence lookback**. A mapped sourcetype that logs only now and then was listed as unmapped whenever the latest daily collection did not see it. A sourcetype now counts as mapped when any CIM data model returned it in a collection of the last 7 days (macro cim_mapped_evidence_lookback, default -7d@d). Analysis Duration is unchanged. The CIM Coverage KPI, the Unmapped Data tab, the daily coverage snapshot, and the report use the same rule.
+* **Mapping lost**. A sourcetype with earlier mapping evidence is reported as unmapped when today's collection has run, the sourcetype had events in the day that collection covered, and no data model returned it. It appears at the top of Unmapped Sourcetypes with a Last Mapped date, on the dashboard and in the report. Mapped Sourcetypes gains a Last Mapped column.
+* **Workload validation reports**. cim_workload_validation (one row per index and sourcetype, with a status and a finding) and cim_workload_validation_summary (one row per index, with a Pass, Pending, or Review result) validate the CIM mapping of one workload's indexes. Open in Search, replace the index list and the scope in the first line, run, and export the results. Mapping is judged per index. Keep the time range within the mapping evidence lookback (7 days by default); to validate a longer period, raise cim_mapped_evidence_lookback first.
+* **Scope for workload validation reports** (2.15.1). The second argument is the scope; both reports ship with &quot;all&quot;. &quot;security&quot; validates the sourcetypes labeled security or security, operational, which is what the dashboard's Security scope covers; &quot;operational&quot; works the same way. &quot;security,operational&quot; validates only the sourcetypes labeled with both. A semicolon separates entries, so &quot;security; operational&quot; lists every sourcetype with a known scope. The scope is read from the sourcetype inventory, your custom inventory first, and sourcetypes of unknown scope are always listed.
+* **Workload Validation Record by email** (2.15.1). A new report, cim_workload_validation_email, builds the validation as a Word record and emails it to the cim_report_recipients list, with the summary and the detail attached as CSV files. Open it in Search, replace the index list and the scope in the first line, and run. Email delivery must already be set up, as for the CIM Assessment Report.
+
+  **Report Features:**
+* What the record shows. The overall result (Pass, Pending, or Review, the worst result of any index), the indexes, scope, and period validated, the latest collection, a summary by index, the findings that require action, the sourcetypes pending collection, the mapped and excluded sourcetypes, a status key, and a sign-off block to fill in. It always covers the last 7 days. Nothing is built or sent when the index list returns no rows, so a mistyped index name does not email the recipients.
+* Where reports are saved (2.15.1). The record and the CIM Assessment Report are written to the search head before the email is sent, in var/run/splunk/CIM_Assessment_Toolkit/reports under the Splunk home directory, so a copy is there even when the email cannot be delivered. The documentation previously gave the wrong location.
+* The note that sourcetypes Splunk named itself (ending in -too_small or a number such as -2) are not listed now displays on the Unmapped Data tab. It was cut off as part of a table description.
+
+If you installed 2.15.0: the items marked 2.15.1 are what is new. The workload macro is now cim_workload_validation(2); the one-argument form is kept and validates every scope, so a copy of either workload report saved from 2.15.0 keeps running, and you add the second argument when you want a scope.
+
+**Upgrade:** install over the existing version. CIM Coverage can rise, because infrequent mapped sourcetypes now count as mapped; coverage snapshots stored before the upgrade are not restated. Mapping evidence comes from summary rows written since 2.12.1, so when upgrading from an earlier version, mapped sourcetypes show as unmapped until the first collection after the upgrade (run \`| makeresults | sendalert cim_collect\` or wait for the 00:47 run). The shipped sourcetype inventory is unchanged (November 17, 2026 version, 888 sourcetypes). If you added your own rows to the shipped inventory file, move them to a custom inventory file so later upgrades keep them.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Measure and validate Splunk CIM compliance at the data model and dataset level — with field-mapping quality scoring, unmapped data discovery, prescribed-value validation, remediation priorities, data model testing, TA sourcetype coverage and inventory, and automated reporting.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The CIM Assessment Toolkit (CAT) measures and validates Common Information Model (CIM) compliance across your Splunk data models, down to the data model and dataset level.
+
+CAT scores field-mapping quality, data quality, and prescribed-value compliance; surfaces unmapped sourcetypes and impact-ranked remediation priorities; monitors data model acceleration health; and generates a CIM Assessment Report and Workload Validation Record.
+
+The CIM Assessment Report is a Word document summary of CIM coverage, compliance scores, and remediation priorities, emailed on a schedule or on demand. To keep it short, the detailed field gaps, the full mapped sourcetypes list, and the installed Splunk apps list are attached to the same email as CSVs (CIM_Field_Gaps_*, CIM_Mapped_Sourcetypes_*, Splunk_Installed_Apps_*).
+
+New in v2.15 is workload validation. When a new workload starts sending data, CAT can check the CIM mapping of that workload&amp;#x27;s indexes, sourcetype by sourcetype, and gives each index a Pass, Pending, or Review result. Run one report and CAT emails a Workload Validation Record (Word) with the findings that need action and a sign-off block, plus the summary and detail as CSVs - a dated record that the workload was checked for CIM compliance.
+
+The TA Inventory view adds four exportable tables that show which add-ons provide CIM normalization for which sourcetypes, and which app versions are installed - essential information for maintaining CIM coverage.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/d022880e-eff7-11f1-989e-dae5543f87a6.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">James Baxter</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 15:32:48 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8962/#v2.15.1</guid>
+    </item>
+    <item>
+      <title>Visualization Toolbox - v0.5.1 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/6675/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Bugfix: Timeline: bar hover highlight, legend click disables category&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Visualization Toolbox is a free and powerful visualization app that allows you to create highly customizable charts. It is built upon the Apache ECharts library. The Visualization Toolbox supports most of the chart types that are available in ECharts.
+
+How to build your first EChart dashboard? Have a look at the Docs/Tutorial of the Visualization Toolbox start page in Splunk.
+
+Code is available on Github -&amp;gt; https://github.com/hman-78/visualization_toolbox&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/82e788a4-eff3-11f1-989e-dae5543f87a6.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Björn Hamann</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 15:05:02 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/6675/#v0.5.1</guid>
+    </item>
+    <item>
+      <title>Orca Security Add-On for Splunk - v5.1.3 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/5148/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- Fixed: CVE collection no longer restarts in a loop on large organizations. An export still being prepared is continued on the next run, and interrupted downloads resume from the page they stopped on.
+
+\- Faster duplicate checking with much lower KV Store load.
+
+\- The default interval for new inputs is 6 hours. Existing inputs keep their interval.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Orca Security Technology Add-on (TA) for Splunk combines the deep and contextual alert findings of Orca with the Splunk real-time security analytic engine. Use this technology add-on to prioritize critical vulnerabilities that exist across your cloud estate and create data-driven outcomes. This add-on imports Orca alerts regarding vulnerabilities, malware, misconfigurations, lateral movement risk, authentication risk, and insecure high-risk data.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/9aeffe1c-efdb-11f1-ab11-62f8837eda3c.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Orca Security</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 14:50:51 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/5148/#v5.1.3</guid>
+    </item>
+    <item>
+      <title>CX Diag - v1.1.2 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10495/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Production release 1.1.2 updates the Splunk CX Diag workflow with direct links to the published Cisco CXD customer guidance for token creation, app-based collection, CLI and PowerShell upload, existing bundles, browser upload, and troubleshooting. It also includes the current diagnostic generation and upload experience.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Generate and upload Splunk diagnostic bundles to Cisco CXD service requests.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Splunk CX Diag helps Splunk Enterprise administrators and support engineers generate, retain, review, and upload diagnostic bundles to an existing Cisco CXD service request. It provides a guided GUI plus Linux CLI/SSH and Python-independent Windows Universal Forwarder workflows, with legacy and modern Splunk Enterprise package tracks.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/d2623df6-ef68-11f1-9050-5af2b8d9a4f1.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Tony Welsh</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 13:47:15 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10495/#v1.1.2</guid>
+    </item>
+    <item>
+      <title>Adjutant AI - v2.8.4 [New App Release]</title>
+      <link>https://splunkbase.splunk.com/app/8747/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;# Adjutant AI (formerly AI Workbench) — Release notes
+
+**Last updated:** 2026-12-03
+
+Full release notes: https://docs.thedutchdatadifference.nl/adjutant-ai/admin/release-notes
+
+---
+
+## 2.8.4
+
+AI Toolkit agents that say what they did, dashboards that explain themselves, and two security fixes.
+
+**New**
+
+- A compiled dashboard can open with its explanation, below the filters.
+- Compiled dashboards can show a scatter chart: two numbers per row, coloured by group.
+
+**Changed**
+
+- The AI Toolkit agents are named by what they do, for example Find natural groups.
+- Find natural groups makes the choices an analyst would, and shows its progress.
+- The forecasting, prediction and unusual-values agents never overwrite a model without asking.
+- Each says how good its result is, on data the model did not see.
+- Unattended runs can give longer answers, up to the Console's output limit.
+- Change Forensics runs may use up to 300,000 tokens.
+
+**Upgrade**
+
+- Browser connections to the AI need their own key; the old stored Anthropic key is ignored.
+
+**Fixed**
+
+- Forecast dashboards show the average error on unseen periods, never a negative accuracy.
+- Quality tiles on prediction and forecast dashboards use only rows the model never saw.
+- Find natural groups says when its model learned from a sample, and its size.
+- Answers count rows as rows, and report a sample's size and span as the sample's.
+- The assistant no longer says an object is missing unless something it ran showed that.
+- A shared AI Toolkit model is no longer shown as &quot;Change not confirmed&quot;.
+- The adjutantai_start_flow MCP tool is registered with Splunk MCP Server again.
+- A page error no longer blanks the app; the License tab says what went wrong.
+
+**Security**
+
+- The app sends a user only the AI connections that user may use, never another Organisation's.
+- Credentials in text, such as Authorization headers and API keys, are redacted on the server everywhere.
+
+**Known issues**
+
+- Predict an outcome or value: the confusion matrix and residual chart still use every row.
+- A chart can mix a percentage and a count on one axis; read each value separately.
+- Explanatory text can misstate a figure or skip unusual values; tiles and tables are measured.
+
+---
+
+## 2.8.3
+
+An Explain SPL command agent, a support report before your first question, and safer license handling.
+
+**New**
+
+- Explain SPL command: a search command explained, with an example run on made-up rows.
+- Explain a SPL search offers it for the core commands in your search.
+- Report an issue works before your first question, also when locked out.
+- The package adds your access, license state, browser errors and server calls.
+- Asking to change a hand-made dashboard shows the differences; it is replaced after you confirm.
+- Dashboard Studio treemaps (Studio 1.28, Splunk 10.6), and one small chart per value of a field.
+- Settings › Unattended runs: a default LLM connection for unattended runs, and a connection per job.
+
+**Changed**
+
+- The License page shows the key masked; re-validating asks for it again, checked from your browser.
+- A user whose Splunk role imports admin is an administrator in Adjutant AI.
+- Agent Observability and Change Forensics are under Tools.
+- The AI changes dashboards only through a checked revise, never by writing their XML directly.
+
+**Upgrade**
+
+- Power users can no longer change itmip_ai_workbench.conf; grant write in local.meta if you relied on it.
+
+**Fixed**
+
+- The License page no longer reloads the license continuously while it is open.
+- A free-tier administrator other than the first user opens on License, not a greyed Settings page.
+- Gemini connections run unattended agents, and Gemini tool use no longer fails on the second call.
+- Calls are recorded and priced as the model that ran, even when the Console picks another.
+- Dashboards, saved searches and alerts refuse a search that writes.
+
+**Security**
+
+- The full license key never leaves the server.
+- Credentials, also keys named &quot;token&quot;, stay out of history, exports and the AI.
+- Fraud ring scan values are checked (2.8.0, 2.8.1).
+- Cribl, Edge Processor and ITSI RCA checks respect your access (2.8.0, 2.8.1).
+
+**Known issues**
+
+- A cancelled heavy search can keep using Splunk's processing for up to a minute.
+
+---
+
+## 2.8.1
+
+Edit schedules, alerts and their actions in Adjutant, safer dashboard filters, and searches that stop on time.
+
+**New**
+
+- Edit schedule and Edit alert, with trigger actions, in the Knowledge Objects ⋮ menu.
+- An Owner column and filter in Splunk Knowledge Objects.
+
+**Changed**
+
+- Splunk Knowledge Objects shows Splunk's own type icons; scheduled reports carry a clock.
+- Old Outcome Ledger and Integration Ledger links with a filter in clause form show no data.
+- The Knowledge Objects ⋮ menu works by keyboard and with a screen reader.
+
+**Fixed**
+
+- Shared objects you own can be made private or deleted again.
+- An alert whose schedule is off is listed as an Alert, tagged as not scheduled.
+- Security: a value in a link for a dashboard filter can no longer run a search.
+- Unattended searches and flow reads stop when the run's time runs out.
+- Agent Observability: Send test trace shows the ID of the trace it sent.
+- Answers say Adjutant's compiler rewrote a search, not Splunk.
+- Links on the light themes use a darker blue that is easier to read.
+- An answer can say why a dashboard differs from what was asked.
+- Making a shared object private no longer reports a false failure.
+- Adding alert actions no longer shows a false 'changed in Splunk' conflict.
+
+**Known issues**
+
+- A cancelled heavy search can keep using Splunk's processing for up to a minute.
+
+---
+
+## 2.8.0
+
+Agents that ask before they guess, your own Splunk objects in one place, and steadier dashboards.
+
+**New**
+
+- Question cards: choices as buttons; one click, or type your own answer.
+- History has a Splunk Knowledge Objects tab with Visibility and Delete, in every edition.
+- Agent Observability: traces to Splunk Observability Cloud or OpenTelemetry (Professional and higher; metadata only).
+- Change Forensics: what changed before it broke, ranked (Splunk Platform edition, Enterprise or higher).
+- Splunk Enterprise 10.6 is supported.
+- Unattended agents run on OpenAI, Azure OpenAI and other OpenAI-compatible connections.
+- Connections can follow a model family; one on a retired model is switched.
+- Agents know which indexes you can search, from a daily index catalogue.
+- Dashboard base searches and alerts run as tstats where equivalent, with Run original.
+- Integration Ledger, Integration Status and CMDB Quality dashboards, read from integration evidence.
+- Integrations as flows; records deleted in ServiceNow are held until you decide.
+- No AI model available: users see whom to ask; administrators are offered the setup.
+- Dashboards: one on which every panel is empty is checked before it is published.
+- Build a Dashboard Studio dashboard is out of preview.
+
+**Changed**
+
+- An agent your licence does not cover is refused when it starts.
+- Fraud Rule Builder and Fraud Command Center run in the Console only.
+- `llm_derive` is no longer a mapping operation; derived fields come from rules.
+
+**Fixed**
+
+- Security: outside tool results and macro text reach the model as untrusted data.
+- Security: searches cannot read the credential store; tool results lose their secrets.
+- Security: the licence key stays out of KV Store and indexes; typed URL passwords are refused.
+- Editing a dashboard the agent built changes that dashboard; a dashboard can show two time windows.
+- Users with only the user role, matched by an Organisation, are no longer shown as unassigned.
+- Tools disabled for an Organisation stay disabled for every role; unreadable settings offer no tools.
+- Time words such as &quot;today&quot; or &quot;last week&quot; set a dashboard's time range.
+
+**Upgrade notes**
+
+- Re-sign your scheduled jobs once on the Unattended tab; until then they do not run.
+- A job set up outside the Unattended tab must be recreated there.
+
+**Known issues**
+
+- On Splunk 10.6, limit `_internal` to administrators: KV Store records can land there.
+
+---
+
+## Earlier releases
+
+- **2.7.6** — Maintenance release: dashboards built in one compile call, a clearer Audit tab, safe behaviour when the KV Store does not answer.
+- **2.7.0** — Governed agents, a panel to watch and stop each request, stricter checks, and multi-source reconciliation as a Preview.
+- **2.7.5** — Maintenance release: the AI Activity dashboard, a Console model allow-list, community model prices, connections that keep who may use them.
+- **2.7.1 – 2.7.3** — Maintenance releases: dashboard publishing on Splunk 10.2, connections behind a corporate proxy, the setup wizard.
+- **2.5** — Setup wizard, one connection for several tenants, private endpoints, a readable RCA report.
+- **2.4** — Integrations, connectivity fixes, and a data-correctness fix.
+- **2.2** — Explain a SPL search.
+- **2.1** — The Fraud capability.
+- **2.0** — ITSI Root Cause Analysis, resource-consumption monitoring, memory and governed integrations.
+- **1.8** — CIM Coverage Audit, Outcome Ledger, OCSF export, content packs, security hardening.
+- **1.7** — ServiceNow integration.
+- **1.5** — Data Foundation and MCP OAuth.
+- **1.0 – 1.4** — Knowledge layer, multi-tenancy, audit logging and edition licensing.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;AI agents that run inside your own Splunk, on the model you choose, including a local model with Ollama, so nothing has to leave your network. Ask in plain words and get a search, dashboard or alert that is run before it is saved. Once you switch it on, an agent investigates the moment an alert, ES notable or ITSI episode fires. Free for one user, no licence key.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Your Splunk team can do far more than it has time for. Adjutant AI gives them that time.
+
+Adjutant AI puts governed AI agents on the Splunk you already run. It ships with 67 ready-made agent templates, so you install it and start the same day: no prompts to write, no project to run.
+
+What changes for your team
+
+- Security analysts get back to the hard cases. Agents triage Enterprise Security notables and alerts with asset, identity and risk context, so your people start where the agent stopped.
+- Everyone else stops waiting for the SPL expert. Describe what you need in plain words and get a working search, dashboard or alert, checked on your own Splunk and owned by you.
+- The Splunk admin team finds problems sooner, and at lower cost. Agents check feed health, data quality and CIM coverage, explain any search with real row counts, and trace an ITSI service problem to its root cause from the data itself.
+- Managers can see what happened. Every step is shown live and can be stopped, every action is gated, and on Enterprise every run is audited.
+
+Your first week
+
+1. Install the app and connect the AI model you choose: a cloud provider, or a local model on your own network for air-gapped sites.
+2. Open the Console and run a ready-made agent on your own data: build a dashboard, explain a slow search, check a feed.
+3. Switch on the agents that should work by themselves. When an alert, a notable or an ITSI episode fires, the investigation is already waiting when someone opens it.
+
+Be the team that got there first
+
+Splunk is one of the most valuable platforms in your organisation. Adjutant AI lets you show it: requests handled on the spot instead of in a ticket queue, investigations that start by themselves, and a Splunk team known for what it delivers. While others are still deciding whether AI belongs in their Splunk, you are already using it, under control.
+
+Built to be trusted
+
+Each agent works with the asking person&amp;#x27;s own Splunk permissions. Your keys stay on your side, and your data goes to no model but the one you choose. Runs on Splunk Enterprise and Splunk Cloud, alongside Enterprise Security, ITSI, the AI Toolkit, TrackMe and ServiceNow. Some agents need the Professional or Enterprise edition.
+
+Free for one user to build searches, dashboards and alerts, with no licence key needed.
+
+Your model, your network: Ollama or another local model, Azure OpenAI, Anthropic, OpenAI, Gemini, Bedrock and more. Keys stay in Splunk&amp;#x27;s secret store, and nothing is sent to us.
+
+Get started in three steps: install, connect your model with the setup wizard, ask your first question.
+
+Free for one user. For your team, request a 30-day Professional key: https://www.thedutchdatadifference.nl/contact/.
+
+Documentation: https://docs.thedutchdatadifference.nl/adjutant-ai/&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/fe59ae82-efe3-11f1-bac4-e21dc2a3127d.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Eduard Lekanne</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 13:13:01 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8747/#v2.8.4</guid>
+    </item>
+    <item>
+      <title>Threat Hunting Essentials - v1.3.194 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7633/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits, etc.
+
+It is a must-have app, which hunts for presence of advanced persistent threats (APTs), threat actors, state-sponsored attackers, malware, and exploits in your organization&amp;#x27;s assets. All detected malware, exploits, and threat actors are mapped to the MITRE ATT&amp;amp;CK framework, providing deep insight into potential risks.
+
+Threat Hunting Essentials detects a wide range of malware tools used by threat actors, including:
+
+1. Backdoor.
+2. Worms.
+3. Ransomware.
+4. Bots.
+5. Trojan horses.
+6. Keyloggers.
+7. Rootkits.
+8. Spyware.
+9. Fileless malware.
+10. Cryptojacking.
+11. Wiper malware.
+12. Adware.
+14. Viruses
+15. P2P-Worm
+16. Internet Worms
+17. Net-worm
+18. Clickjacking
+19. Cryptominer
+20. Fileless malware
+
+You can easily configure the scan interval in the app’s settings. The real-time scan feature continuously monitors for threats in near real-time, as allowed by Splunk.
+
+Information Use: Your email address is used to improve detection logic based on your feedback. Additionally, we may notify you about app upgrades, updates, or changes to features, user agreements, or the privacy policy.
+
+For Premium Version - Contact sales https://www.avertpoint.com/contactus.html&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/0e3f19d0-efd6-11f1-9fc4-92f372acbdc9.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Cyber Essentials Avertpoint</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 13:12:50 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7633/#v1.3.194</guid>
+    </item>
+    <item>
+      <title>Nozomi Networks Universal Add-on - v2.2.1 [New App Release]</title>
+      <link>https://splunkbase.splunk.com/app/6905/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release Notes - Nozomi Networks Universal Add-on
+
+Features:
+This compatibility enables users to effortlessly retrieve data from both N2OS and Vantage through a single interface.
+This streamlined approach simplifies the monitoring and analysis of operational network data.
+
+Nozomi Networks is committed to enhancing the add-on based on user feedback and evolving industry requirements.
+
+For further information, assistance, or feedback, please contact Nozomi Networks support at [support@nozominetworks.com](mailto:support@nozominetworks.com).
+
+We hope you enjoy using the Nozomi Networks Universal Add-on and find its capabilities valuable in retrieving data from N2OS and Vantage.
+
+The 2.0.0 migrates to the ucc framework
+The 2.1.0 improves health_log and audit_log CIM mapping
+The 2.1.1 update internal conf as requested by Splunk
+The 2.2.0 variable input send also updates
+The 2.2.1 input more resilient&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Nozomi Networks Universal add-on for Splunk provides organizations with a unified solution to retrieve data from Sensors (Guardian), CMC (Central Management Console), and Vantage, streamlining the data collection process. This add-on seamlessly integrates with Splunk to enhance cybersecurity and operational visibility in industrial control system (ICS) and operational technology (OT) environments.
+
+The Nozomi Networks Universal Add-on works with N2OS version 24 and higher.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/a422defa-efd1-11f1-bac4-e21dc2a3127d.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Nozomi Networks</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 11:04:40 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/6905/#v2.2.1</guid>
+    </item>
+    <item>
+      <title>Credentials Hunting App - v1.2.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10142/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New Reporting page: findings funnel from data volume to confirmed findings.
+* Performance improvements: Continuous scanning catches up after a backlog.
+* Several small bugfixes to improve dashboard experiences.
+* Step-by-step guides as PDF, in English and German, on the About page.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Scans Splunk indexes for accidentally indexed credentials using two-stage term-index prefiltering and regex verification, with configurable pattern catalogs and continuous monitoring.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Credential Hunter app scans raw data in existing Splunk indexes to identify credentials that were indexed by accident, including cleartext passwords, API keys, tokens, and private keys.
+
+It employs a two-stage detection approach that combines term-index prefiltering in Splunk with regex verification in Python to minimize performance impact while maintaining accuracy.
+
+The app supports both full historical scans and continuous monitoring modes, with a configurable pattern catalog that allows administrators to enable or disable specific credential types based on their environment. Findings are stored in KV store collections and presented through dedicated dashboards for investigation, false positive management, and pattern tuning.
+
+The scanner operates as a scripted input that runs continuously but performs actual scans at administrator-defined intervals of 30 or 60 minutes. Configuration is managed through a Control room dashboard where scan intervals, event slack hours for late-arriving data, and retention policies can be adjusted without editing configuration files.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/ee9208e0-efc1-11f1-9050-5af2b8d9a4f1.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Martin Lenggenhager</dc:creator>
+      <pubDate>Fri, 04 Dec 2026 09:30:24 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10142/#v1.2.0</guid>
+    </item>
     <item>
       <title>Splunk Infrastructure Monitoring Add-on - v1.3.2 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/5247/</link>
@@ -111,14 +496,6 @@ To learn more about how Splunk Observability Cloud works with your environment t
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Jacob Anderson</dc:creator>
       <pubDate>Fri, 04 Dec 2026 01:05:39 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/8292/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>CX Diag - v1.1.2 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10495/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Production release 1.1.2 updates the Splunk CX Diag workflow with direct links to the published Cisco CXD customer guidance for token creation, app-based collection, CLI and PowerShell upload, existing bundles, browser upload, and troubleshooting. It also includes the current diagnostic generation and upload experience.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Generate and upload Splunk diagnostic bundles to Cisco CXD service requests.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Splunk CX Diag helps Splunk Enterprise administrators and support engineers generate, retain, review, and upload diagnostic bundles to an existing Cisco CXD service request. It provides a guided GUI plus Linux CLI/SSH and Python-independent Windows Universal Forwarder workflows, with legacy and modern Splunk Enterprise package tracks.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/d2623df6-ef68-11f1-9050-5af2b8d9a4f1.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Tony Welsh</dc:creator>
-      <pubDate>Thu, 03 Dec 2026 22:30:02 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10495/#v1.1.2</guid>
     </item>
     <item>
       <title>Proofpoint Email Security App For Splunk - Remote Syslog - v1.1.1 [Version Update]</title>
@@ -576,44 +953,6 @@ Known issues:
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Apto Solutions</dc:creator>
       <pubDate>Thu, 03 Dec 2026 14:58:54 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/7262/#v2.1.0</guid>
-    </item>
-    <item>
-      <title>Threat Hunting Essentials - v1.3.193 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7633/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits, etc.
-
-It is a must-have app, which hunts for presence of advanced persistent threats (APTs), threat actors, state-sponsored attackers, malware, and exploits in your organization&amp;#x27;s assets. All detected malware, exploits, and threat actors are mapped to the MITRE ATT&amp;amp;CK framework, providing deep insight into potential risks.
-
-Threat Hunting Essentials detects a wide range of malware tools used by threat actors, including:
-
-1. Backdoor.
-2. Worms.
-3. Ransomware.
-4. Bots.
-5. Trojan horses.
-6. Keyloggers.
-7. Rootkits.
-8. Spyware.
-9. Fileless malware.
-10. Cryptojacking.
-11. Wiper malware.
-12. Adware.
-14. Viruses
-15. P2P-Worm
-16. Internet Worms
-17. Net-worm
-18. Clickjacking
-19. Cryptominer
-20. Fileless malware
-
-You can easily configure the scan interval in the app’s settings. The real-time scan feature continuously monitors for threats in near real-time, as allowed by Splunk.
-
-Information Use: Your email address is used to improve detection logic based on your feedback. Additionally, we may notify you about app upgrades, updates, or changes to features, user agreements, or the privacy policy.
-
-For Premium Version - Contact sales https://www.avertpoint.com/contactus.html&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/e399618c-ef0c-11f1-a291-36cfba5a9fb7.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Cyber Essentials Avertpoint</dc:creator>
-      <pubDate>Thu, 03 Dec 2026 14:36:13 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7633/#v1.3.193</guid>
     </item>
     <item>
       <title>Add-on for Salesforce ITSM - v1.0.0 [New App Release]</title>
@@ -1664,41 +2003,6 @@ Supported integrations include:
       <guid>https://splunkbase.splunk.com/app/10322/#v1.5.0</guid>
     </item>
     <item>
-      <title>CIM Assessment Toolkit (CAT) - v2.15.1 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/8962/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Build 2026112904. Package \`CIM_Assessment_Toolkit_2151.spl\`. AppInspect: 0 errors, 0 failures. Splunk Enterprise 9.x and Splunk Cloud, search heads, standalone or distributed.
-
-**New Features:**
-
-* **Custom sourcetype inventory**. Company-specific sourcetypes now have their own lookup, cim_sourcetype_inventory_custom, read together with the shipped inventory everywhere CAT uses it. A custom row takes precedence field by field, and a blank custom cell falls through to the shipped value. CAT ships a header-only seed: upload your own file under a new filename, share it at App level, and point the lookup definition at it. Your file and the definition change survive upgrades. Do not add rows to the seed file, because an upgrade replaces it.
-* **Inventory reports**. cim_sourcetype_inventory_search shows the effective inventory (shipped plus custom) with an inventory_source column. cim_sourcetype_inventory_custom_search shows your custom rows as stored, for export. cim_sourcetype_inventory_custom_template returns the sourcetypes that still need a scope, most events first, in the inventory's 10 columns: export it, fill in the scopes, upload it under a new filename, and point the lookup definition at it.
-* **Mapping evidence lookback**. A mapped sourcetype that logs only now and then was listed as unmapped whenever the latest daily collection did not see it. A sourcetype now counts as mapped when any CIM data model returned it in a collection of the last 7 days (macro cim_mapped_evidence_lookback, default -7d@d). Analysis Duration is unchanged. The CIM Coverage KPI, the Unmapped Data tab, the daily coverage snapshot, and the report use the same rule.
-* **Mapping lost**. A sourcetype with earlier mapping evidence is reported as unmapped when today's collection has run, the sourcetype had events in the day that collection covered, and no data model returned it. It appears at the top of Unmapped Sourcetypes with a Last Mapped date, on the dashboard and in the report. Mapped Sourcetypes gains a Last Mapped column.
-* **Workload validation reports**. cim_workload_validation (one row per index and sourcetype, with a status and a finding) and cim_workload_validation_summary (one row per index, with a Pass, Pending, or Review result) validate the CIM mapping of one workload's indexes. Open in Search, replace the index list and the scope in the first line, run, and export the results. Mapping is judged per index. Keep the time range within the mapping evidence lookback (7 days by default); to validate a longer period, raise cim_mapped_evidence_lookback first.
-* **Scope for workload validation reports** (2.15.1). The second argument is the scope; both reports ship with &quot;all&quot;. &quot;security&quot; validates the sourcetypes labeled security or security, operational, which is what the dashboard's Security scope covers; &quot;operational&quot; works the same way. &quot;security,operational&quot; validates only the sourcetypes labeled with both. A semicolon separates entries, so &quot;security; operational&quot; lists every sourcetype with a known scope. The scope is read from the sourcetype inventory, your custom inventory first, and sourcetypes of unknown scope are always listed.
-* **Workload Validation Record by email** (2.15.1). A new report, cim_workload_validation_email, builds the validation as a Word record and emails it to the cim_report_recipients list, with the summary and the detail attached as CSV files. Open it in Search, replace the index list and the scope in the first line, and run. Email delivery must already be set up, as for the CIM Assessment Report.
-
-  **Report Features:**
-* What the record shows. The overall result (Pass, Pending, or Review, the worst result of any index), the indexes, scope, and period validated, the latest collection, a summary by index, the findings that require action, the sourcetypes pending collection, the mapped and excluded sourcetypes, a status key, and a sign-off block to fill in. It always covers the last 7 days. Nothing is built or sent when the index list returns no rows, so a mistyped index name does not email the recipients.
-* Where reports are saved (2.15.1). The record and the CIM Assessment Report are written to the search head before the email is sent, in var/run/splunk/CIM_Assessment_Toolkit/reports under the Splunk home directory, so a copy is there even when the email cannot be delivered. The documentation previously gave the wrong location.
-* The note that sourcetypes Splunk named itself (ending in -too_small or a number such as -2) are not listed now displays on the Unmapped Data tab. It was cut off as part of a table description.
-
-If you installed 2.15.0: the items marked 2.15.1 are what is new. The workload macro is now cim_workload_validation(2); the one-argument form is kept and validates every scope, so a copy of either workload report saved from 2.15.0 keeps running, and you add the second argument when you want a scope.
-
-**Upgrade:** install over the existing version. CIM Coverage can rise, because infrequent mapped sourcetypes now count as mapped; coverage snapshots stored before the upgrade are not restated. Mapping evidence comes from summary rows written since 2.12.1, so when upgrading from an earlier version, mapped sourcetypes show as unmapped until the first collection after the upgrade (run \`| makeresults | sendalert cim_collect\` or wait for the 00:47 run). The shipped sourcetype inventory is unchanged (November 17, 2026 version, 888 sourcetypes). If you added your own rows to the shipped inventory file, move them to a custom inventory file so later upgrades keep them.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Measure and validate Splunk CIM compliance at the data model and dataset level — with field-mapping quality scoring, unmapped data discovery, prescribed-value validation, remediation priorities, data model testing, TA sourcetype coverage and inventory, and automated reporting.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The CIM Assessment Toolkit (CAT) measures and validates Common Information Model (CIM) compliance across your Splunk data models, down to the data model and dataset level.
-
-CAT scores field-mapping quality, data quality, and prescribed-value compliance; surfaces unmapped sourcetypes and impact-ranked remediation priorities; monitors data model acceleration health; and generates a CIM Assessment Report and Workload Validation Record.
-
-The CIM Assessment Report is a Word document summary of CIM coverage, compliance scores, and remediation priorities, emailed on a schedule or on demand. To keep it short, the detailed field gaps, the full mapped sourcetypes list, and the installed Splunk apps list are attached to the same email as CSVs (CIM_Field_Gaps_*, CIM_Mapped_Sourcetypes_*, Splunk_Installed_Apps_*).
-
-New in v2.15 is workload validation. When a new workload starts sending data, CAT can check the CIM mapping of that workload&amp;#x27;s indexes, sourcetype by sourcetype, and gives each index a Pass, Pending, or Review result. Run one report and CAT emails a Workload Validation Record (Word) with the findings that need action and a sign-off block, plus the summary and detail as CSVs - a dated record that the workload was checked for CIM compliance.
-
-The TA Inventory view adds four exportable tables that show which add-ons provide CIM normalization for which sourcetypes, and which app versions are installed - essential information for maintaining CIM coverage.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/e679ccac-ec28-11f1-94e4-c6d6df673619.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">James Baxter</dc:creator>
-      <pubDate>Mon, 30 Nov 2026 13:38:00 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8962/#v2.15.1</guid>
-    </item>
-    <item>
       <title>ProdIQ Oil and Gas Intelligence - v1.0.3 [New App Release]</title>
       <link>https://splunkbase.splunk.com/app/8658/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Icon update&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;ProdIQ Oil and Gas Intelligence app is a real-time wellbore and electric submersible pump (ESP) monitoring with alerting, KPI tracking, and AI-powered analytics for upstream oil and gas operations. Includes demo data — ready to explore out of the box.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;ProdIQ Oil and Gas Intelligence app for Splunk provides real-time monitoring, alerting, and analytics for upstream oil and gas operations. It addresses the challenge of unifying wellbore telemetry, electric submersible pump (ESP) equipment health, and production KPIs into a single operational view — enabling engineers to detect anomalies early, track performance trends and reduce unplanned downtime.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/dd5e7b4a-ecb9-11f1-b46c-96d2b82f8597.png&quot;&gt;</description>
@@ -1805,18 +2109,6 @@ If you have any questions, please contact us from https://www.invicti.com/contac
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Pavel Prostin</dc:creator>
       <pubDate>Mon, 30 Nov 2026 03:02:56 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/5452/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>License Usage Dashboard - v5.0.2 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/3178/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Updated release to follow the Semantic Versioning 2.0.0 format.
-
-[https://semver.org/](https://semver.org/)
-
-Made minor changes.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Detailed License Usage Information&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This app contains a variety of license usage dashboard panel views that provide additional detailed license data usage information to supplement the usage report under System -&amp;gt; Licensing, and the license usage dashboards under Monitoring Console -&amp;gt; Indexing.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/8e093e84-ebb2-11f1-a539-061bfc140162.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Dennis Raesner</dc:creator>
-      <pubDate>Mon, 30 Nov 2026 03:00:27 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/3178/#v5.0.2</guid>
     </item>
     <item>
       <title>NetFlow and SNMP Analytics for Splunk (Preview) - v0.3.1 [Version Update]</title>
@@ -1996,46 +2288,6 @@ Grab your API key from https://my.nextdns.io/account to get started.&lt;/p&gt;&l
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
       <pubDate>Sun, 29 Nov 2026 09:34:40 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/9301/#v1.1.0+83c3a13</guid>
-    </item>
-    <item>
-      <title>AWS Trusted Advisor Aggregator - v1.3.0+408d255 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/4207/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-aws-trusted-advisor/releases/tag/v1.3.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This app allows you to configure AWS Trusted Advisor reporting directly into Splunk.
-AWS Trusted Advisor help you reduce cost, increase performance, and improve security by optimising your AWS environment and is included in Business and Enterprise support packages.
-Using this app you can configure a number of AWS accounts with ease and a pre-build dashboard displays your Trusted Advisor recommendations in one place, for all accounts, with the option of breaking down per account. 
-
-More information and documentation can be found at: https://github.com/livehybrid/TA-aws-trusted-advisor
-
-AWS accounts can be configured using AWS Access/Secret keys or can be left blank to use the instance profile if running on AWS, along with an option to AssumeRole to a relevant role with permissions. This easily allows your Splunk instance to assume a role in other accounts for the purpose of data collection relating to AWS Trusted Advisor. 
-
-Credit to Hurricane Labs who built the foundations to this app which included data collection and dashboard.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/31f1920e-ebd5-11f1-8d40-0605abf0953b.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
-      <pubDate>Sun, 29 Nov 2026 09:15:27 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/4207/#v1.3.0+408d255</guid>
-    </item>
-    <item>
-      <title>SPL Library - v4.3.2 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/8837/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Provides a searchable library interface for storing and managing Splunk queries with category filtering, one-click execution, and KV Store persistence.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The SPL Library provides a modern interface for storing, searching, and managing Splunk queries within the Splunk environment. The application features a dark card-based user interface that displays saved queries in an organized, searchable format. Users can perform full-text searches across query titles, descriptions, tags, and SPL content, and apply category filters to narrow results by Security, Network, Application, Database, Performance, or Other classifications. Each query card can be expanded to view the complete SPL code, copied to the clipboard with one click, or executed directly in the Splunk Search app. The application stores all queries in the Splunk KV Store, ensuring compatibility with Splunk Cloud deployments. Query management capabilities include adding, editing, and deleting entries through a modal form interface with tag assignment functionality. The application automatically seeds four example queries on initial deployment and records metadata including author information and creation/modification timestamps for each stored query. The architecture avoids custom REST handlers, external dependencies, and inline JavaScript, relying exclusively on Splunk-provided libraries and standard KV Store mechanisms for data persistence.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/f1b243e2-ebbf-11f1-8a74-f25840353028.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Adam Liquorish</dc:creator>
-      <pubDate>Sun, 29 Nov 2026 06:42:36 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8837/#v4.3.2</guid>
-    </item>
-    <item>
-      <title>Pstree nodaliser - v2.1.1 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/9169/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Reconstructs process trees from Sysmon events and outputs one row per parent/child edge with full lineage, ready for node/link visualizations like force-directed graphs and dendrograms.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The PSTree Nodaliser for Splunk reconstructs process trees from Sysmon-style parent/child events and outputs one row per parent/child edge with full lineage metadata. Unlike traditional process tree tools that render ASCII art or indented text, this app nodalises the result by emitting individual rows for each parent/child relationship, annotated with depth and ancestor lineage. This output format is designed to feed directly into node/link visualizations such as force-directed graphs, dendrograms, and Sankey diagrams without requiring additional reshaping in SPL. The app processes Sysmon or similar process creation events that contain parent/child process information, enabling analysts to reconstruct process lineage comparable to memory forensics tools. The primary use case is converting linear process event logs into a graph-ready format for visual analysis of execution chains and lateral movement.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/7428c4c0-ebbd-11f1-abba-924c10462372.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Adam Liquorish</dc:creator>
-      <pubDate>Sun, 29 Nov 2026 06:24:54 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/9169/#v2.1.1</guid>
-    </item>
-    <item>
-      <title>Appbase version catalogue - v2.7.3 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/8846/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Polls the Splunkbase API to maintain a local KV Store catalogue of app versions and provides dashboards to compare installed apps against Splunkbase releases.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Splunkbase Version Catalog app builds and maintains a local catalogue of Splunkbase app versions by polling the public Splunkbase API on a scheduled basis. The app records release metadata for tracked applications, including version numbers, release dates, compatible Splunk platform versions, cloud-compatibility flags, FedRAMP status, and archival state. All catalogue data is stored in a KV Store collection keyed by Splunkbase numeric app ID, enabling efficient updates without duplication. Each polling cycle also writes versioned events to an index for historical tracking. Two dashboards provide views into the catalogue: one for browsing all tracked Splunkbase apps and their metadata, and another that compares locally installed apps against their corresponding Splunkbase releases to identify available updates. A saved search automates the detection of outdated installed apps. The app is implemented entirely with the Python 3 standard library, avoiding bundled third-party dependencies to simplify AppInspect vetting for Splunk Cloud Platform deployments.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/384e4900-ebba-11f1-a274-264289aeb1f7.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Adam Liquorish</dc:creator>
-      <pubDate>Sun, 29 Nov 2026 06:01:56 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8846/#v2.7.3</guid>
     </item>
   </channel>
 </rss>
