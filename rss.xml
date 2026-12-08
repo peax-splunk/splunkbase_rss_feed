@@ -6,7 +6,110 @@
     <description>a list of Newly/updated Splunk apps</description>
     <atom:link href="https://peax-splunk.github.io/splunkbase_rss_feed/rss.xml" rel="self"/>
     <language>en-us</language>
-    <lastBuildDate>Tue, 08 Dec 2026 11:29:53 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 22:50:22 +0000</lastBuildDate>
+    <item>
+      <title>Cisco Enterprise Networking Add-on for Splunk - v4.0.80 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7538/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;### Cisco Catalyst SD-WAN
+
+* **IPS rule descriptions in NetFlow.** Matching `stream:netflow` events now show the rule description learned from UTD IPS syslog for the same generator ID and signature ID (GID/SID). On the search head, set the `cisco_sdwan_utd_index_filter` macro to include the index containing `cisco:sdwan:utd:logs`. To populate the lookup from historical alerts, run **Cisco SD-WAN - Refresh IPS Rule Descriptions** once over a time range containing those alerts. The report then refreshes the lookup daily at 01:23.
+* **Site and tunnel health.** Both inputs now poll at the configured interval and write new or changed rows between hourly snapshots. When reporting-site indexing is enabled, tunnel rows use the verified local site. Searches collapse repeated copies of the same reporting-site value.
+* **Device events and alarms.** Overlapping polls skip unchanged rows while preserving distinct events that share a timestamp. Device-event collection can continue when Manager reuses a cursor for a new page and can retry once after Manager rejects a continuation with HTTP 400. If Manager replays a page, collection stops before writing duplicates and reports a partial poll.
+* **Late or revised statistics.** Supported hourly firewall, IPS, URL-filtering (including AMP), and interface aggregation queries now look back two hours to capture late arrivals and revised buckets. Unchanged buckets are skipped. When calculating totals, use the latest revision for each bucket and grouping.
+* **Consistent site fields.** SD-WAN events expose `site_id` and `site_name` across supported Cisco field spellings. Search-time aliases make those names available on historical events that contain the source fields. Eligible device health and real-time records can fill missing site IDs from Manager inventory. BFD sessions and control connections distinguish the local reporting site from the peer site.
+* **Fabric-wide BFD reporting sites.** The generic API input uses inventory from the same Manager to identify the reporting device’s `local_site_id` and, when available, `local_site_name`. The source `site_id` continues to identify the peer and is also available as `peer_site_id`. If inventory is unavailable, BFD collection continues and reports degraded enrichment. Ambiguous mappings stay unset.
+* **Optional reporting-site indexing.** Enable **Index reporting site** on an SD-WAN account to index `reporting_site_id` on new events attributable to a reporting site. Supported data includes Device Health History, Site Health History grouped by site, and Interface Bandwidth grouped by device, interface, and site. The setting defaults to off. Custom API inputs retain the `cisco:sdwan:custom` sourcetype.
+* **Readable audit configuration changes.** New audit events decode the nested `auditadditionalinfo` object and preserve the complete configuration diff with readable line breaks. Use `audit_config_diff` to search the supplied diff text in both new and historical events.
+* **User Guide terminology.** The **SD-WAN Monitoring** heading identifies data collected from SD-WAN Manager and distinguishes it from cloud-based vAnalytics. The experimental Site Health analytics feature retains its name.
+
+### Cisco ISE
+
+* **Analytics Reports.** Fixed multi-report exports to handle the different export menus in ISE 3.4 and 3.5. Also fixed SSH/SFTP library loading on Windows.
+* **Data Connect diagnostics.** Per-poll logs now show how many evaluated `ENDPOINTS_DATA` records yielded a logical profile, contained an empty value, or lacked the expected profile marker. Use these counts to troubleshoot missing logical profiles.
+
+### Cisco Catalyst Center
+
+* **Client collection.** The Client input suppresses unchanged records recently written by the same collector. Changed records and transitions from partial to complete collection are still indexed. This applies to newly collected data.
+
+### Network event enrichment and setup
+
+* **ICMP descriptions.** The ICMP lookup now identifies type 42 as **Extended Echo Request** and type 43 as **Extended Echo Reply**.
+* **Add Input.** Product setup pages now open with the overview collapsed. Select **Show product overview** to reopen it while preserving your form entries.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collect and normalize data from Cisco Catalyst Center (DNA Center, DNAC), Cisco Catalyst SD-WAN / SDWAN (vManage), Cisco ISE, Cisco Cyber Vision (CyberVision), and supported Cisco network devices. The included User Guide covers installation, deployment, configuration, validation, and troubleshooting.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Cisco Enterprise Networking Add-on for Splunk, also known as the Cisco Catalyst Add-on, collects and normalizes API, syslog, and NetFlow data from Cisco Catalyst Center (formerly DNA Center, DNAC), Cisco Catalyst SD-WAN and Cisco Catalyst SD-WAN Manager (SDWAN, formerly vManage), Cisco Identity Services Engine (ISE), and Cisco Cyber Vision (CyberVision).
+
+The add-on includes an in-product User Guide with current installation, deployment, configuration, validation, and troubleshooting instructions.
+
+Author: Cisco Systems
+Support: cisco-en-programmability@cisco.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/522aa258-f329-11f1-86ed-626b892591ac.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Cisco Systems, Inc.</dc:creator>
+      <pubDate>Tue, 08 Dec 2026 17:34:26 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7538/#v4.0.80</guid>
+    </item>
+    <item>
+      <title>Proofpoint On Demand Email Security App - v2.1.4 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/4328/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Upgraded to meet Splunk requirements&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Splunk users can get a better handle on overall security posture by correlating Proofpoint on Demand Email Protection data with other security and machine-generated data. The Proofpoint On Demand Email Security App For Splunk allows users to query Email threat intelligence for message traceability, monitoring and reporting. 
+
+• Delivers visibility into today’s advanced attacks such as ransomware, business email compromise (BEC), impostor, and credential phishing attacks
+• Automates sending of Email filtering and routing logs from Proofpoint On Demand to Splunk Enterprise from one or many sources
+• Provides visibility into email activity, threats and data exfiltration by attackers and malicious insiders
+• Consolidates reporting and provides comprehensive visibility by correlating email and other data sources in Splunk.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/0bfefd02-f32d-11f1-853f-7674e22946c1.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Proofpoint Splunk Integrations</dc:creator>
+      <pubDate>Tue, 08 Dec 2026 17:34:14 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/4328/#v2.1.4</guid>
+    </item>
+    <item>
+      <title>Cisco Secure Access App for Splunk - v1.0.61 [New App Release]</title>
+      <link>https://splunkbase.splunk.com/app/5558/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Fixed app URL handling when Splunk Web uses a URL prefix.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Cisco Secure Access App for Splunk integrates cloud security data with event data from Splunk to drive improved network visibility, faster threat detection, and mitigation response.
+
+This App:
+1. Provides visualizations using Cloud Security APIs (Secure Access and Umbrella).
+2. Gives SOC’s/Threat Hunting teams the ability to learn more about destinations using the Investigate API.
+3. Enables SOCs to block destinations using APIs.
+4. Provides visibility into Applications used (API).
+4. Lets teams manage Cloudlock CASB incidents.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/e79c439e-f321-11f1-b442-ceb9f02a28f6.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Cisco Systems, Inc.</dc:creator>
+      <pubDate>Tue, 08 Dec 2026 16:15:08 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/5558/#v1.0.61</guid>
+    </item>
+    <item>
+      <title>Threat Hunting Essentials - v1.3.198 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7633/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits, etc.
+
+It is a must-have app, which hunts for presence of advanced persistent threats (APTs), threat actors, state-sponsored attackers, malware, and exploits in your organization&amp;#x27;s assets. All detected malware, exploits, and threat actors are mapped to the MITRE ATT&amp;amp;CK framework, providing deep insight into potential risks.
+
+Threat Hunting Essentials detects a wide range of malware tools used by threat actors, including:
+
+1. Backdoor.
+2. Worms.
+3. Ransomware.
+4. Bots.
+5. Trojan horses.
+6. Keyloggers.
+7. Rootkits.
+8. Spyware.
+9. Fileless malware.
+10. Cryptojacking.
+11. Wiper malware.
+12. Adware.
+14. Viruses
+15. P2P-Worm
+16. Internet Worms
+17. Net-worm
+18. Clickjacking
+19. Cryptominer
+20. Fileless malware
+
+You can easily configure the scan interval in the app’s settings. The real-time scan feature continuously monitors for threats in near real-time, as allowed by Splunk.
+
+Information Use: Your email address is used to improve detection logic based on your feedback. Additionally, we may notify you about app upgrades, updates, or changes to features, user agreements, or the privacy policy.
+
+For Premium Version - Contact sales https://www.avertpoint.com/contactus.html&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/b79be860-f2fa-11f1-a01e-fe73b0abf512.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Cyber Essentials Avertpoint</dc:creator>
+      <pubDate>Tue, 08 Dec 2026 11:39:44 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7633/#v1.3.198</guid>
+    </item>
     <item>
       <title>Quad Miners Network Blackbox App for Splunk - v1.1.3 [New App Release]</title>
       <link>https://splunkbase.splunk.com/app/10402/</link>
@@ -239,44 +342,6 @@ IP geolocation, IP enrichment, proxy detection, VPN detection, residential proxy
       <guid>https://splunkbase.splunk.com/app/4070/#v9.9.0</guid>
     </item>
     <item>
-      <title>Threat Hunting Essentials - v1.3.197 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7633/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits, etc.
-
-It is a must-have app, which hunts for presence of advanced persistent threats (APTs), threat actors, state-sponsored attackers, malware, and exploits in your organization&amp;#x27;s assets. All detected malware, exploits, and threat actors are mapped to the MITRE ATT&amp;amp;CK framework, providing deep insight into potential risks.
-
-Threat Hunting Essentials detects a wide range of malware tools used by threat actors, including:
-
-1. Backdoor.
-2. Worms.
-3. Ransomware.
-4. Bots.
-5. Trojan horses.
-6. Keyloggers.
-7. Rootkits.
-8. Spyware.
-9. Fileless malware.
-10. Cryptojacking.
-11. Wiper malware.
-12. Adware.
-14. Viruses
-15. P2P-Worm
-16. Internet Worms
-17. Net-worm
-18. Clickjacking
-19. Cryptominer
-20. Fileless malware
-
-You can easily configure the scan interval in the app’s settings. The real-time scan feature continuously monitors for threats in near real-time, as allowed by Splunk.
-
-Information Use: Your email address is used to improve detection logic based on your feedback. Additionally, we may notify you about app upgrades, updates, or changes to features, user agreements, or the privacy policy.
-
-For Premium Version - Contact sales https://www.avertpoint.com/contactus.html&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/8d425bd6-f231-11f1-b432-cacf3536d265.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Cyber Essentials Avertpoint</dc:creator>
-      <pubDate>Mon, 07 Dec 2026 13:10:57 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7633/#v1.3.197</guid>
-    </item>
-    <item>
       <title>Deloitte Cyber Compliance App - v1.12.0 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/10280/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Deloitte Cyber Compliance for Splunk uses framework-neutral scoring to measure controls across ASD Essentials and Essential Eight, ISM, AESCSF, NIST CSF and FedRAMP 20x.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Deloitte Cyber Compliance app for Splunk measures and monitors compliance across multiple cybersecurity frameworks using a framework-neutral scoring engine. It supports ASD Essential Eight, Information Security Manual (ISM), Australian Energy Sector Cyber Security Framework (AESCSF), NIST Cybersecurity Framework (NIST CSF), and FedRAMP 20x Key Security Indicators (KSIs). Framework-neutral control tags are scored once and mapped to enabled frameworks through lookups, allowing a single rule score to contribute to multiple frameworks. The app uses data from sources including Windows registry monitoring, application control systems, vulnerability scanners, and audit logs, with dashboards for compliance results, framework mapping, inventory, and framework-specific maturity tracking.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/ac2d858a-f22b-11f1-b1bc-7abbb5b5536c.png&quot;&gt;</description>
@@ -432,19 +497,6 @@ in each language&amp;#x27;s numeral system.
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Tomohisa Fujita</dc:creator>
       <pubDate>Sat, 05 Dec 2026 08:12:48 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/6595/#v3.0.5</guid>
-    </item>
-    <item>
-      <title>Proofpoint On Demand Email Security App - v2.1.3 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/4328/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Updated to meet Splunk requirements&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Splunk users can get a better handle on overall security posture by correlating Proofpoint on Demand Email Protection data with other security and machine-generated data. The Proofpoint On Demand Email Security App For Splunk allows users to query Email threat intelligence for message traceability, monitoring and reporting. 
-
-• Delivers visibility into today’s advanced attacks such as ransomware, business email compromise (BEC), impostor, and credential phishing attacks
-• Automates sending of Email filtering and routing logs from Proofpoint On Demand to Splunk Enterprise from one or many sources
-• Provides visibility into email activity, threats and data exfiltration by attackers and malicious insiders
-• Consolidates reporting and provides comprehensive visibility by correlating email and other data sources in Splunk.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/d1ec973c-f02f-11f1-9fc4-92f372acbdc9.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Proofpoint Splunk Integrations</dc:creator>
-      <pubDate>Sat, 05 Dec 2026 03:01:27 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/4328/#v2.1.3</guid>
     </item>
     <item>
       <title>Self-Resurrecting Lookup Alerts (SRLA) - v1.1.1 [Version Update]</title>
@@ -2139,50 +2191,6 @@ OktaIM2:appUser&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; 
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
       <pubDate>Tue, 01 Dec 2026 12:40:16 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/6553/#v5.1.1</guid>
-    </item>
-    <item>
-      <title>Rsyslog Insight (Statistics and Debugging) - v2.0.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/6407/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- rebuilt: new pages show lost events, queues and outputs per host; the debug log is read without the Perl script
-
-\- New pages: Health (one row per host with events in, forwarded and lost, queue fill, suspended outputs and restarts), Queues, Outputs, Inputs and resources, Sent and arrived, Troubleshooting and Explorer, plus a Search menu that starts from the app's macros. Five alerts ship turned off.
-
-\- Charts now show changes per time step, counted across restarts; 1.0.5 drew running totals that fell back to zero at every restart.
-
-\- The debug log is read live, without the Perl script of 1.0.5: the app adds date and hour to rsyslog's time stamps and keeps only the useful lines. 1.0.5 knew only the old wording and dropped most useful lines of a current rsyslog's debug log; the filter now knows rsyslog 8.24 to 8.2608.
-
-\- The return codes are rebuilt from rsyslog's source (321 codes). Queue limits are read from the debug log into a KV store table, which an app upgrade keeps.
-
-\- Older rsyslog versions without per-target counters (before 8.2504) get the forwarded count from the output's queue.
-
-\- Upgrading: install over 1.0.5 on search heads and indexers. If you set your index in rsyslog_index_and_sourcetype, set it also in rsyslog_insight_stats, rsyslog_insight_debug and rsyslog_insight_internal. The folder support/ left by 1.0.5 is no longer used and can be deleted.
-
-\- Tested with Splunk 10.4.4 (pages also in 9.4.18 and 10.6.2) and the rsyslog of CentOS 7, Red Hat and Rocky Linux 8 to 10, Debian 12 and 13, Ubuntu 22.04 to 26.04 and openSUSE Leap 16; passes AppInspect, Splunk's package check, for Splunk Enterprise.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;See for every host whether rsyslog loses events, in which queue, and why: events in, forwarded and lost, queue
-fill and outputs that stop, counted across restarts, with rsyslog&amp;#x27;s debug log made readable.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/8279397a-ecca-11f1-9574-8e57cd8ba2f7.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Pavel Prostin</dc:creator>
-      <pubDate>Tue, 01 Dec 2026 03:02:07 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/6407/#v2.0.0</guid>
-    </item>
-    <item>
-      <title>Syslog-NG Insight - v2.0.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/6422/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- rebuilt: a collector for syslog-ng 3.x and 4.x, and new pages that show dropped events per host
-
-\- New collector bin/syslog_ng_stats.sh: it reads syslog-ng's statistics once a minute and uses the Prometheus-style format where syslog-ng offers it (4.9 and later) and the classic table on older versions. 1.0.2 shipped no collector.
-
-\- New pages: Health (one row per host with events in, delivered and dropped, UDP packets the kernel dropped, queue fill, unreachable destinations and restarts), Destinations, Sources, Sent and arrived, Troubleshooting and Explorer, plus a Search menu. Four alerts ship turned off.
-
-\- Charts now show changes per time step, counted across restarts; 1.0.2 divided running totals by their average.
-
-\- Counters that syslog-ng creates only with the first event are counted from that event on.
-
-\- Upgrading: install over 1.0.2 on search heads and indexers, and on the forwarders that run the collector. If you set your index in syslog_ng_index_and_sourcetype, set it also in syslog_ng_insight_stats and syslog_ng_insight_internal. Data indexed by 1.0.2 (sourcetype syslog-ng:stats) stays readable.
-
-\- Tested with Splunk 10.4.4 (pages also in 9.4.18 and 10.6.2) and syslog-ng 3.23, 3.35, 3.38, 4.3, 4.8, 4.9 and 4.13 as Red Hat (EPEL), Debian, Ubuntu, openSUSE and syslog-ng's own packages ship them&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;See for every host whether syslog-ng delivers every event: events in, delivered and dropped, queue fill and
-destinations that cannot be reached, counted across restarts, from syslog-ng 3.x to 4.x.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/430039c0-ecce-11f1-9d99-2e560ba98e09.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Pavel Prostin</dc:creator>
-      <pubDate>Tue, 01 Dec 2026 03:02:07 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/6422/#v2.0.0</guid>
     </item>
     <item>
       <title>DHCP Insight - v1.0.0 [Version Update]</title>
