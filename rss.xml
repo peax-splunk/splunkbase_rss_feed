@@ -6,7 +6,28 @@
     <description>a list of Newly/updated Splunk apps</description>
     <atom:link href="https://peax-splunk.github.io/splunkbase_rss_feed/rss.xml" rel="self"/>
     <language>en-us</language>
-    <lastBuildDate>Sat, 12 Dec 2026 11:37:57 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 03:35:30 +0000</lastBuildDate>
+    <item>
+      <title>Log10x App - v1.3.14 [New App Release]</title>
+      <link>https://splunkbase.splunk.com/app/9866/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;- Rebuild Field Replay counts the indexed field names over the compact events indexed since its last recorded count, and reads the lexicons of the buckets that hold events of the last 7 days. `| tenxreplay full=true` counts over every compact event and reads every bucket.
+- The check each Rebuild Field Replay run starts with reads the newest event of each sender in searches whose time range covers those seconds alone.
+- Recompile Compiled Alerts compares each compiled or restored search with the search its app ships, read from the app's `default/savedsearches.conf`, and compiles the new text when the app ships one.
+- On Windows Security XML events, the source `XmlWinEventLog:Security`, the app writes `dest`, `dest_ip`, `src_ip`, `app`, `rule` and `dest_port` as indexed fields of each compact event while it is parsed, from the fields the Receiver attaches, on the event codes where the Windows add-on reads them from the event text. Searched as typed and through `tx`, these fields of a compact event equal the raw event's when the Receiver attaches their source fields.
+- The wide Windows Security XML field list, `profiles/windows-security-xml-wide.yaml`, attaches the 13 fields of the network events and of event 4798 that these rules read, 114 entries.
+- The rule applies to compact events indexed after the app is upgraded.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Log10x compacts events before they reach Splunk and this app expands them at search time, so license usage drops with nothing filtered or sampled.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Log10x compacts events before they reach Splunk, and this app expands them at search time, so license usage drops with nothing filtered or sampled.
+
+Measured with Splunk&amp;#x27;s license_usage.log, against the same events indexed unchanged: 81% fewer bytes for Windows Security in classic format and 57% fewer for FortiGate traffic (Boss of the SOC v1), and 64% fewer for application logs (OpenTelemetry demo).
+
+Searching: CIM data models read Windows Security and FortiGate events without a macro. Searches that read the event text add one macro, tx, and run on the rebuilt lines; they take longer than on raw events.
+
+Installing: the Log10x Receiver runs next to the log forwarder and is free on up to 10 nodes. This app goes on the search heads and the indexers or heavy forwarders, and is open source under the MIT License.
+
+Method, search timings and limits are under Details.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/5beff322-f6a5-11f1-b442-ceb9f02a28f6.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Tal Weiss</dc:creator>
+      <pubDate>Sun, 13 Dec 2026 03:32:16 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/9866/#v1.3.14</guid>
+    </item>
     <item>
       <title>Threat Hunting Essentials - v1.3.201 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/7633/</link>
@@ -44,27 +65,6 @@ For Premium Version - Contact sales https://www.avertpoint.com/contactus.html&lt
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Cyber Essentials Avertpoint</dc:creator>
       <pubDate>Sat, 12 Dec 2026 11:32:49 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/7633/#v1.3.201</guid>
-    </item>
-    <item>
-      <title>Log10x App - v1.3.9 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/9866/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;- The compile endpoint `/tenx-alert` reads a search's macros in the search's own app, and compiles a search that reaches its events through a source macro.
-- A compiled search is written to the saved search in its own app and for its owner, named by the request path or by the `app` and `owner` arguments.
-- Recompile Compiled Alerts covers the compiled alerts of every app, each written in its own app.
-- A field filter written over several lines, with a comment among its terms, or with an unquoted value holding a backslash is compiled.
-- A subsearch and a `map` search that read compact events are compiled with the search that holds them.
-- A source defined by an event type is compiled where the field replay is built.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Log10x compacts events before they reach Splunk and this app expands them at search time, so license usage drops with nothing filtered or sampled.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Log10x compacts events before they reach Splunk, and this app expands them at search time, so license usage drops with nothing filtered or sampled.
-
-Measured with Splunk&amp;#x27;s license_usage.log, against the same events indexed unchanged: 81% fewer bytes for Windows Security in classic format and 57% fewer for FortiGate traffic (Boss of the SOC v1), and 64% fewer for application logs (OpenTelemetry demo).
-
-Searching: CIM data models read Windows Security and FortiGate events without a macro. Searches that read the event text add one macro, tx, and run on the rebuilt lines; they take longer than on raw events.
-
-Installing: the Log10x Receiver runs next to the log forwarder and is free on up to 10 nodes. This app goes on the search heads and the indexers or heavy forwarders, and is open source under the MIT License.
-
-Method, search timings and limits are under Details.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/ab57c6dc-f5de-11f1-b442-ceb9f02a28f6.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Tal Weiss</dc:creator>
-      <pubDate>Sat, 12 Dec 2026 03:52:34 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/9866/#v1.3.9</guid>
     </item>
     <item>
       <title>Cortex XSOAR Analytics App for Splunk - v2.0.0 [Version Update]</title>
