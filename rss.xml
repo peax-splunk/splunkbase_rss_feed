@@ -6,7 +6,134 @@
     <description>a list of Newly/updated Splunk apps</description>
     <atom:link href="https://peax-splunk.github.io/splunkbase_rss_feed/rss.xml" rel="self"/>
     <language>en-us</language>
-    <lastBuildDate>Wed, 16 Dec 2026 01:46:27 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 12:59:56 +0000</lastBuildDate>
+    <item>
+      <title>CEF Parser Search Command - v1.2.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7701/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Follows the CEF escaping rules: `\|` and `\\` in the header, and `\=`, `\\`, `\n` and `\r` in the extension, are read as the characters they stand for. Before, a header with an escaped pipe, a backslash or an `=` lost its `Name` and `Severity`.
+* One event that can't be parsed no longer stops the rest of the results. The command shows one warning with the count instead.
+* Multi-value fields: the first value is parsed.
+* The command now runs on Python 3.13 only, so the app needs Splunk Enterprise 10.2 or later, or Splunk Cloud 10.2 or later. Python 3.9 is no longer supported.
+* `splunk-sdk` updated to 3.0.2.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;CEF Formatted fields/data Parser as a Splunk Search Command.
+It will extract CEF Headers and other extended fields from the event in Splunk.
+It will be used on any field at the search time in a search query.
+
+You can extract fields with simple search command as this in your query.
+| cefparser field=&amp;quot;cef_data&amp;quot;&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/aed9f492-f3ae-11f1-b077-ba191f1efca9.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Vatsal Jagani</dc:creator>
+      <pubDate>Wed, 16 Dec 2026 12:55:31 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7701/#v1.2.0</guid>
+    </item>
+    <item>
+      <title>Threat Hunting Essentials - v1.3.206 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7633/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits, etc.
+
+It is a must-have app, which hunts for presence of advanced persistent threats (APTs), threat actors, state-sponsored attackers, malware, and exploits in your organization&amp;#x27;s assets. All detected malware, exploits, and threat actors are mapped to the MITRE ATT&amp;amp;CK framework, providing deep insight into potential risks.
+
+Threat Hunting Essentials detects a wide range of malware tools used by threat actors, including:
+
+1. Backdoor.
+2. Worms.
+3. Ransomware.
+4. Bots.
+5. Trojan horses.
+6. Keyloggers.
+7. Rootkits.
+8. Spyware.
+9. Fileless malware.
+10. Cryptojacking.
+11. Wiper malware.
+12. Adware.
+14. Viruses
+15. P2P-Worm
+16. Internet Worms
+17. Net-worm
+18. Clickjacking
+19. Cryptominer
+20. Fileless malware
+
+You can easily configure the scan interval in the app’s settings. The real-time scan feature continuously monitors for threats in near real-time, as allowed by Splunk.
+
+Information Use: Your email address is used to improve detection logic based on your feedback. Additionally, we may notify you about app upgrades, updates, or changes to features, user agreements, or the privacy policy.
+
+For Premium Version - Contact sales https://www.avertpoint.com/contactus.html&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/0b47f946-f944-11f1-bce5-6af3b6459931.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Cyber Essentials Avertpoint</dc:creator>
+      <pubDate>Wed, 16 Dec 2026 12:08:44 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7633/#v1.3.206</guid>
+    </item>
+    <item>
+      <title>Splunk Add-on for Palo Alto Networks - v4.0.2 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7523/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Adapts historical Cortex XDR alert queries to timeouts and empty ranges. Saves backfill progress across polls and revisits previously empty ranges to recover delayed alerts.
+* Recovers late alerts and audit records, limits the runtime of alert and incident polling, and reuses HTTP workers. Resumes interrupted endpoint sweeps and waits four hours after a completed sweep by default. Set **Endpoint Sweep Interval** to `0` to start a new sweep on each eligible poll.
+* Indexes new and changed incident child alerts. Cross-path deduplication is off by default and can be enabled per input. When enabled, the first successful write determines the sourcetype, and alerts first indexed through the incident path are excluded from the CIM `IDS_Attacks` dataset.
+* Applies saved proxy credentials when creating or editing Cortex XDR accounts and distinguishes proxy failures from API authentication or permission errors. Legacy proxy settings remain supported.
+* Updates `certifi` to `2026.10.23` and `grpcio` to `1.80.1`, with matching Poetry and UCC pins for Python 3.9 and 3.13.
+* Adds five browser checks for Configuration, Inputs, and the Monitoring Dashboard. Clarifies how the pinned CIM model JSON differs from the published CIM 8.8 DNS field reference.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Splunk Add-on for Palo Alto Networks lets you collect data from Cortex XDR, IoT Security, Firewalls, Panorama, and Strata Logging Service. The new Add-on provides a health check monitoring dashboard and CIM-compatible knowledge objects.  
+
+Key Highlights of the release:
+
+Modular inputs for IoT Security &amp;amp; Cortex XDR  
+CIM normalisation
+Health check monitoring dashboard
+Support for the latest PanOS
+
+Important information for users of the Palo Alto Networks-owned Add-on and App:
+
+Due to certain differences between the Palo Alto Networks-owned Add-on and the Splunk-supported Add-on, it&amp;#x27;s important to understand the key changes, such as revised CIM mapping, macro adjustments, and configuration updates for IoT Security and Cortex XDR inputs. Familiarizing yourself with these changes and their impact is crucial to ensuring a smooth migration to the Splunk-supported Add-on and App. More details can be found in the Migration section of the Add-on documentation.
+
+Documentation for this add-on is posted at [Splunk Docs](https://splunk.github.io/splunk-add-on-for-palo-alto-networks)&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/f3748cc6-f939-11f1-b1c4-324e7f9cb9cf.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
+      <pubDate>Wed, 16 Dec 2026 10:22:45 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7523/#v4.0.2</guid>
+    </item>
+    <item>
+      <title>Splunk Add-on for Microsoft Security - v5.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/6207/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Splunk Add-on for Microsoft Security collects incidents and alerts from Microsoft 365 Defender OR alerts from Microsoft Defender for Endpoint. 
+
+Customers currently utilizing Microsoft 365 Defender Add-on for Splunk are strongly recommended to migrate to this new Splunk supported add-on after reading the migration section of the documentation. https://docs.splunk.com/Documentation/AddOns/released/MSSecurity/Migrate
+
+Customers migrating from Microsoft 365 Defender Add-on for Splunk who would like to continue using the dashboards it includes should install Microsoft 365 App for Splunk, as the functionality has been moved there.
+https://splunkbase.splunk.com/app/3786/
+
+Microsoft 365 Defender Incidents
+* Incident (impossible travel, activity from Tor IP, suspicious inbox forwarding, successful logon using potentially stolen credentials, etc.)
+* Assignee
+* Classification
+* Severity
+* Status
+* Alerts associated with the Incident
+
+Microsoft Defender for Endpoint Alerts
+* Categories (Malware, Initial Access, Execution, etc.)
+* Detection source
+* Evidence
+* Computer name
+* Related user
+* Severity
+* Status&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/d681e1aa-f929-11f1-bdb4-42ff84aebb45.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
+      <pubDate>Wed, 16 Dec 2026 09:31:39 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/6207/#v5.1.0</guid>
+    </item>
+    <item>
+      <title>Graphlens - v1.26.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/9168/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Provides interactive, Neo4j-like relationship-graph exploration for data stored in Splunk, enabling visual entity relationship discovery with node expansion, filtering, path finding, and event drill-down.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;GraphLens provides interactive, Neo4j-like relationship-graph exploration for data already stored in Splunk. The app enables visual entity relationship discovery through an interactive graph interface with node expansion, filtering, path finding, and drill-down to supporting events. GraphLens is an independent, third-party Splunk application that does not require, embed, or connect to Neo4j or any other external graph database. Splunk itself serves as the data store, search engine, security boundary, and application platform. GraphLens adds browser-side rendering and state management along with a small set of bounded, pre-approved searches. The app supports use cases including security investigation, Splunk knowledge-object lineage, logging and detection-use-case catalogues, application dependency mapping, and identity relationship exploration. It functions as a generic graph explorer rather than a single hard-coded use case.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/d4baf45a-f92a-11f1-9bfa-8603dcaee3db.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Adam Liquorish</dc:creator>
+      <pubDate>Wed, 16 Dec 2026 08:30:28 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/9168/#v1.26.0</guid>
+    </item>
+    <item>
+      <title>Appbase version catalogue - v2.14.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/8846/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Polls the Splunkbase API to maintain a local KV Store catalogue of app versions and provides dashboards to compare installed apps against Splunkbase releases.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Splunkbase Version Catalog app builds and maintains a local catalogue of Splunkbase app versions by polling the public Splunkbase API on a scheduled basis. The app records release metadata for tracked applications, including version numbers, release dates, compatible Splunk platform versions, cloud-compatibility flags, FedRAMP status, and archival state. All catalogue data is stored in a KV Store collection keyed by Splunkbase numeric app ID, enabling efficient updates without duplication. Each polling cycle also writes versioned events to an index for historical tracking. Two dashboards provide views into the catalogue: one for browsing all tracked Splunkbase apps and their metadata, and another that compares locally installed apps against their corresponding Splunkbase releases to identify available updates. A saved search automates the detection of outdated installed apps. The app is implemented entirely with the Python 3 standard library, avoiding bundled third-party dependencies to simplify AppInspect vetting for Splunk Cloud Platform deployments.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/5db3e61e-f92a-11f1-92f9-7abed79048f6.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Adam Liquorish</dc:creator>
+      <pubDate>Wed, 16 Dec 2026 08:27:01 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8846/#v2.14.0</guid>
+    </item>
     <item>
       <title>Splunk App for PCI Compliance - Splunk Enterprise Security - v8.9.0 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/2897/</link>
@@ -94,44 +221,6 @@ Upgrade notes
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Brandon Stanfill</dc:creator>
       <pubDate>Mon, 14 Dec 2026 17:36:23 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/7845/#v1.1.1</guid>
-    </item>
-    <item>
-      <title>Threat Hunting Essentials - v1.3.204 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7633/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits, etc.
-
-It is a must-have app, which hunts for presence of advanced persistent threats (APTs), threat actors, state-sponsored attackers, malware, and exploits in your organization&amp;#x27;s assets. All detected malware, exploits, and threat actors are mapped to the MITRE ATT&amp;amp;CK framework, providing deep insight into potential risks.
-
-Threat Hunting Essentials detects a wide range of malware tools used by threat actors, including:
-
-1. Backdoor.
-2. Worms.
-3. Ransomware.
-4. Bots.
-5. Trojan horses.
-6. Keyloggers.
-7. Rootkits.
-8. Spyware.
-9. Fileless malware.
-10. Cryptojacking.
-11. Wiper malware.
-12. Adware.
-14. Viruses
-15. P2P-Worm
-16. Internet Worms
-17. Net-worm
-18. Clickjacking
-19. Cryptominer
-20. Fileless malware
-
-You can easily configure the scan interval in the app’s settings. The real-time scan feature continuously monitors for threats in near real-time, as allowed by Splunk.
-
-Information Use: Your email address is used to improve detection logic based on your feedback. Additionally, we may notify you about app upgrades, updates, or changes to features, user agreements, or the privacy policy.
-
-For Premium Version - Contact sales https://www.avertpoint.com/contactus.html&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/b5dadcf0-f7b1-11f1-b412-8a3cfadea52e.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Cyber Essentials Avertpoint</dc:creator>
-      <pubDate>Mon, 14 Dec 2026 16:23:47 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7633/#v1.3.204</guid>
     </item>
     <item>
       <title>Splunk AI Assistant - v2.4.1 [Version Update]</title>
@@ -1150,75 +1239,6 @@ Adapted from ZachTheSplunker&amp;#x27;s SA-CrowdstrikeDevices. Community add-on 
       <guid>https://splunkbase.splunk.com/app/9089/#v2026.12.10</guid>
     </item>
     <item>
-      <title>Summary Indexing Toolkit for Splunk - v1.0.0 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/10779/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Initial release 1.0.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;kvformat command to control field quoting before collect, plus a view of summary index volume and searches.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The collect command quotes values that contain minor breakers, which changes how the fields are extracted later. The kvformat command writes a _raw line with the quoting you choose (minimal, always or never), to send with collect output_format=raw. The dashboards show which scheduled searches write to summary indexes and the volume they create.
-
-Pages:
-- Overview: summary searches and volume
-- Guide: kvformat usage
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/afe49514-f3a8-11f1-853f-7674e22946c1.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Thu, 10 Dec 2026 12:21:39 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10779/#v1.0.0</guid>
-    </item>
-    <item>
-      <title>SOAR Case Analytics and Timeline for Splunk - v1.0.0 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/10780/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Initial release 1.0.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Dashboards, incident timelines and case reports on Splunk SOAR containers, artifacts and playbook runs.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Build the SOAR dashboards SOAR itself does not let you build: a timeline per incident (container, artifacts, notes, playbook and action runs in time order), customizable case reports, and home widgets for SOC leads. The app reads the data that the Splunk App for SOAR already sends to Splunk.
-
-Pages:
-- Overview: KPIs, 3D map owners → labels → severity, open cases
-- Case timeline: one container in time order
-- Case reports: filterable case report
-- Guide: how to use the app
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/eaaf0616-f3a8-11f1-b962-7ab4a9bd56e1.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Thu, 10 Dec 2026 12:13:23 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10780/#v1.0.0</guid>
-    </item>
-    <item>
-      <title>Session Manager for Splunk - v1.0.0 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/10781/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Initial release 1.0.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;List active Splunk Web sessions, end all sessions of a user, see last logins and concurrent sessions.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Admins can see who is connected, from how many places, and end every session of a user at once (after a password change, a departure or a suspected takeover). Every user sees their own last logins. Session keys never leave the server: the command looks them up and ends them itself.
-
-Pages:
-- Overview: sessions and logins
-- End sessions: end all sessions of a user
-- My logins: your own history
-- Guide: how to use
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/a18bd198-f3a9-11f1-853f-7674e22946c1.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Thu, 10 Dec 2026 12:13:23 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10781/#v1.0.0</guid>
-    </item>
-    <item>
-      <title>Service Account and Token Governance for Splunk - v1.0.0 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/10782/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Initial release 1.0.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Find service accounts that log in interactively, tag tokens with owning team and contact, watch token failures and separation of duties.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;API service accounts should never use the web UI, every token should have an owning team, and IAM duties should be separate from Splunk administration. This app flags interactive use of service accounts, keeps team metadata per token for alert routing, lists tokens close to expiry and token authentication failures (including for SAML users).
-
-Pages:
-- Overview: service accounts, tokens, failures, SoD
-- Token metadata: team and contact per token
-- Guide: how to use
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/f1b36852-f3a9-11f1-9a7b-7eca3037a477.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Thu, 10 Dec 2026 12:13:23 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10782/#v1.0.0</guid>
-    </item>
-    <item>
       <title>Search Runtime Policy for Splunk - v1.0.0 [New App Release]</title>
       <link>https://splunkbase.splunk.com/app/10783/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Initial release 1.0.0&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Minimum schedule interval per role or user, search runtime per workload pool, and cancelling searches that exceed limits.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Set a minimum schedule interval per role (for example 15 minutes for power users); scheduled searches that run more often are listed and can be rescheduled or disabled. Search runtime per workload pool shows what the pools really serve, and long or heavy running jobs can be cancelled from the page.
@@ -1599,23 +1619,6 @@ Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
       <pubDate>Thu, 10 Dec 2026 11:54:47 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/10805/#v1.0.0</guid>
-    </item>
-    <item>
-      <title>CEF Parser Search Command - v1.2.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7701/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Follows the CEF escaping rules: `\|` and `\\` in the header, and `\=`, `\\`, `\n` and `\r` in the extension, are read as the characters they stand for. Before, a header with an escaped pipe, a backslash or an `=` lost its `Name` and `Severity`.
-* One event that can't be parsed no longer stops the rest of the results. The command shows one warning with the count instead.
-* Multi-value fields: the first value is parsed.
-* The command now runs on Python 3.13 only, so the app needs Splunk Enterprise 10.2 or later, or Splunk Cloud 10.2 or later. Python 3.9 is no longer supported.
-* `splunk-sdk` updated to 3.0.2.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;CEF Formatted fields/data Parser as a Splunk Search Command.
-It will extract CEF Headers and other extended fields from the event in Splunk.
-It will be used on any field at the search time in a search query.
-
-You can extract fields with simple search command as this in your query.
-| cefparser field=&amp;quot;cef_data&amp;quot;&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/aed9f492-f3ae-11f1-b077-ba191f1efca9.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Vatsal Jagani</dc:creator>
-      <pubDate>Thu, 10 Dec 2026 11:26:32 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7701/#v1.2.0</guid>
     </item>
     <item>
       <title>Elastic Search Add-on for Splunk - v2.0.0 [Version Update]</title>
