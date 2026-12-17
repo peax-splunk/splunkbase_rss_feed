@@ -6,14 +6,88 @@
     <description>a list of Newly/updated Splunk apps</description>
     <atom:link href="https://peax-splunk.github.io/splunkbase_rss_feed/rss.xml" rel="self"/>
     <language>en-us</language>
-    <lastBuildDate>Thu, 17 Dec 2026 01:59:24 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 08:09:04 +0000</lastBuildDate>
     <item>
-      <title>Anvilogic App for Splunk - v2.10.1 [Version Update]</title>
+      <title>ANY.RUN Add-on for Splunk - v1.2.5 [New App Release]</title>
+      <link>https://splunkbase.splunk.com/app/8260/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Fixes:
+
+* Fixed TLS compatibility, sandbox sessions, and feed ingestion errors.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;The ANY.RUN Add-on for Splunk integrates ANY.RUN Interactive Sandbox, ANY.RUN Threat Intelligence Lookup, and ANY.RUN Threat Intelligence Feeds with Splunk. Get real-time malware analysis, instant IOC enrichment, and threat data import for faster verdicts and proactive detection.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Integrating ANY.RUN’s solutions with Splunk platform is seamless with the ANY.RUN Add-on for Splunk. Easily connect your Spunk platform with all three flagship products by ANY.RUN – Interactive Sandbox, Threat Intelligence Lookup (TI Lookup), and Threat Intelligence Feeds (TI Feeds) – for faster investigations and response.
+The app unlocks access to real-time updates, quick verdicts, and actionable statistics directly in Splunk, empowering analysts with automated enrichment and instant visibility into threats.
+
+Use cases:
+– Quick Verification: Analyze suspicious URLs from Spunk events in ANY.RUN Sandbox for rapid verdicts. Analysis results are stored as new Splunk events, with extracted IOCs captured for proactive detection of similar threats.
+– Instant Enrichment: Enrich IOCs (hashes, IPs, domains, URLs) with threat context via TI Lookup. Tags, industry insights, and linked sandbox analyses will be automatically imported to Splunk.
+– Real-Time Threat Data Import: Automated delivery of IOCs from TI Feeds to Splunk uncovers latest data on threats investigated by 15,000+ SOC teams worldwide.
+
+Benefits:
+– Faster Decision-Making: Accelerate MTTR with immediate verdicts and actionable insights.
+– No Blind Spots: Contextualize alerts with fresh threat data for confident decisions.
+– Verified Data: Near-zero false positives rate to save time and reduce workload.
+– Deep Visibility: From high-level insights to detailed technical details, the app ensures visibility at all depth levels.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/abae738a-f9ec-11f1-8d32-be9d4d696ac8.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">ANY.RUN</dc:creator>
+      <pubDate>Thu, 17 Dec 2026 07:42:44 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8260/#v1.2.5</guid>
+    </item>
+    <item>
+      <title>endoflife.ai EOL Risk - v0.2.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10020/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Works without an API key. This release bundles a lookup of end-of-life dates and support status for every release line endoflife.ai tracks: 27,000+ release lines across 800+ products, a snapshot taken on December 17, 2026. The endoflife_offline macro applies it to any search with a product and a version, and the new EOL Status (no key) dashboard and report use it. Nothing leaves your environment when you use the bundled lookup.
+
+
+
+The eollookup command still needs an endoflife.ai API key for live dates, EOL Risk Scores and CISA KEV flags. A free key gives 50 requests a day, 5 lookups per request, with no expiry: [https://endoflife.ai/api#free-key](https://endoflife.ai/api#free-key)
+
+
+
+Licences: MIT covers the app's code only. The bundled lookup data is under the endoflife.ai data licence; DATA-LICENSE.txt in the app has the terms and the endoflife.date notice.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Add end-of-life dates, support status, EOL Risk Scores and CISA KEV exposure to the software inventory you already have in Splunk.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Find every operating system and software version in your Splunk inventory that is past end of life or close to it. The eollookup command adds the end-of-life date, days remaining or past, an EOL Risk Score (0 to 100) and CISA KEV status to any search that has a product and a version. It covers 800+ products, and every date links to where it comes from. It works without a key from a bundled snapshot of the dates; a free endoflife.ai API key adds live dates, EOL Risk Scores and CISA KEV flags.
+
+The eollookup search command takes a product and a version from each row and adds:
+
+- whether the version is still supported, close to its end, or past end of life
+- the end-of-life date, with days remaining or days past
+- the EOL Risk Score (0 to 100) and its letter grade
+- whether the product has an entry in CISA&amp;#x27;s Known Exploited Vulnerabilities catalog
+- where the date comes from, as a link you can open
+
+Full patch versions work: 18.19.0 is answered for the Node.js 18 line, 8.6 for RHEL 8. When a build could belong to more than one support line (SQL Server service packs, Firefox standard and ESR) the app does not pick one. It says so and lists the candidates. Nothing is guessed.
+
+Included:
+
+- eollookup, a streaming search command that batches lookups, so a search over many hosts makes few API calls
+- an overview dashboard: past end of life, ending within 180 days, past end of life with a CISA KEV entry, and rows that could not be matched
+- four example reports, none scheduled
+- a setup page that stores your API key in Splunk&amp;#x27;s encrypted credential store
+- no key needed to start: a bundled lookup of end-of-life dates and support status for every release line endoflife.ai tracks, the endoflife_offline macro that applies it, an EOL Status (no key) dashboard and a report. The lookup is a snapshot taken when the app version was built.
+
+Coverage is 800+ products: operating systems, databases, language runtimes, frameworks, network and security appliances. Every date names its source.
+
+What leaves your environment: product names and version strings, sent over HTTPS to api.endoflife.ai when the command runs. No host names, users, IP addresses or event data.
+
+The eollookup command needs an endoflife.ai API key: the API answers every lookup without one with HTTP 401. The bundled lookup needs neither a key nor network access, and nothing leaves your environment when you use it. A free key (50 requests a day, 5 lookups per request, no expiry) adds live dates, EOL Risk Scores and CISA KEV flags: https://endoflife.ai/api#free-key. Keys and their limits are published at https://endoflife.ai/api.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/0e6ddbb8-f9da-11f1-ba99-ce532a39fb91.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Scott Bissett</dc:creator>
+      <pubDate>Thu, 17 Dec 2026 05:30:50 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10020/#v0.2.0</guid>
+    </item>
+    <item>
+      <title>Jira Service Management For Splunk - v1.0.7 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7108/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Jira Service Management offers an alerting, on-call management, and incident response orchestration solution that ensures faster repair and resolution. Trusted by development and operations teams in over 2500 organizations worldwide, Jira Service Management provides tools needed to design actionable alerts, manage on-call schedules and escalations, and orchestrate communication and collaboration during incident resolution processes. 
+
+Warning: If the feature isn’t available on your site, keep checking Jira Service Management for updates.
+
+Jira Service Management provides a powerful integration with Splunk. When an alert is created in Splunk, an alert is created in Jira Service Management automatically. Jira Service Management can filter, append, and format the alert information, providing more actionable data about the alert. Jira Service Management spawns notifications based on on-call schedules and escalation policies.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/c84c4e80-f975-11f1-8d32-be9d4d696ac8.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Atlassian Inc</dc:creator>
+      <pubDate>Thu, 17 Dec 2026 03:01:52 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7108/#v1.0.7</guid>
+    </item>
+    <item>
+      <title>Anvilogic App for Splunk - v2.10.2 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/4975/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Anvilogic is used by Enterprise SOC teams to force multiply their ability to detect, investigate, and hunt.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/a3ec6d10-f9b9-11f1-8d32-be9d4d696ac8.png&quot;&gt;</description>
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Anvilogic Inc</dc:creator>
-      <pubDate>Thu, 17 Dec 2026 01:35:30 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/4975/#v2.10.1</guid>
+      <pubDate>Thu, 17 Dec 2026 02:02:24 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/4975/#v2.10.2</guid>
     </item>
     <item>
       <title>Splunk App for SOAR - v8.9.0 [Version Update]</title>
@@ -281,18 +355,6 @@ Method, search timings and limits are under Details.&lt;/p&gt;&lt;img height=&qu
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Tal Weiss</dc:creator>
       <pubDate>Wed, 16 Dec 2026 17:59:13 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/9866/#v1.4.1</guid>
-    </item>
-    <item>
-      <title>Jira Service Management For Splunk - v1.0.7 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7108/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Jira Service Management offers an alerting, on-call management, and incident response orchestration solution that ensures faster repair and resolution. Trusted by development and operations teams in over 2500 organizations worldwide, Jira Service Management provides tools needed to design actionable alerts, manage on-call schedules and escalations, and orchestrate communication and collaboration during incident resolution processes. 
-
-Warning: If the feature isn’t available on your site, keep checking Jira Service Management for updates.
-
-Jira Service Management provides a powerful integration with Splunk. When an alert is created in Splunk, an alert is created in Jira Service Management automatically. Jira Service Management can filter, append, and format the alert information, providing more actionable data about the alert. Jira Service Management spawns notifications based on on-call schedules and escalation policies.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/c84c4e80-f975-11f1-8d32-be9d4d696ac8.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Atlassian Inc</dc:creator>
-      <pubDate>Wed, 16 Dec 2026 17:32:31 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7108/#v1.0.7</guid>
     </item>
     <item>
       <title>Splunk AI Assistant - v2.4.1 [Version Update]</title>
@@ -773,24 +835,6 @@ The Splunk Add-on for Unix and Linux works with the Splunk App for Unix and Linu
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Damien BRANGER-GOMEZ</dc:creator>
       <pubDate>Wed, 16 Dec 2026 13:53:16 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/10875/#v1.0.0</guid>
-    </item>
-    <item>
-      <title>Splunk DB Connect - v4.4.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/2686/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Added support for Java 25 at runtime.
-* Improved dbxquery and database lookup performance.
-* Added retries for KV Store operations.
-* Added Splunk MCP Server tools to list configured database connections and execute SQL queries.
-* Fixed logging behavior and missing configuration triggers.
-* Fixed an error when sorting Query Explorer results.
-* Updated dependencies, including security fixes.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Warning: You can&amp;#x27;t upgrade DB Connect directly from versions earlier than 3.18.0 to versions 4.0.0 or later. Make sure to follow upgrade path guide.
-
-Splunk DB Connect is a generic SQL database extension for Splunk that enables easy integration of database information with Splunk queries and reports. Splunk DB Connect supports DB2/Linux, Informix, MemSQL, MySQL, AWS Aurora, Microsoft SQL Server, Oracle, PostgreSQL, AWS RedShift, SAP SQL Anywhere, Sybase ASE, Sybase IQ, Teradata, InfluxDB and MongoDB Atlas &amp;amp; Standalone.
-
-Use Splunk DB Connect&amp;#x27;s Inputs to import structured data for powerful indexing, analysis, and visualization. Use Outputs to export machine data insights to a legacy database to increase your organization&amp;#x27;s insight. Use Lookups to add meaningful information to your event data by referencing fields in an external database. Use query commands to build live dashboards mixing structured and unstructured data.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/07986e4e-f3df-11f1-853f-7674e22946c1.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
-      <pubDate>Wed, 16 Dec 2026 13:52:16 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/2686/#v4.4.0</guid>
     </item>
     <item>
       <title>WeAre Token Management - v1.0.0 [New App Release]</title>
@@ -2077,14 +2121,6 @@ Filigran (www.filigran.io ) provides open-source cybersecurity solutions coverin
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Filigran</dc:creator>
       <pubDate>Wed, 09 Dec 2026 18:43:34 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/8431/#v1.3.0</guid>
-    </item>
-    <item>
-      <title>AlphaSOC for Splunk - v1.3.4 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7911/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Upgraded the bundled Splunk SDK to version 3.0.2, adding support for Splunk Enterprise deployments running in FIPS mode.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Security teams use this app to render OCSF detection findings generated by AlphaSOC across different layers (cloud infrastructure, SaaS applications, identity providers, and endpoint telemetry) and run federated queries against the AlphaSOC OCSF Data Lake. Use AlphaSOC for Splunk hunt for threats within your environment and power investigations.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/fcfc4c7e-f3e0-11f1-853f-7674e22946c1.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">AlphaSOC, Inc.</dc:creator>
-      <pubDate>Wed, 09 Dec 2026 15:04:14 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7911/#v1.3.4</guid>
     </item>
   </channel>
 </rss>
