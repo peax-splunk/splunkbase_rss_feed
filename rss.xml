@@ -6,7 +6,92 @@
     <description>a list of Newly/updated Splunk apps</description>
     <atom:link href="https://peax-splunk.github.io/splunkbase_rss_feed/rss.xml" rel="self"/>
     <language>en-us</language>
-    <lastBuildDate>Fri, 18 Dec 2026 22:33:34 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 01:48:30 +0000</lastBuildDate>
+    <item>
+      <title>Log10x App - v1.4.4 [New App Release]</title>
+      <link>https://splunkbase.splunk.com/app/9866/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- Lines above a service budget can go to a compact index, which stores them as compact events with no word index, and \`tx\` reads them back as the original events. Setup and search are in the README section &quot;Lines Above a Budget in a Compact Index&quot;.
+
+\- \`tx\` returns each field value once for an event sent as its original text under a JSON sourcetype.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Log10x compacts events before they reach Splunk and this app expands them at search time, so license usage drops with nothing filtered or sampled.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Log10x compacts events before they reach Splunk, and this app expands them at search time, so license usage drops with nothing filtered or sampled.
+
+Measured with Splunk&amp;#x27;s license_usage.log, against the same events indexed unchanged: 81% fewer bytes for Windows Security in classic format and 57% fewer for FortiGate traffic (Boss of the SOC v1), and 64% fewer for application logs (OpenTelemetry demo).
+
+Searching: CIM data models read Windows Security and FortiGate events without a macro. Searches that read the event text add one macro, tx, and run on the rebuilt lines; they take longer than on raw events.
+
+Installing: the Log10x Receiver runs next to the log forwarder and is free on up to 10 nodes. This app goes on the search heads and the indexers or heavy forwarders, and is open source under the MIT License.
+
+Method, search timings and limits are under Details.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/2ace22f2-fb3f-11f1-9f88-2a550a7f19fd.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Tal Weiss</dc:creator>
+      <pubDate>Sat, 19 Dec 2026 00:05:21 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/9866/#v1.4.4</guid>
+    </item>
+    <item>
+      <title>DocuSign Monitor Add-on (TA) - v1.2.1 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/5665/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;## DocuSign Add-on for Splunk 1.2.1
+
+* Improved error messages for Monitor stream connection and response issues.
+* Added validation to identify unsupported Monitor API endpoints and malformed Lens responses.
+* Added Python 3.9 and 3.13 compatibility declarations for Splunk Enterprise 10.2 and later.
+* Updated configuration guidance for Demo and Production environments.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;DocuSign Monitor Add-on (TA) delivers activity information directly to Splunk—to help you track account activity, investigate incidents, and respond to potential threats quickly. A valid subscription for DocuSign Monitor is required to access and use the DocuSign Monitor Add-on (TA). For more information on how to obtain a subscription to DocuSign Monitor, please visit https://www.docusign.com/products/monitor.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/02baf036-fb37-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Docusign Monitor</dc:creator>
+      <pubDate>Fri, 18 Dec 2026 23:15:28 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/5665/#v1.2.1</guid>
+    </item>
+    <item>
+      <title>ASGER PLATFORM - v4.4.7 [New App Release]</title>
+      <link>https://splunkbase.splunk.com/app/8734/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;ASGER PAM for Splunk 4.4.7 (for ASGER PAM / SOBE PAM 4.4.7)
+
+&amp;#xA;
+
+\- New CEF/LEEF header SOBE SOFTWARE | SOBE PAM; lines from earlier versions are still read.
+
+\- New fields: log class, event category, actor role, gateway and gateway IP, old/new values of configuration changes, password operations, SafExec script and run-as account, prompt user/host after sudo/su or a hop.
+
+\- Delivery integrity: per-node line numbers (seq, node_id), heartbeat event, resent and truncated line markers.
+
+\- New alerts: Sequence Gap, Heartbeat Missing, Runbook Sanction Applied, Console Permission Denied Burst, Administrator TOTP Reset.
+
+\- 30 alerts and 7 reports in total.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Real-time SIEM integration for ASGER PAM by SOBE SOFTWARE. Monitor privileged sessions (SSH, RDP, VNC, database, browser isolation), track vault credential access, detect authentication threats, and ensure compliance with 8 dashboards, 8 alerts, and full CIM mapping across 10 audit categories.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;ASGER PAM Add-on for Splunk provides real-time visibility into privileged access activity across your organization. Built by SOBE SOFTWARE, ASGER PAM is a Privileged Access Management platform that secures, monitors, and audits all privileged sessions including SSH, RDP, VNC, Telnet, database proxy (DataNex), browser isolation (Prism), and virtual desktops (HubSpace).
+This add-on addresses three critical security operations challenges:
+Privileged Session Monitoring — Track who connected where, as which privileged account, using which protocol, and from which origin (web console, desktop connector, or native client). Monitor the full session lifecycle from authentication through disconnect with session-level correlation across events.
+Credential &amp;amp; Vault Access Control — Monitor every credential retrieval, field-level unlock, clipboard copy, password rotation, and checkout/checkin operation. Detect credential harvesting patterns, rotation failures, and unauthorized vault access with pre-built alerts.
+Compliance &amp;amp; Audit Readiness — Pre-built dashboards for regulatory compliance reporting (ISO 27001, SOC 2, PCI-DSS, KVKK/GDPR). Every event includes an HMAC-SHA256 integrity hash for tamper-proof audit trails. Full CIM compliance enables native integration with Splunk Enterprise Security.
+The add-on includes 8 dashboards (Overview, Sessions, Authentication, Vault, Administration, Connector/ZTNA, Workflow/JIT Access, Compliance), 8 security alerts (brute force detection, unusual target access, rotation failures, after-hours activity, mass credential access, policy changes, JIT denials, integrity validation), 3 scheduled reports (daily session summary, weekly vault access, monthly compliance), and 9 search macros.
+Supports 3 input formats: JSON (recommended, zero-config extraction), CEF, and LEEF. Maps 10 audit categories — workspace sessions, authentication, vault, connector/ZTNA, administration, inventory, workflow, policy, fabric, and system — to Splunk CIM data models (Authentication, Change, Network Sessions).&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/ac222e88-fb36-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Murat BÜLBÜL</dc:creator>
+      <pubDate>Fri, 18 Dec 2026 23:05:17 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8734/#v4.4.7</guid>
+    </item>
+    <item>
+      <title>Splunk Enterprise Security - v8.9.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/263/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;[https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.9/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security](https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.9/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security)&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Splunk Enterprise Security (ES) solves a wide range of security analytics and operations use cases including continuous security monitoring, advanced threat detection, compliance, incident investigation, forensics and incident response. Splunk ES delivers an end-to-end view of organizations’ security postures with flexible investigations, unmatched performance, and the most flexible deployment options offered in the cloud, on-premises or hybrid deployment models. Splunk ES enables you to:
+
+- Conquer alert fatigue with high-fidelity Risk-Based Alerting.
+- Bring visibility across your hybrid environment with multicloud security monitoring.
+- Conduct flexible investigations for effective threat hunting across security, IT and DevOps data sources.
+
+Splunk ES is a premium security solution requiring a paid license.
+
+Notice for CMP customers upgrading to Splunk Enterprise Security 8.8: ES 8.8 applies a default 90-day retention policy to closed investigations that have not been updated for more than 90 days. When the policy runs, those investigations are archived and removed from the Analyst Queue. To retain investigations longer than 90 days, review and change the investigation retention settings before upgrading. Archived investigations are stored in the kvcollection_retention_archive index and are subject to that index’s retention settings. See Upgrade Splunk Enterprise Security for details, including how to restore archived investigations.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/1d182878-f78f-11f1-b442-ceb9f02a28f6.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
+      <pubDate>Fri, 18 Dec 2026 22:57:48 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/263/#v8.9.0</guid>
+    </item>
+    <item>
+      <title>Guard Detect Add-on for Splunk - v2.3.1 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/6961/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Added support for Guard Detect in Google Cloud Platform. The set up will accept a URL such as `https://&lt;site-name&gt;.atlassian.net/guard-detect/w/&lt;workspace-id&gt;/alerts`.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Guard Detect is an intelligent threat detection system designed for Atlassian cloud products. It enables organizations to detect, investigate, and respond to suspicious user activity within Atlassian cloud environments. By offering comprehensive visibility into user activities and data interactions, Guard Detect proactively detects and assists in mitigating potential breaches.
+
+The Guard Detect Add-on for Splunk presents a streamlined solution for configuring and ingesting alert data from Guard Detect into Splunk. This integration allows organizations to retrieve and index alerts in near real-time. By leveraging this powerful combination of Guard Detect and Splunk, organizations can gain valuable insight into their security landscape.
+
+Once you connect the Add-on for Splunk, alerts will be shared with Splunk.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/9c9ae824-fb31-11f1-9f88-2a550a7f19fd.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Atlassian Inc</dc:creator>
+      <pubDate>Fri, 18 Dec 2026 22:48:24 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/6961/#v2.3.1</guid>
+    </item>
     <item>
       <title>Splunk Add-On for OpenTelemetry Collector - v0.167.0 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/7125/</link>
@@ -91,38 +176,6 @@ Developed by OTCHEE.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&q
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Otchee</dc:creator>
       <pubDate>Fri, 18 Dec 2026 20:42:09 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/10877/#v1.8.0</guid>
-    </item>
-    <item>
-      <title>Log10x App - v1.4.3 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/9866/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- Searches through \`tx\` that read every compact event, such as \`stats\` over compact Kubernetes logs, run faster.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Log10x compacts events before they reach Splunk and this app expands them at search time, so license usage drops with nothing filtered or sampled.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Log10x compacts events before they reach Splunk, and this app expands them at search time, so license usage drops with nothing filtered or sampled.
-
-Measured with Splunk&amp;#x27;s license_usage.log, against the same events indexed unchanged: 81% fewer bytes for Windows Security in classic format and 57% fewer for FortiGate traffic (Boss of the SOC v1), and 64% fewer for application logs (OpenTelemetry demo).
-
-Searching: CIM data models read Windows Security and FortiGate events without a macro. Searches that read the event text add one macro, tx, and run on the rebuilt lines; they take longer than on raw events.
-
-Installing: the Log10x Receiver runs next to the log forwarder and is free on up to 10 nodes. This app goes on the search heads and the indexers or heavy forwarders, and is open source under the MIT License.
-
-Method, search timings and limits are under Details.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/e17c3a02-fb17-11f1-9f88-2a550a7f19fd.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Tal Weiss</dc:creator>
-      <pubDate>Fri, 18 Dec 2026 19:22:45 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/9866/#v1.4.3</guid>
-    </item>
-    <item>
-      <title>Splunk Enterprise Security - v8.9.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/263/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;[https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.9/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security](https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.9/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security)&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Splunk Enterprise Security (ES) solves a wide range of security analytics and operations use cases including continuous security monitoring, advanced threat detection, compliance, incident investigation, forensics and incident response. Splunk ES delivers an end-to-end view of organizations’ security postures with flexible investigations, unmatched performance, and the most flexible deployment options offered in the cloud, on-premises or hybrid deployment models. Splunk ES enables you to:
-
-- Conquer alert fatigue with high-fidelity Risk-Based Alerting.
-- Bring visibility across your hybrid environment with multicloud security monitoring.
-- Conduct flexible investigations for effective threat hunting across security, IT and DevOps data sources.
-
-Splunk ES is a premium security solution requiring a paid license.
-
-Notice for CMP customers upgrading to Splunk Enterprise Security 8.8: ES 8.8 applies a default 90-day retention policy to closed investigations that have not been updated for more than 90 days. When the policy runs, those investigations are archived and removed from the Analyst Queue. To retain investigations longer than 90 days, review and change the investigation retention settings before upgrading. Archived investigations are stored in the kvcollection_retention_archive index and are subject to that index’s retention settings. See Upgrade Splunk Enterprise Security for details, including how to restore archived investigations.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/1d182878-f78f-11f1-b442-ceb9f02a28f6.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
-      <pubDate>Fri, 18 Dec 2026 19:18:22 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/263/#v8.9.0</guid>
     </item>
     <item>
       <title>MalShare - v3.0.0 [Version Update]</title>
@@ -1445,32 +1498,6 @@ The Splunk Add-on for Unix and Linux works with the Splunk App for Unix and Linu
       <guid>https://splunkbase.splunk.com/app/10882/#v1.1.2</guid>
     </item>
     <item>
-      <title>Qualys Technology Add-on (TA) for Splunk - v1.13.2 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/2964/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Enhancements and fixes:
-
-\- Migrated Knowledge Base collection to Qualys API 4.0.
-
-\- Added delta-based Knowledge Base synchronization and automatic backfill for QIDs referenced by host detections.
-
-\- Improved checkpoint reliability with atomic checkpoint writes and per-page checkpointing for Container Security inputs.
-
-\- Fixed input reliability issues involving worker threads, invalid thread counts, and stale PID files.
-
-\- Added optional integration/bulk API support for Container and Image collection in large environments. This option is disabled by default.
-
-\- Improved CIM mapping for EDR process events by preserving the raw vendor action in the original_vendor_action field.
-
-\- Improved authentication, retry, rate-limit, JWT reuse, and HTTP connection-reuse behavior.
-
-\- Improved Host Detection and PCRS checkpoint timestamp handling to prevent missing records.
-
-\- Increased the PC posture truncation limit to 5000.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Qualys Technology Add-on (TA) for Splunk is a Technology Add-On for Qualys Cloud Platform data. It fetches Vulnerability Management (VM), Web Application Scanning (WAS), Policy Compliance (PC),  Container Security(CS), File Integrity Monitoring(FIM), Endpoint Detection &amp;amp; Response (EDR), Security Enterprise Mobility (SEM), Activity Log, KnowledgeBase (KB), Policy Compliance Reporting Services (PCRS), Cyber Security Asset Management(CSAM) and Certview data using modular input and indexes it which then can be searched using the Search app, Splunk Enterprise Security app or the Qualys VM App, WAS App or PC App, EDR App, FIM App, CS App , Policy Compliance Reporting Services (PCRS) App, Cyber Security Asset Management(CSAM) App , Certview App and TotalCloud for Splunk Enterprise.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/6ea9c6d2-f560-11f1-b077-ba191f1efca9.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Qualys Inc.</dc:creator>
-      <pubDate>Wed, 16 Dec 2026 13:51:15 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/2964/#v1.13.2</guid>
-    </item>
-    <item>
       <title>InternetData Add-on - v1.0.3 [New App Release]</title>
       <link>https://splunkbase.splunk.com/app/10915/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;First release on Splunkbase: the `| internetdata` and `| internetdatalookup` commands, the Look up and Overview dashboards, workflow actions on address fields, and a KV store cache. 1.0.3 centers the Look up map on the address. Every change is in the changelog: https://github.com/internetdata/splunk-plugin/blob/main/CHANGELOG.md&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Look up the IP addresses, ASNs and domains in your events with InternetData: where an address is, which network and company it belongs to, and whether it&amp;#x27;s a VPN, proxy, Tor exit or hosting address. Add | internetdata &amp;lt;field&amp;gt; to any search.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;See where the IP addresses in your events come from and who&amp;#x27;s behind them. The InternetData add-on adds InternetData&amp;#x27;s answer to any search: the address&amp;#x27;s location, the network that announces it and the company it belongs to, and whether it&amp;#x27;s a VPN, proxy, Tor exit, privacy relay or hosting address. Use it to triage firewall and web logs, find logins from anonymizing networks, and give an alert the network and owner behind its address.
@@ -2186,45 +2213,6 @@ Documentation: https://www.outcoldsolutions.com/docs/monitoring-docker/&lt;/p&gt
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">CrowdStrike, Inc.</dc:creator>
       <pubDate>Fri, 11 Dec 2026 19:27:32 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/8100/#v2.3.0</guid>
-    </item>
-    <item>
-      <title>EC DIGIT CSIRC Add-on for Sysdiagnose Analysis Framework (SAF) - v1.2.1 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/8109/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;## What's Changed
-
-* fix: index fields for caseid and timestampdesc are wrong in props.conf by [@dario-br](https://github.com/dario-br) in [#10](https://github.com/EC-DIGIT-CSIRC/ec_digit_saf_ta/pull/10)&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;EC DIGIT CSIRC Add-on for Sysdiagnose Analysis Framework (SAF) is a Splunk Technical Addon designed to facilitate the collection and processing of the artefacts generated by the Sysdiagnose Analysis Framework (SAF).
-
-This addon provides a set of configurations and scripts to streamline data ingestion and ensure proper handling within the Splunk environment.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/f22f058c-f56d-11f1-b077-ba191f1efca9.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">EC DIGIT CSOC</dc:creator>
-      <pubDate>Fri, 11 Dec 2026 14:23:37 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8109/#v1.2.1</guid>
-    </item>
-    <item>
-      <title>trackme-broker - v1.1.5 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10323/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;**TrackMe Broker 1.1.5 — security and dependency maintenance release, no configuration changes required.**
-
-SHA-256: 24e92461fc3953e59f7e5920000149d7a31a4daac375767f5a03d4a7fe3a934c
-
-* Security fixes in the Splunk UI dependencies: `websocket-driver` 0.8.3 (critical), `ws` 8.23.2, `cross-spawn` 7.1.2, `terser` 5.51.4 and `minimatch` 11.0.12. The `websocket-driver` update also brings `websocket-extensions` to 0.3.0.
-* The add-on’s page is built with the current Splunk UI libraries: `@splunk/react-ui` 5.19.0, `@splunk/react-page` 8.6.0, `@splunk/react-icons` 5.18.0 and `@splunk/themes` 1.14.0. That update also brings the React Spring packages those libraries use to 10.1.2.
-* Developer and CI tooling is updated and is not packaged on the forwarder: `cryptography` 51.0.1, `@babel/core` 7.29.17, `globals` 17.15.0 and `actions/setup-node` 7.2.0.
-* Nothing changes in pairing, tokens, targets or calls. A forwarder upgraded from 1.1.4 keeps its connections.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Lets TrackMe on Splunk Cloud reach remote Splunk instances, Cribl Leaders and webhook receivers on your network. Runs on your Heavy Forwarders, starts every connection itself, opens nothing inbound and reaches only the targets you declare.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;TrackMe Broker lets TrackMe on Splunk Cloud reach the systems on your own network: remote Splunk instances (Heavy Forwarders, Deployment Servers), self-managed Cribl Leaders and webhook receivers.
-
-From a Splunk Cloud stack those destinations cannot be reached, because the stack cannot connect into your network. TrackMe Broker reverses the direction. This add-on runs on a Heavy Forwarder on your side, asks the stack for work over its REST API on port 8089, makes the HTTPS call locally and posts the answer back. Every connection starts on your side: you open nothing inbound.
-
-- Deny by default: the forwarder reaches only the targets you declare on it, whatever the stack asks for.
-- Encrypted end to end: each request and response is sealed for one paired forwarder (AES-256-GCM, keys on P-256), on top of HTTPS.
-- Paired, not trusted blindly: you accept each forwarder in TrackMe after checking its key fingerprint.
-- Highly available: run two forwarders in one broker; they share the work, and one carries on if the other stops.
-- Least privilege, FIPS-approved cryptography: the add-on authenticates with an account holding only the trackme_broker role.
-
-Requires TrackMe 2.4.24 or later on the stack.
-
-Documentation: https://docs.trackme-solutions.com/product_guide/integ_broker.html&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/c160a6bc-f555-11f1-acd4-2efeae69cce7.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Trackme Limited</dc:creator>
-      <pubDate>Fri, 11 Dec 2026 11:49:44 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10323/#v1.1.5</guid>
     </item>
   </channel>
 </rss>
