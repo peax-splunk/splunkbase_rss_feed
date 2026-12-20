@@ -6,9 +6,54 @@
     <description>a list of Newly/updated Splunk apps</description>
     <atom:link href="https://peax-splunk.github.io/splunkbase_rss_feed/rss.xml" rel="self"/>
     <language>en-us</language>
-    <lastBuildDate>Sun, 20 Dec 2026 08:55:26 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 14:58:55 +0000</lastBuildDate>
     <item>
-      <title>Threat Hunting Essentials - v1.3.209 [Version Update]</title>
+      <title>TA-ollama - v0.1.6 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/8024/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;v0.1.6
+
+Tested on Splunk Enterprise 10 (10.6.2). Passes Splunk Cloud AppInspect vetting (cloud and victoria checks, 0 failures).
+
+Fixes
+
+\- Prompts and responses are now indexed intact and fully searchable (HEC /event and /raw). Prompt redaction is now opt-in.
+
+\- Secrets in Ollama server logs are now masked: bearer tokens, API keys, passwords and Basic auth.
+
+\- duration and vendor_action now populate correctly. response_time_ms handles durations with hours (e.g. 1h2m3.5s).
+
+\- Only HTTP access lines are tagged web. slog and llama.cpp lines no longer appear in the Web data model.
+
+\- uri_path no longer includes the query string.
+
+\- Corrected log paths: Windows %LOCALAPPDATA%\Ollama\server.log, and journald guidance for Linux.
+
+\- Added sc_admin write permissions for Splunk Cloud.
+
+Breaking change
+
+\- Removed placeholder fields: bytes_in, bytes_out, http_user_agent, http_referrer, http_content_type. Update any searches that use them. Data already indexed is unchanged.
+
+Docs
+
+\- Rewrote the README with compatibility, field reference, per-OS setup, time zone guidance, HEC example and upgrade notes.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Monitor Ollama LLM deployments in Splunk: searchable prompts for security detections, automatic secret masking and CIM-aligned fields. Tested on Splunk 10 and vetted for Splunk Cloud.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Splunk Technology Add-on for monitoring Ollama LLM Deployments
+
+Problem:
+Organizations running Ollama large language models lack visibility into how those models are used. Without monitoring, teams can&amp;#x27;t track request patterns, spot performance issues, or detect risky prompts such as prompt injection or data leakage, and secrets in server logs can end up exposed.
+Solution:
+TA-ollama ingests Ollama server, API and prompt logs into Splunk with CIM-aligned fields and tags. Prompts and responses stay fully searchable for detections, while API keys, tokens and passwords are masked automatically.
+
+Compatibility:
+Tested on Splunk Enterprise 10 (10.6.2). Passes Splunk Cloud AppInspect vetting.
+
+Solution:
+TA-ollama provides comprehensive Ollama monitoring capabilities directly within Splunk. The add-on collects server logs for API request monitoring and offers HTTP Event Collector integration for custom telemetry. With CIM(Common Information Model) compliance, the data integrates seamlessly with Splunk Enterprise Security and other enterprise apps. This enables teams to monitor API performance, track access patterns, and analy ze usage through familiar Splunk searches and standardized datamodels. With built-in data redaction and cross-platform support, organizations maintain security compliance while gaining operational visibility into their Ollama deployments.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Rod Soto</dc:creator>
+      <pubDate>Sun, 20 Dec 2026 14:54:23 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8024/#v0.1.6</guid>
+    </item>
+    <item>
+      <title>Threat Hunting Essentials - v1.3.210 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/7633/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits, etc.
 
@@ -40,10 +85,21 @@ You can easily configure the scan interval in the app’s settings. The real-tim
 
 Information Use: Your email address is used to improve detection logic based on your feedback. Additionally, we may notify you about app upgrades, updates, or changes to features, user agreements, or the privacy policy.
 
-For Premium Version - Contact sales https://www.avertpoint.com/contactus.html&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/89dede20-fb9f-11f1-be61-6e37ce15d128.png&quot;&gt;</description>
+For Premium Version - Contact sales https://www.avertpoint.com/contactus.html&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/b457e402-fc68-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Cyber Essentials Avertpoint</dc:creator>
-      <pubDate>Sat, 19 Dec 2026 11:53:19 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7633/#v1.3.209</guid>
+      <pubDate>Sun, 20 Dec 2026 13:11:09 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7633/#v1.3.210</guid>
+    </item>
+    <item>
+      <title>Wiz Add-on For Splunk - v1.4.12 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/6676/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;**Bug fixes &amp; Improvements**
+
+* **Search head clusters**: inputs no longer stop polling after the cluster captain changes, for example after a rolling restart or maintenance. Any cluster member that has an input can now poll it. Only one member polls each interval, so events are not duplicated.
+* **Search head clusters**: after a full cluster restart, the first poll waits for the KV store to finish starting instead of being skipped.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Wiz continuously prioritizes critical risks based on a deep cloud analysis across misconfigurations, network exposure, secrets, vulnerabilities, malware, and identities to build a single prioritized view of risk for your cloud. Integrate Wiz with Splunk to provide your team complete visibility and context for your cloud in minutes, allowing you to proactively identify, prioritize, remediate, and prevent cloud risks to your business. As soon as Wiz connects to Splunk, it will provide you with cloud audit logs, detected vulnerabilities, and Issues Wiz has identified in your environment so you can build your custom workflows and risk management processes. To more easily consume the Wiz data, we recommend you also deploy the Wiz App for Splunk dedicated dashboard.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/d6a0c510-fc4f-11f1-802f-0261b9e810af.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">product-integrations product-integrations</dc:creator>
+      <pubDate>Sun, 20 Dec 2026 13:01:13 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/6676/#v1.4.12</guid>
     </item>
     <item>
       <title>Smart Table Viz - v1.8.1 [Version Update]</title>
@@ -1640,26 +1696,6 @@ NOTE: This app runs in python3 without any problems and without any changes requ
       <guid>https://splunkbase.splunk.com/app/10907/#v1.0.0</guid>
     </item>
     <item>
-      <title>CrowdStrike Falcon Event Streams Technical Add-On - v3.8.1 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/5082/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;## Bug Fixes
-
-* Creating a new input in Splunk Web no longer fails. In 3.8.0, saving a new input returned the error &quot;The following required arguments are missing: sdk_doc_link.&quot; and the input was not created. Existing inputs were not affected and continue to work after the upgrade.
-
-## Improvements
-
-* The add-on's configuration pages no longer show a build date in the page footer.
-
-## Upgrade Notes
-
-* Upgrading from 3.8.0 keeps your existing inputs, accounts and settings.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This technical add-on enables customers to create a persistent connect to CrowdStrike&amp;#x27;s Event Streams API so that the available detection, event, incident and audit data can be continually streamed to their Splunk environment. This connection enables organizations to combine the power of the Splunk platform with the visibility and rich event data of the CrowdStrike platform.
-
-This add-on also is used to support the CrowdStrike Falcon App  (https://splunkbase.splunk.com/app/5094/).&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/9edf197a-f596-11f1-86ed-626b892591ac.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">CrowdStrike</dc:creator>
-      <pubDate>Wed, 16 Dec 2026 13:36:28 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/5082/#v3.8.1</guid>
-    </item>
-    <item>
       <title>CrowdStrike Intel Indicator Technical Add-On - v3.6.1 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/5083/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;## Bug Fixes
@@ -2201,28 +2237,6 @@ Documentation: https://www.outcoldsolutions.com/docs/monitoring-docker/&lt;/p&gt
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Koichi Kuranami</dc:creator>
       <pubDate>Sun, 13 Dec 2026 16:40:21 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/8716/#v0.1.4</guid>
-    </item>
-    <item>
-      <title>CrowdStrike Falcon Detections Technical Add-on - v2.3.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/8100/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;## New Features
-
-* Nine additional Detection Sources are now available: AI Detection and Response, Cloud Data Protection, Cloud Security (Cloud IOA), Enterprise Browser, QuickScan Pro, Recon: Exposed Data, Recon: General Mentions, Recon: Typosquatting, and SaaS Security. The add-on now ships 21 entries in total (All plus 20 products).
-* A new Detection Sources tab under Configuration lets admins add a product once and then select it on any input, instead of typing the product name on each input individually.
-* Changes to the Detection Sources tab take effect immediately, without a Splunk restart.
-* The input's Detection Sources picker reads its list from the Detection Sources tab; typing a product name that is not in the list still works.
-* On a new input, Detection Sources defaults to All.
-* The 21 shipped Detection Source entries can be relabelled but not deleted; entries you add can be relabelled or deleted.
-
-## Improvements
-
-* Upgrading from 2.2.0 keeps existing inputs, settings and checkpoints intact; no manual steps are needed after the upgrade.
-* Inputs that previously used a typed product name that now matches a shipped entry display that entry's label in the picker.
-* The log warning for unrecognized detection source names now directs you to the Detection Sources tab to add the product.
-* The add-on's configuration pages no longer show a build date in the page footer.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This technical add-on is designed to allow CrowdStrike customers to collect and index detections from the CrowdStrike Falcon Platform via the combined alerts v1 API endpoint.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/8aca003e-f597-11f1-8020-8656235fa0b2.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">CrowdStrike, Inc.</dc:creator>
-      <pubDate>Fri, 11 Dec 2026 19:27:32 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8100/#v2.3.0</guid>
     </item>
   </channel>
 </rss>
