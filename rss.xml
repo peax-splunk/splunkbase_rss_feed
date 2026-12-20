@@ -6,7 +6,97 @@
     <description>a list of Newly/updated Splunk apps</description>
     <atom:link href="https://peax-splunk.github.io/splunkbase_rss_feed/rss.xml" rel="self"/>
     <language>en-us</language>
-    <lastBuildDate>Sun, 20 Dec 2026 14:58:55 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 19:06:09 +0000</lastBuildDate>
+    <item>
+      <title>Lynx AI Runtime Add-on (Windows x86_64) - v26.15.1-1 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10516/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Bump bundled Node.js® version&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;The Lynx AI Runtime Add-on contains the Node.js® runtime for Lynx AI Agent for Splunk on search heads. Install it next to the AI agent, and keep it updated for the latest Node.js security fixes.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Lynx AI Runtime Add-on contains a Node.js® runtime for Lynx AI Agent for Splunk.
+It powers the parts of Lynx AI Agent for Splunk that run directly on your search head.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/3e779266-fc93-11f1-9f88-2a550a7f19fd.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Lynx AI</dc:creator>
+      <pubDate>Sun, 20 Dec 2026 16:39:34 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10516/#v26.15.1-1</guid>
+    </item>
+    <item>
+      <title>Lynx AI Runtime Add-on (Linux x86_64) - v26.15.1-1 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10513/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Bump bundled Node.js® version&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;The Lynx AI Runtime Add-on contains the Node.js® runtime for Lynx AI Agent for Splunk on search heads. Install it next to the AI agent, and keep it updated for the latest Node.js security fixes.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Lynx AI Runtime Add-on contains a Node.js® runtime for Lynx AI Agent for Splunk.
+It powers the parts of Lynx AI Agent for Splunk that run directly on your search head.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/bd8e573e-fc92-11f1-9f88-2a550a7f19fd.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Lynx AI</dc:creator>
+      <pubDate>Sun, 20 Dec 2026 16:38:08 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10513/#v26.15.1-1</guid>
+    </item>
+    <item>
+      <title>TA LLM Gateway - v0.3.8 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/9027/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Version 0.3.8
+
+
+
+SECURITY: Removes a setup REST endpoint that let any authenticated user write to inputs.conf. All users should upgrade.
+
+
+
+\- PostgreSQL password now stored encrypted; driver replaced with pure-Python pg8000 (ARM64 compatible, Python 3.9 and 3.x).
+
+\- LiteLLM callback no longer disables TLS certificate verification process-wide.
+
+\- Fixed setup page Save button.
+
+\- Fixed Bifrost duplicate events and incomplete in-flight requests.
+
+\- \_time now uses request time instead of index time.
+
+\- llmgateway_input_prompt now holds the latest user message.
+
+\- Added Bifrost Responses API, tool-call, streaming and call type fields, plus error message, session, client IP and provider type.
+
+\- Non-English prompts searchable; spurious &quot;null&quot; values removed.
+
+\- Added sc_admin write access, README and MIT license.
+
+\- AppInspect: 0 failures across cloud and Victoria checks.
+
+
+
+Upgrade: save the setup page once, replace custom_callbacks.py on the LiteLLM host, and optionally delete the old driver folders and setup_handler.py from bin/.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Normalizes Bifrost and LiteLLM gateway traffic into Splunk with consistent fields (model, provider, tokens, cost, latency, tool calls) and pre-built eventtypes for usage auditing, cost tracking, and OWASP LLM Top 10 / MITRE ATLAS detection.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Organizations routing LLM traffic through gateways like Bifrost and LiteLLM lack unified visibility into that traffic: prompts, provider routing, token spend, tool calls, and failures are scattered across each gateway&amp;#x27;s own logs in inconsistent formats. TA-llmgateway normalizes telemetry from both gateways into two Splunk sourcetypes (llmgateway:bifrost, llmgateway:litellm) with a shared field taxonomy (model, provider, provider type, latency, token usage, cost, tool calls, streaming, retries, errors, session, and client IP) regardless of which gateway or upstream LLM handled the request. Events carry the true request time, and the latest user prompt is captured so injections later in a conversation are visible. Pre-built eventtypes flag errors, high-token-usage requests, off-hours activity, and retries out of the box, letting security and platform teams audit AI request activity, monitor usage and cost, and detect jailbreak or prompt-injection attempts (OWASP LLM Top 10 / MITRE ATLAS) through standard Splunk searches. Credentials are stored encrypted, and the add-on is Splunk Cloud ready and ARM64 compatible.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Rod Soto</dc:creator>
+      <pubDate>Sun, 20 Dec 2026 16:33:22 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/9027/#v0.3.8</guid>
+    </item>
+    <item>
+      <title>MCP TA - v0.1.4 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/8377/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Version 0.1.4 (released 2026-12-20)
+
+Compatibility: Tested on Splunk Enterprise 10.6.2. Vetted for Splunk Cloud via AppInspect (cloud and victoria checks, 0 failures).
+
+Fixes
+
+\- Failed tool calls with large results (over 100 KB) are now correctly flagged as failures. Result size limit raised to 1 MB.
+
+\- Claude Code debug log connection events are now recognized (verified with Claude Code 2.1.226).
+
+\- src, dest and app no longer hold placeholder values. src and dest are empty when the client or server isn't identified, and app defaults to mcp.
+
+\- Fixed README searches for sensitive file access, GitHub push, server health and file monitoring.
+
+\- README capture command now records requests as well as responses.
+
+New
+
+\- Added fields mcp.file_destination and mcp.resource_uri.
+
+\- Added sc_admin write permissions for Splunk Cloud.
+
+\- README now shows version, release date and compatibility at the top.
+
+Breaking change
+
+\- src, dest and app no longer contain unknown_client, unknown_server or tool names. Update any saved searches that filter on those values.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Technology Add-on for Model Context Protocol (MCP) JSON-RPC messages, with field extractions, CIM-aligned tags and security monitoring of AI assistant tool use. Supports MCP revisions 2024-11-05 through 2026-07-28. Tested on Splunk 10 and vetted for Splunk Cloud.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Technology Add-on for Model Context Protocol (MCP) JSON-RPC messages from MCP clients and servers, including Claude Code. Provides field extractions, CIM-aligned tags and a preconfigured sourcetype for monitoring AI assistant tool use: file operations, resource access, GitHub activity, errors and sensitive operations. Supports MCP protocol revisions 2024-11-05 through 2026-07-28. Tested on Splunk Enterprise 10.6.2 and vetted for Splunk Cloud.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Rod Soto</dc:creator>
+      <pubDate>Sun, 20 Dec 2026 15:27:33 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8377/#v0.1.4</guid>
+    </item>
     <item>
       <title>TA-ollama - v0.1.6 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/8024/</link>
@@ -1013,50 +1103,6 @@ Data is collected from Anthropic&amp;#x27;s Compliance API (audit feed, director
       <guid>https://splunkbase.splunk.com/app/10229/#v1.0.1</guid>
     </item>
     <item>
-      <title>Splunk AI Assistant - v2.4.1 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7245/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Splunk AI Assistant 2.4 moves Cloud Connected onboarding to the Splunk Cloud Connect app (2.0+) for customer-managed Splunk Enterprise 10.4+. It uses outbound HTTPS on port 443, with no inbound port or IP allowlist. Existing Cloud Connected customers upgrading to 2.4 must set up a new tenant; chat history and learned Context don’t migrate, and Context can take about two weeks to rebuild. The core assistant is GA in FedRAMP High; Agent Mode and Cloud Connected aren’t available there.&amp;#xA;
-
-[&lt;u&gt;https://help.splunk.com/en/?resourceId\=AIAssistant_User_AboutAIAssistant&lt;/u&gt;](https://help.splunk.com/en/?resourceId=AIAssistant_User_AboutAIAssistant)
-
-&amp;#xA;&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;See what the Splunk AI Assistant can do for you https://youtu.be/ynRBiepXVw4?si=eua38GwP0nwuvk3m&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Splunk AI Assistant is your AI-powered Agentic companion for getting answers from your data in Splunk. Whether you&amp;#x27;re a seasoned expert or just starting out, it helps you discover, analyze, and act on your data through natural conversation — going far beyond writing and explaining SPL. https://youtu.be/ynRBiepXVw4?si=eua38GwP0nwuvk3m
-
-With Agent Mode, the assistant reasons through your requests, takes actions on your behalf, and leverages a growing set of tools and skills from a single chat window. It decomposes complex questions into parallel steps, exposes its reasoning to build trust, and asks clarifying questions when prompts are ambiguous.
-
-What it can do for you:
-
-🚀 SPL Generation, Editing &amp;amp; Optimization: Describe your search in plain English and get accurate SPL — or modify existing queries without rewriting, while making them faster.
-
-📖 SPL Explanation: Understand any search in plain English, with a detailed breakdown of its logic.
-
-🔍 Data Discovery: Don&amp;#x27;t know where your data lives? The assistant scans your environment to find the right sources.
-
-⚡ Search Execution &amp;amp; Analysis: With your permission, it runs searches and summarizes results in chat — so you get answers, not just queries.
-
-📊 Content Discovery: Semantically search across dashboards, saved searches, reports, and lookups — the assistant finds and reuses the best-matching content through natural language.
-
-📚 Knowledge Retrieval: Get answers about Splunk documentation, platform terms, and products.
-
-🎯 ITSI Integration (Read-Only): Bring IT Service Intelligence into the conversation — retrieve service health, KPIs, episodes, and related insights without leaving chat.
-
-🌐 SPL2 &amp;amp; Federated Search (Beta): The assistant now supports SPL2 and Federated Search, including the Machine Data Lake, so you can query data across multiple sources and tiers.
-
-🧰 More Tools in Agent Mode: This release expands Agent Mode with additional tools and skills, so the assistant can handle more of your workflows end to end.
-
-Teach AI (Beta): Admins can provide custom instructions via a markdown file to teach the assistant their org&amp;#x27;s best practices, data catalog, and guardrails — for smarter, more relevant results.
-
-Context Settings: Formerly Personalization, this generates more contextual results using non-personal metadata while honoring role-based access controls. Admins have full visibility into data collected.
-
-Model Runtime Choices: The assistant leverages Azure OpenAI models alongside Splunk-hosted LLMs for the best response quality.
-
-Availability: Splunk Cloud customers in AWS and Azure commercial regions, FedRAMP IL2, and Enterprise customers via Cloud Connected. Agent Mode is available to AWS commercial Splunk Cloud customers with this release.
-
-(c) Splunk 2026. All rights reserved.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/1d42091a-f5a8-11f1-86ed-626b892591ac.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
-      <pubDate>Thu, 17 Dec 2026 15:49:39 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7245/#v2.4.1</guid>
-    </item>
-    <item>
       <title>FULLSTACKS Add-on for FortiEDR - v1.5.2 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/10611/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects endpoint security data from Fortinet FortiEDR via REST API and maps security events to the CIM Malware data model.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The FULLSTACKS Add-on for FortiEDR collects endpoint security data from Fortinet FortiEDR environments through REST API integration. The add-on retrieves multiple data types including security events, inventory information, exceptions, aggregators, cores, repositories, and system summaries. Security events are mapped to the CIM Malware data model, enabling standardized correlation with other security data sources. The add-on provides modular inputs for each FortiEDR data type, allowing administrators to selectively collect the data most relevant to their security monitoring requirements. Checkpoint mechanisms track collection progress for Events and Exceptions inputs, ensuring data consistency across collection intervals.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/b893b802-fa1f-11f1-af81-0a54618d562e.png&quot;&gt;</description>
@@ -1696,26 +1742,6 @@ NOTE: This app runs in python3 without any problems and without any changes requ
       <guid>https://splunkbase.splunk.com/app/10907/#v1.0.0</guid>
     </item>
     <item>
-      <title>CrowdStrike Intel Indicator Technical Add-On - v3.6.1 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/5083/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;## Bug Fixes
-
-* Creating a new input in Splunk Web no longer fails. In 3.6.0, saving a new input returned the error &quot;The following required arguments are missing: sdk_doc_link.&quot; and the input was not created. Existing inputs were not affected and continue to work after the upgrade.
-
-## Improvements
-
-* The add-on's configuration pages no longer show a build date in the page footer.
-
-## Upgrade Notes
-
-* Upgrading from 3.6.0 keeps your existing inputs, accounts and settings.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The technical add-on allows CrowdStrike Intelligence customers to periodically retrieve Intelligence Indicator data from the CrowdStrike Intel Indicator API and ingest that data into their Splunk Environment. This enables organizations to leverage CrowdStrike&amp;#x27;s industry leading intelligence to provide proper security context to the rest of their machine data.
-
-This add-on also is used to support the CrowdStrike Falcon App (https://splunkbase.splunk.com/app/5094/).&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/03dc0bba-f599-11f1-b412-8a3cfadea52e.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">CrowdStrike</dc:creator>
-      <pubDate>Wed, 16 Dec 2026 13:36:26 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/5083/#v3.6.1</guid>
-    </item>
-    <item>
       <title>Input Add On for SentinelOne App For Splunk - v7.1.0 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/5436/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\## Version 7.1.0
@@ -1776,24 +1802,6 @@ This add-on also is used to support the CrowdStrike Falcon App (https://splunkba
       <guid>https://splunkbase.splunk.com/app/5740/#v1.3.25</guid>
     </item>
     <item>
-      <title>CrowdStrike Falcon Spotlight Vulnerability Data - v3.6.1 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/6167/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;## Bug Fixes
-
-* Creating a new input in Splunk Web no longer fails. In 3.6.0, saving a new input returned the error &quot;The following required arguments are missing: sdk_doc_link.&quot; and the input was not created. Existing inputs were not affected and continue to work after the upgrade.
-
-## Improvements
-
-* The add-on's configuration pages no longer show a build date in the page footer.
-
-## Upgrade Notes
-
-* Upgrading from 3.6.0 keeps your existing inputs, accounts and settings.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This add-on enables CrowdStrike customers to retrieve vulnerability data from their Falcon Spotlight module. In addition to the the basic vulnerability data the inputs can be configured to also retrieve additional details about the CVE&amp;#x27;s, remediations and hosts with the observed vulnerability.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/747483ac-f599-11f1-b962-7ab4a9bd56e1.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">CrowdStrike</dc:creator>
-      <pubDate>Wed, 16 Dec 2026 13:26:10 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/6167/#v3.6.1</guid>
-    </item>
-    <item>
       <title>SpyCloud Investigations App for Splunk - v1.1.0 [New App Release]</title>
       <link>https://splunkbase.splunk.com/app/6857/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;SpyCloud Investigations App for Splunk 1.1.0
@@ -1832,24 +1840,6 @@ The SpyCloud Investigations App enables Splunk users to uncover the the true ide
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">CW Walker</dc:creator>
       <pubDate>Wed, 16 Dec 2026 13:15:54 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/6857/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>CrowdStrike Falcon FileVantage Technical Add-On - v3.1.1 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7090/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;### Bug Fixes
-
-* Creating a new input in Splunk Web no longer fails when Optional Filter: Severity is left blank. In 3.1.0, saving such an input returned the error &quot;The following required arguments are missing: severity.&quot; and the input was not created. Severity now defaults to All, so every severity is collected unless you choose one.
-
-### Improvements
-
-* The add-on's configuration pages no longer show a build date in the page footer.
-
-### Upgrade Notes
-
-* Upgrading from 3.1.0 keeps your existing inputs, accounts and settings.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This technical add-on allows CrowdStrike customers to retrieve Falcon FileVantage events from the public API. Falcon FileVantage is CrowdStrike’s file integrity monitoring solution. It offers central visibility and deep-level contextual data around changes made to relevant files and systems across your organization. Security Operations teams can use defined or custom-made policies and groups to reduce alert fatigue – while keeping an eye on all movements regarding relevant files and registries through broad and detailed dashboards.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/7f44cd88-f598-11f1-9a7b-7eca3037a477.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">CrowdStrike</dc:creator>
-      <pubDate>Wed, 16 Dec 2026 13:11:53 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7090/#v3.1.1</guid>
     </item>
     <item>
       <title>Infigo SIEM - v4.8.0 [Version Update]</title>
