@@ -6,7 +6,176 @@
     <description>a list of Newly/updated Splunk apps</description>
     <atom:link href="https://peax-splunk.github.io/splunkbase_rss_feed/rss.xml" rel="self"/>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 08:13:58 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 16:20:51 +0000</lastBuildDate>
+    <item>
+      <title>Varonis SaaS - v1.0.19 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7449/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;**Security**
+
+* The add-on now verifies the Varonis server's SSL/TLS certificate by default: the certificate chain, expiry date and hostname are all checked. Earlier versions skipped this check, which caused &quot;Unverified HTTPS request is being made to host&quot; warnings in [splunkd.log](vscode-file://vscode-app/c:/Users/vdobrotskyi/AppData/Local/Programs/Microsoft%20VS%20Code/7e7950df89/resources/app/out/vs/code/electron-browser/workbench/workbench.html).
+
+**New**
+
+* A **Verify SSL Certificate** option on the app's Configuration page, on by default. **Test Connection** uses the current setting.
+* A clear error message when certificate verification fails, both on the Configuration page and in the modular input log.
+
+**Fixes**
+
+* Removed a Python `SyntaxWarning` that appeared on newer Splunk Python versions.
+
+**Upgrade notes**
+
+* Verification is turned on automatically after the upgrade. No action is needed if Splunk connects to Varonis directly.
+* If your network uses TLS inspection (an SSL-decrypting proxy or firewall), add the inspection CA certificate (PEM) to one of these:
+  * **Linux:** `$SPLUNK_HOME/openssl/cert.pem`, then restart Splunk.
+  * **Windows:** the Local Computer &quot;Trusted Root Certification Authorities&quot; store.
+* If that isn't possible, clear **Verify SSL Certificate** on the Configuration page. This is not recommended.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Access Varonis&amp;#x27; enriched, data-centric alerts directly within Splunk for faster triage, investigation, and remediation — without opening another interface. When integrated with Splunk, Varonis’ unique insights are contextualized alongside other security events, providing a unified picture of data risk that will help you catch and respond to threats. Bi-directional communication features also enable Varonis alerts to be viewed and closed from within Splunk, accelerating incident resolution and reducing manual effort.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/a66e46da-fe1e-11f1-b7ab-5e2ac0f5235b.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">App Varonis</dc:creator>
+      <pubDate>Tue, 22 Dec 2026 15:48:24 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7449/#v1.0.19</guid>
+    </item>
+    <item>
+      <title>IPInfo App for Splunk - v9.9.1 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/4070/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- Fixed MMDB downloads in search head clusters reaching only one search head when the scheduled search runs as an account without edit_tokens_all, such as Splunk Cloud's sc_admin.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Enrich Splunk events with IPinfo&amp;#x27;s IP geolocation, ASN, privacy, residential proxy, and threat intelligence data via REST API or local MMDB lookups.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The IPinfo Splunk app brings IPinfo&amp;#x27;s API and IP database (MMDB) products into Splunk. It adds the ipinfo command, which looks up IP information for any IP address in your data.
+The app enriches Splunk events with geolocation, ASN, privacy, company, abuse, domains, carrier, and residential proxy data. It supports REST API and local MMDB lookups, with automated and manual database updates.
+
+SUPPORTED VERSIONS
+Supports Splunk Enterprise 9.x and 10.x and Splunk Cloud, on Windows, Linux, and Mac. Standalone, distributed, and search head cluster deployments are all supported.
+
+DATA PRODUCTS
+The app supports all IPinfo data types:
+
+- IP to Location
+- IP to Location Extended
+- IP to Privacy Detection
+- IP to Privacy Detection Extended
+- ASN
+- IP to Company
+- IP to Carrier
+- Hosted Domains
+- Abuse Contact
+- IP to Country ASN (free)
+- IP to Residential Proxy (7-day and 30-day lookback)
+
+It also supports IPinfo data products that will include different data types together (more info on ipinfo.io/pricing):
+
+- IPinfo Lite: Free, unlimited country-level geolocation and ASN data. Full accuracy, commercial license included, production-ready.
+
+- IPinfo Core: Adds city and region geolocation, lat/lon, timezone, postal, and boolean flags for anonymous, mobile, satellite and hosting IPs.
+
+- IPinfo Plus: Adds Privacy Extended: VPN, proxy, Tor, relay, hosting and mobile carrier identification with service name when applicable, geolocation radius, and ASN/geo last-changed timestamps.
+
+- IPinfo Max: Adds residential proxy detection with provider name, last seen, and percentage of days seen. Also includes last-seen dates for other anonymizer services. API only.
+
+USAGE
+After setup, analysts can run single IP lookups from the IPinfo tab or use full SPL syntax to enrich IPs in logs and dashboards. With local MMDB files, lookups are fast and have no request limits.
+The ipinfo command supports parameters for privacy, ASN, company, abuse, domains, carrier, country ASN, residential proxy, and a combined alltypes flag.
+
+GETTING STARTED
+Sign up at ipinfo.io and retrieve your access token from the dashboard. Start for free with IPinfo Lite: unlimited country-level geolocation and ASN data, full accuracy, and a commercial license so you can run it in production. Upgrade to Core, Plus, or Max as your use case grows.
+
+USE CASES
+- Account takeover and fraud detection
+- SOC alert enrichment and triage
+- Threat investigation and incident response
+- Detection rule engineering
+- Geo-fencing and compliance
+
+RESOURCES
+- Documentation: https://ipinfo.io/developers/splunk
+- Sign up: https://ipinfo.io/signup
+- Pricing: https://ipinfo.io/pricing
+- Enterprise plans: https://ipinfo.io/enterprise
+
+KEYWORDS
+IP geolocation, IP enrichment, proxy detection, VPN detection, residential proxy, fraud detection, SIEM enrichment, ASN lookup, account takeover, anonymizer detection&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/7e5531ea-fe0f-11f1-802f-0261b9e810af.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">IPinfo Support</dc:creator>
+      <pubDate>Tue, 22 Dec 2026 13:58:33 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/4070/#v9.9.1</guid>
+    </item>
+    <item>
+      <title>Log10x App - v1.4.6 [New App Release]</title>
+      <link>https://splunkbase.splunk.com/app/9866/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;- Through `tx`, a compact event keeps the indexed fields its sender attached, such as the `fields` of an HTTP Event Collector event (`k8s_pod_id`, for example), whether or not its text holds them. A field that is also in the text has one value.
+- Field Replay rebuilds itself on its first scheduled run after an app upgrade, with nothing to run by hand.
+- `| tx` and `| tenxsearch` return every field of every event in a search over mixed events, and keep the spaces at the start of an event's text.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Log10x compacts events before they reach Splunk and this app expands them at search time, so license usage drops with nothing filtered or sampled.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Log10x compacts events before they reach Splunk, and this app expands them at search time, so license usage drops with nothing filtered or sampled.
+
+Measured with Splunk&amp;#x27;s license_usage.log, against the same events indexed unchanged: 81% fewer bytes for Windows Security in classic format and 57% fewer for FortiGate traffic (Boss of the SOC v1), and 64% fewer for application logs (OpenTelemetry demo).
+
+Searching: CIM data models read Windows Security and FortiGate events without a macro. Searches that read the event text add one macro, tx, and run on the rebuilt lines; they take longer than on raw events.
+
+Installing: the Log10x Receiver runs next to the log forwarder and is free on up to 10 nodes. This app goes on the search heads and the indexers or heavy forwarders, and is open source under the MIT License.
+
+Method, search timings and limits are under Details.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/3dd255f8-fe0f-11f1-9f88-2a550a7f19fd.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Tal Weiss</dc:creator>
+      <pubDate>Tue, 22 Dec 2026 13:58:20 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/9866/#v1.4.6</guid>
+    </item>
+    <item>
+      <title>Threat Hunting Essentials - v1.3.212 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7633/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits, etc.
+
+It is a must-have app, which hunts for presence of advanced persistent threats (APTs), threat actors, state-sponsored attackers, malware, and exploits in your organization&amp;#x27;s assets. All detected malware, exploits, and threat actors are mapped to the MITRE ATT&amp;amp;CK framework, providing deep insight into potential risks.
+
+Threat Hunting Essentials detects a wide range of malware tools used by threat actors, including:
+
+1. Backdoor.
+2. Worms.
+3. Ransomware.
+4. Bots.
+5. Trojan horses.
+6. Keyloggers.
+7. Rootkits.
+8. Spyware.
+9. Fileless malware.
+10. Cryptojacking.
+11. Wiper malware.
+12. Adware.
+14. Viruses
+15. P2P-Worm
+16. Internet Worms
+17. Net-worm
+18. Clickjacking
+19. Cryptominer
+20. Fileless malware
+
+You can easily configure the scan interval in the app’s settings. The real-time scan feature continuously monitors for threats in near real-time, as allowed by Splunk.
+
+Information Use: Your email address is used to improve detection logic based on your feedback. Additionally, we may notify you about app upgrades, updates, or changes to features, user agreements, or the privacy policy.
+
+For Premium Version - Contact sales https://www.avertpoint.com/contactus.html&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/09614c0c-fdfb-11f1-9f88-2a550a7f19fd.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Cyber Essentials Avertpoint</dc:creator>
+      <pubDate>Tue, 22 Dec 2026 11:53:16 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7633/#v1.3.212</guid>
+    </item>
+    <item>
+      <title>Splunk Add-on for Box - v5.0.2 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/2679/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Remediated certifi library vulnerability.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;*** Important: Read upgrade instructions and test your update before deploying to production ***
+Version 2.0.0 of the Splunk Add-on for Box introduces breaking changes. To avoid data loss or data duplication, follow the documented upgrade instructions. If your are upgrading from an earlier version, a best practice is to test your update in a non-production environment before deploying to production.
+
+The Splunk Add-on for Box allows a Splunk software administrator to collect data from Box and monitor Box events in near real time. The add-on can collect the following data via the Box REST APIs:
+* Enterprise events
+* Metadata about files and folders
+* User and user group data
+* Collaboration data for folders
+* Tasks data for files&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/2f67d356-fdfd-11f1-802f-0261b9e810af.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
+      <pubDate>Tue, 22 Dec 2026 11:51:50 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/2679/#v5.0.2</guid>
+    </item>
+    <item>
+      <title>Splunk Add-on for Microsoft Cloud Services - v6.3.5 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/3110/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Splunk Add-on for Microsoft Cloud Services allows a Splunk software administrator to pull activity logs, service status, operational messages, Azure audit, Azure resource data and Azure Storage Table and Blob data from a variety of Microsoft cloud services using Event Hubs,  Azure Service Management APIs and Azure Storage API.
+
+This add-on provides the inputs and CIM-compatible knowledge to use with other Splunk apps, such as Splunk Enterprise Security and the Splunk App for PCI Compliance and Splunk IT Service Intelligence.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/35196382-fab0-11f1-9f88-2a550a7f19fd.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
+      <pubDate>Tue, 22 Dec 2026 10:45:40 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/3110/#v6.3.5</guid>
+    </item>
     <item>
       <title>Honeywell for Splunk ES and OT - v2.6.0 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/7265/</link>
@@ -168,22 +337,6 @@ It is the parsing layer for the UniFi Security app (dashboard and detections) an
       <guid>https://splunkbase.splunk.com/app/10216/#v0.2.5</guid>
     </item>
     <item>
-      <title>Log10x App - v1.4.5 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/9866/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;- Indexers and heavy forwarders that install the `_indexers` package index every labelled compact event. The sourcetypes whose labelled events take indexed fields are listed in the rule `tenxi-contract`; a site changes the list in `local/transforms.conf`, as the README section &quot;Indexed Fields by Sourcetype&quot; shows.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Log10x compacts events before they reach Splunk and this app expands them at search time, so license usage drops with nothing filtered or sampled.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Log10x compacts events before they reach Splunk, and this app expands them at search time, so license usage drops with nothing filtered or sampled.
-
-Measured with Splunk&amp;#x27;s license_usage.log, against the same events indexed unchanged: 81% fewer bytes for Windows Security in classic format and 57% fewer for FortiGate traffic (Boss of the SOC v1), and 64% fewer for application logs (OpenTelemetry demo).
-
-Searching: CIM data models read Windows Security and FortiGate events without a macro. Searches that read the event text add one macro, tx, and run on the rebuilt lines; they take longer than on raw events.
-
-Installing: the Log10x Receiver runs next to the log forwarder and is free on up to 10 nodes. This app goes on the search heads and the indexers or heavy forwarders, and is open source under the MIT License.
-
-Method, search timings and limits are under Details.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/0db219e6-fd7c-11f1-b524-169470af0463.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Tal Weiss</dc:creator>
-      <pubDate>Mon, 21 Dec 2026 20:24:11 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/9866/#v1.4.5</guid>
-    </item>
-    <item>
       <title>Splunk Upgrade Hub - v1.2612.0 [New App Release]</title>
       <link>https://splunkbase.splunk.com/app/10220/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Plan your Splunk Enterprise upgrade faster with security-based version recommendations, compatibility checks, and a clear upgrade plan.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Splunk Upgrade Hub helps administrators spend less time researching and planning Splunk Enterprise upgrades. It brings together version recommendations, security advisories, release guidance, and compatibility checks so you can understand where to upgrade, what changes affect you, and what actions to take.
@@ -321,44 +474,6 @@ We offer trial (on-prem) and demo (Splunk Cloud) licenses for everybody who want
       <guid>https://splunkbase.splunk.com/app/7147/#v4.8.2</guid>
     </item>
     <item>
-      <title>Threat Hunting Essentials - v1.3.211 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7633/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits, etc.
-
-It is a must-have app, which hunts for presence of advanced persistent threats (APTs), threat actors, state-sponsored attackers, malware, and exploits in your organization&amp;#x27;s assets. All detected malware, exploits, and threat actors are mapped to the MITRE ATT&amp;amp;CK framework, providing deep insight into potential risks.
-
-Threat Hunting Essentials detects a wide range of malware tools used by threat actors, including:
-
-1. Backdoor.
-2. Worms.
-3. Ransomware.
-4. Bots.
-5. Trojan horses.
-6. Keyloggers.
-7. Rootkits.
-8. Spyware.
-9. Fileless malware.
-10. Cryptojacking.
-11. Wiper malware.
-12. Adware.
-14. Viruses
-15. P2P-Worm
-16. Internet Worms
-17. Net-worm
-18. Clickjacking
-19. Cryptominer
-20. Fileless malware
-
-You can easily configure the scan interval in the app’s settings. The real-time scan feature continuously monitors for threats in near real-time, as allowed by Splunk.
-
-Information Use: Your email address is used to improve detection logic based on your feedback. Additionally, we may notify you about app upgrades, updates, or changes to features, user agreements, or the privacy policy.
-
-For Premium Version - Contact sales https://www.avertpoint.com/contactus.html&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/dea30b5a-fd31-11f1-b960-9e737c3e0e1d.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Cyber Essentials Avertpoint</dc:creator>
-      <pubDate>Mon, 21 Dec 2026 13:34:34 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7633/#v1.3.211</guid>
-    </item>
-    <item>
       <title>Workbench App for SAP Solutions - v4.4.0 [New App Release]</title>
       <link>https://splunkbase.splunk.com/app/10913/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;First release on Splunkbase. The app needs SAP data from PowerConnect for SAP Solutions.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Operations workbench for SAP landscapes in Splunk. Uses SAP data from PowerConnect for SAP Solutions to show integration topology (iDoc, RFC, queues, web services, Cloud Integration), business-process flows such as Order-to-Cash with stuck documents, findings with root-cause reports, compliance views, health checks and migration comparisons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Workbench App for SAP Solutions turns the SAP data you already have in Splunk into one operations workbench for your SAP landscape. SAP Basis, integration and business-process teams can see how SAP systems connect, where business documents get stuck and which problems need attention, without writing their own searches.
@@ -443,36 +558,6 @@ Start NOW - follow the step by step instruction to install the app and get it ru
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Pavel Prostin</dc:creator>
       <pubDate>Mon, 21 Dec 2026 11:07:22 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/1654/#v6.0.2</guid>
-    </item>
-    <item>
-      <title>Splunk Add-on for Microsoft Security - v5.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/6207/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Splunk Add-on for Microsoft Security collects incidents and alerts from Microsoft 365 Defender OR alerts from Microsoft Defender for Endpoint.
-
-Customers currently utilizing Microsoft 365 Defender Add-on for Splunk are strongly recommended to migrate to this new Splunk supported add-on after reading the migration section of the documentation. https://docs.splunk.com/Documentation/AddOns/released/MSSecurity/Migrate
-
-Customers migrating from Microsoft 365 Defender Add-on for Splunk who would like to continue using the dashboards it includes should install Microsoft 365 App for Splunk, as the functionality has been moved there.
-https://splunkbase.splunk.com/app/3786/
-
-Microsoft 365 Defender Incidents
-* Incident (impossible travel, activity from Tor IP, suspicious inbox forwarding, successful logon using potentially stolen credentials, etc.)
-* Assignee
-* Classification
-* Severity
-* Status
-* Alerts associated with the Incident
-
-Microsoft Defender for Endpoint Alerts
-* Categories (Malware, Initial Access, Execution, etc.)
-* Detection source
-* Evidence
-* Computer name
-* Related user
-* Severity
-* Status&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/d681e1aa-f929-11f1-bdb4-42ff84aebb45.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
-      <pubDate>Mon, 21 Dec 2026 10:46:38 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/6207/#v5.1.0</guid>
     </item>
     <item>
       <title>Splunk Add-on for Palo Alto Networks - v4.0.2 [Version Update]</title>
@@ -1199,16 +1284,6 @@ You can use the Animated Chart Viz to provide information in a dashboard panel o
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Daniel Spavin</dc:creator>
       <pubDate>Fri, 18 Dec 2026 07:43:28 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/5465/#v2.0.0</guid>
-    </item>
-    <item>
-      <title>Splunk Add-on for Microsoft Cloud Services - v6.3.5 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/3110/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Splunk Add-on for Microsoft Cloud Services allows a Splunk software administrator to pull activity logs, service status, operational messages, Azure audit, Azure resource data and Azure Storage Table and Blob data from a variety of Microsoft cloud services using Event Hubs,  Azure Service Management APIs and Azure Storage API.
-
-This add-on provides the inputs and CIM-compatible knowledge to use with other Splunk apps, such as Splunk Enterprise Security and the Splunk App for PCI Compliance and Splunk IT Service Intelligence.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/35196382-fab0-11f1-9f88-2a550a7f19fd.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
-      <pubDate>Fri, 18 Dec 2026 07:12:16 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/3110/#v6.3.5</guid>
     </item>
     <item>
       <title>Jira Service Management for Splunk ITSI - v1.0.1 [Version Update]</title>
@@ -2103,58 +2178,6 @@ Atlas combines Presidio&amp;#x27;s deep Splunk expertise with purpose-built soft
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Adam Liquorish</dc:creator>
       <pubDate>Wed, 16 Dec 2026 08:27:01 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/8846/#v2.14.0</guid>
-    </item>
-    <item>
-      <title>TeamViewer AddOn - v1.1.1 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/7845/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Version 1.1.1
-
-
-
-New
-
-\- Inputs are now fully configurable in the UI: API endpoint, HTTP method (GET or POST), a JSON request template with {start} and {end} time placeholders, the response field that holds events, initial lookback, maximum window size, and optional paging fields.
-
-\- The API base URL, default API token and request timeout are set under Configuration &gt; Add-on Settings. Each input can use its own token instead.
-
-\- Each input saves a checkpoint and resumes where its last successful run ended, so runs no longer leave gaps or create duplicates. Long gaps are collected in several smaller requests, and a failed request is retried on the next run.
-
-\- Events go to the index chosen on each input.
-
-
-
-Security
-
-\- API tokens are stored encrypted by Splunk and are no longer written to the add-on's log files.
-
-\- Removed unused configuration files.
-
-
-
-Platform
-
-\- Rebuilt on Splunk's UCC framework with updated libraries, including Splunk SDK for Python 2.1.1.
-
-\- Supports Python 3.9 and 3.13. Requires Splunk Enterprise 9.3 or later, or Splunk Cloud Platform.
-
-
-
-Upgrade notes
-
-\- The example input that shipped with 1.0.0 (teamviewer_eventlogs) is no longer included. If you used it, create a new input under Inputs after upgrading.
-
-\- The unused Account tab has been removed.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This AddOn ingests logs from a Teamviewer (Tensor license) to grab logs via python API using a provided access token from your TeamViewer account of choice.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Brandon Stanfill</dc:creator>
-      <pubDate>Mon, 14 Dec 2026 17:36:23 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7845/#v1.1.1</guid>
-    </item>
-    <item>
-      <title>UniFi App for Splunk - v1.4.2 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/9856/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Enriches UniFi device syslog MAC addresses with friendly names, IPs, and hardware vendors by correlating TA_unifi_ng telemetry with SC4S syslog, providing dashboards for topology, WiFi experience, and network operations.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The UniFi App for Splunk correlates and enriches UniFi network device syslog data with telemetry and asset information collected by the TA_unifi_ng add-on. UniFi devices emit syslog messages containing only MAC addresses, making troubleshooting difficult. This app bridges the gap by performing search-time enrichment that translates device and client MAC addresses into friendly names, IP addresses, device models, and hardware vendor information. The app ingests syslog data via Splunk Connect for Syslog (SC4S) with sourcetypes ubnt, ubnt:wireless, and ubnt:dns, then cross-references this data against UniFi Integration API telemetry to build dynamic lookups. Seven dashboards provide topology visualization, network overview metrics, device and client drilldowns, WiFi experience analysis including roaming events, and auditing capabilities. Two scheduled saved searches rebuild device and client lookups every 15 minutes, ensuring enrichment data remains current as the network changes. The app is designed for network operations teams managing UniFi controllers and requires both API telemetry collection via TA_unifi_ng and syslog forwarding from UniFi devices to SC4S.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/82c10938-f7d5-11f1-9e4d-d6e894dc3254.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Hans-Henning Gehrts</dc:creator>
-      <pubDate>Mon, 14 Dec 2026 15:50:23 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/9856/#v1.4.2</guid>
     </item>
   </channel>
 </rss>
