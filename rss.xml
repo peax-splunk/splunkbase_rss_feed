@@ -6,7 +6,150 @@
     <description>a list of Newly/updated Splunk apps</description>
     <atom:link href="https://peax-splunk.github.io/splunkbase_rss_feed/rss.xml" rel="self"/>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 16:20:51 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 21:45:15 +0000</lastBuildDate>
+    <item>
+      <title>Alert Email Delivery Tracker for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10775/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Track every alert and report e-mail: sent, SMTP failure, bounce, delivery rate per alert and recipient, and alerts that fired without any e-mail sent.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;When an alert e-mail does not arrive, nobody knows whether the alert fired, whether Splunk tried to send it or whether it bounced. This app follows each e-mail from the scheduler (alert fired, e-mail action requested) to the mail log (sent, SMTP error) and, when your mailbox or message trace data is in Splunk, to bounces. It shows the delivery rate per alert and recipient and lists alerts that fired without any e-mail.
+
+Pages:
+- Overview: flow map alerts → outcome → recipients
+- Per alert: delivery chain of one alert
+- Bounces: undeliverable messages
+
+Works right after installation, with nothing to configure. Dashboard Studio pages in dark theme with a 3D flow map; every alert ships disabled, with Email, Microsoft Teams and ServiceNow event or incident actions.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/060aa332-fe50-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Tue, 22 Dec 2026 21:44:43 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10775/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Cluster Ops Guard for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10797/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Fixed: searches that filtered after a macro ending in a calculation were invalid and returned an error.
+* New: tab bar with icons on every page.
+* New: 3D flow map with stacked layers, icons, animated flows and incident badges (replaces the rotating graph).
+* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Rebalance progress with an estimated time left, failing indexers and corrupt buckets, a check before bundle pushes and restart loop detection.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Watches indexer cluster operations from the cluster manager: data rebalance progress and its estimated end, peers that are down or flapping, corrupt or excess buckets, bundle pushes started while peers are down, and instances caught in a restart loop.
+
+Pages:
+- Overview: peers, rebalance ETA, buckets, loops
+- Guide: how to use
+
+Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
+
+Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/60b8e926-fe4e-11f1-9f88-2a550a7f19fd.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Tue, 22 Dec 2026 21:29:06 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10797/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Whiteleaf AI Security Detections - v2.2.1 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/8070/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\## WhiteLeaf AI 2.2.1
+
+
+
+\### Highlights
+
+\- New \*\*Health\*\* page and hourly health check that raises a triggered alert for skipped searches, command errors, AI scoring fallbacks and missing setup
+
+\- New \`| wldiag\` command: a one-step support check that never shows a token or key
+
+\- Three new roles: \`whiteleaf_admin\`, \`whiteleaf_analyst\` and \`whiteleaf_agent\`
+
+\- New app icon
+
+
+
+\### Detections
+
+\- Fixed 26 detections that could never return results
+
+\- Every detection now has a risk message, and many now name threat objects such as processes, files, hashes, domains and IP addresses
+
+\- New entity history, so Premium AI scoring weighs each alert against the user's or host's recent activity and priority
+
+\- Detections run without data model acceleration by default
+
+\- Cloud data searches allow more time for late-arriving events
+
+\- Searches that re-read the same events no longer add the same risk repeatedly
+
+
+
+\### Security and reliability
+
+\- If the AI scoring server is unavailable or not licensed, detections fall back to static scores instead of going silent
+
+\- Passwords, keys and tokens in common formats are redacted before anything is sent for AI scoring
+
+\- Power users can no longer change the app
+
+\- Custom commands updated to Splunk's version 2 search command protocol
+
+\- Your own allowlist entries are now stored in the KV store, so upgrades no longer overwrite them
+
+
+
+\### Premium
+
+\- AI scoring uses Amazon Bedrock or a local model. The Together.ai and OpenAI options have been removed
+
+\- AI scores are now repeatable for the same event
+
+\- Agent changes are recorded in an audit trail and can be undone with \`| wlrevert\`
+
+
+
+\### Upgrading
+
+\- Before upgrading, export any rows you added to the \`\*\_local\` allowlists, then add them again afterwards
+
+\- If you copied the \`whiteleaf_aws\` or \`whiteleaf_azure\` macros to \`local/\`, add the new sourcetypes from the default versions
+
+\- Give analysts the \`whiteleaf_analyst\` role and app administrators \`whiteleaf_admin\`
+
+\- Premium users: save your scoring server token again on the Configuration page&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Whiteleaf AI gives Splunk Enterprise Security a library of security detections with fixed, built-in risk scores, ready to turn on. It runs as a standard Splunk app with no external services. Whiteleaf AI Premium adds AI agents for self-writing detections, adaptive risk intelligence and autonomous detection tuning.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;AI-ready detection library for Splunk Enterprise Security, with built-in risk scores and an upgrade path to AI agents.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/0abb6ce0-fe4b-11f1-802f-0261b9e810af.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Nathaniel Stearns</dc:creator>
+      <pubDate>Tue, 22 Dec 2026 21:14:21 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8070/#v2.2.1</guid>
+    </item>
+    <item>
+      <title>Cyera TA - v4.1.49 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7330/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Fixed
+
+fix: events and authentication audit records that reach the Cyera Events API after their event date are no longer skipped. /v1/events selects records by event date, so a record stored after the add-on had collected that period was never indexed. Each incremental Events collection (Collect Events on the Cyera Collector input, and the Cyera Events input) now re-reads the hours before its checkpoint set by the new Add-on Settings option Events Overlap (hours) (events_overlap_hours, default 24, 0 turns it off, maximum 168) and skips records whose uid the same input already indexed, so the overlap does not index them twice. Applies to cyera:events and cyera:audit. After an upgrade, or after the overlap is turned on, the overlap starts at zero and grows to the full value, so records indexed before the upgrade are not written again. A first run or a Days to Look Back change collects its whole window as before. Records that arrive later than the overlap still need a Days to Look Back change (CY-177229)
+
+Changed
+
+docs: Help Center troubleshooting row for a setting or input field missing after an upgrade (the browser's cached copy of the page; fixed with Splunk Web's /\_bump and a reload).&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This add-on allows Splunk admins to see audit trail and event data for the Cyera application. It also allows them to see when issues discovered by Cyera&amp;#x27;s classification and DSPM capabilities are added or updated in the platform. If users wish to see datastore and classification information in Splunk, that is also available. OCSF data models for use with CIM are available. In the latest release, all events in the platform are available, and the current Cyera API endpoints are used.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/7c63a82c-fe40-11f1-9f88-2a550a7f19fd.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Daniel Hampton</dc:creator>
+      <pubDate>Tue, 22 Dec 2026 20:26:58 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7330/#v4.1.49</guid>
+    </item>
+    <item>
+      <title>Omnissa Workspace ONE UEM (AirWatch) Device Location (GPS) Add-on - v1.0.3 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10147/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;- A page the console answers with HTTP 200 but a body that is empty or not readable JSON, or that ends before its announced length, is retried like an HTTP 5xx (5, 15, 45 s) instead of failing the run at once.
+- A page that is still empty after the last try fails the run, and the next run asks for the same window. 1.0.2 took an empty HTTP 200 as &quot;nothing&quot;, which could drop devices or a window's samples while the run counted as good.
+- A raw control character inside a value (such as a tab in a device name) is read as it is instead of failing the run.
+- Error messages no longer contain the data page's content: they say where the JSON broke and how many bytes arrived.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Device GPS locations from Workspace ONE UEM (AirWatch), with each device&amp;#x27;s user and the nearest city, as JSON events in Splunk (sourcetype airwatch:gps) and optionally as CEF files. OAuth clients, inputs and status are managed in Splunk Web. Independent project, not affiliated with the product&amp;#x27;s vendor.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Collects device GPS locations from Workspace ONE UEM (AirWatch) over its REST API and indexes them as JSON events, sourcetype airwatch:gps. Each sample gets the device&amp;#x27;s serial number, friendly name, user name and e-mail address, and the nearest city, county, state and country from a bundled GeoNames city list (offline, no lookups to outside services).
+
+- One input per console, several consoles per heavy forwarder
+- Inputs page in Splunk Web: add OAuth clients (client secrets stored encrypted in Splunk&amp;#x27;s credential store) and inputs; test, enable, disable, and run now (for schedules in seconds)
+- Status dashboard: last run per input, devices and samples per run, errors, indexed samples per hour
+- Optional CEF output: one CEF file per run, for a syslog agent to forward to another SIEM
+- Each run picks up where the last good run ended, with an overlap; each sample is written once
+- Read-only towards the console: an OAuth token, the device list and the GPS search
+- Python standard library only, no third-party packages
+
+These events hold the positions of named people. Limit who can search the index.
+
+Independent project, not affiliated with or endorsed by the product&amp;#x27;s vendor. AirWatch and Workspace ONE are trademarks of their owners. City data: GeoNames, CC BY 4.0.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/1f4553d4-fe27-11f1-9f88-2a550a7f19fd.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Nikhil Chawla</dc:creator>
+      <pubDate>Tue, 22 Dec 2026 16:46:34 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10147/#v1.0.3</guid>
+    </item>
     <item>
       <title>Varonis SaaS - v1.0.19 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/7449/</link>
@@ -250,32 +393,6 @@ Release Date: 21 Dec 2026
       <guid>https://splunkbase.splunk.com/app/5094/#v3.0.1</guid>
     </item>
     <item>
-      <title>Whiteleaf AI Security Detections - v2.2.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/8070/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Version 2.2.0
-
-
-
-Fixes
-
-\- The app now works correctly in its Splunkbase install folder (app_ai_security_detections_whiteleaf). In 2.1.0, settings on the Configuration page could not be saved, some dashboard panels showed no data, dashboard links went to the wrong place, and the license and vulnerability commands could not read their settings. All of these now work.
-
-
-
-Changes
-
-\- Adds a scripted input used only by WhiteLeaf Premium. It is disabled by default, and nothing changes unless you turn it on.
-
-
-
-Upgrade
-
-\- Install over 2.1.0. Your existing settings and detections are kept. After upgrading, open the Configuration page and save your settings again.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Whiteleaf AI gives Splunk Enterprise Security a library of security detections with fixed, built-in risk scores, ready to turn on. It runs as a standard Splunk app with no external services. Whiteleaf AI Premium adds AI agents for self-writing detections, adaptive risk intelligence and autonomous detection tuning.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;AI-ready detection library for Splunk Enterprise Security, with built-in risk scores and an upgrade path to AI agents.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/e50959e2-95a7-11f0-a9fa-dec64c06f45f.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Nathaniel Stearns</dc:creator>
-      <pubDate>Mon, 21 Dec 2026 23:51:59 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8070/#v2.2.0</guid>
-    </item>
-    <item>
       <title>GitLab Control for Splunk - v1.3.2 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/10551/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;GitLab Control for Splunk 1.3.2
@@ -474,27 +591,6 @@ We offer trial (on-prem) and demo (Splunk Cloud) licenses for everybody who want
       <guid>https://splunkbase.splunk.com/app/7147/#v4.8.2</guid>
     </item>
     <item>
-      <title>Workbench App for SAP Solutions - v4.4.0 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/10913/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;First release on Splunkbase. The app needs SAP data from PowerConnect for SAP Solutions.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Operations workbench for SAP landscapes in Splunk. Uses SAP data from PowerConnect for SAP Solutions to show integration topology (iDoc, RFC, queues, web services, Cloud Integration), business-process flows such as Order-to-Cash with stuck documents, findings with root-cause reports, compliance views, health checks and migration comparisons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Workbench App for SAP Solutions turns the SAP data you already have in Splunk into one operations workbench for your SAP landscape. SAP Basis, integration and business-process teams can see how SAP systems connect, where business documents get stuck and which problems need attention, without writing their own searches.
-
-The app does not collect data. It reads the data that PowerConnect for SAP Solutions sends to Splunk (sourcetypes sap:abap, sap:java and sap:cloud). It suggests likely causes for problems but never changes anything in SAP.
-
-What you get:
-
-- Integration: a map of SAP systems and their partners over iDoc, RFC, qRFC/tRFC/bgRFC queues, web services, OData and SAP Cloud Integration (CPI).
-- Executive: business processes such as Order-to-Cash and Procure-to-Pay as step flows, with volumes, stuck documents, a forecast and drill-downs to single documents.
-- BP Config: finds the iDoc message types and transactions in your data, so you can define your own business processes, including custom Z transactions.
-- SAP Domain and Events: findings from scheduled detection rules, with the evidence behind them and root-cause reports.
-- Compliance and Security: use cases mapped to ISO/IEC 27001, SOX ITGC and GDPR controls, with evidence packs, identity risk and segregation-of-duties checks.
-- Health Checks, Migration and Dashboards: health checks, before-and-after snapshots for SAP migrations, and dashboards you build yourself.
-
-The app runs on the search head. Scheduled searches build the system inventory, the integration topology and the process inventory. Features that can send data outside Splunk (the AI Assistant, the Splunk Observability Cloud export and remote MCP servers) stay off until someone sets them up.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/c2c90c70-f941-11f1-9962-7649999f95ce.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Patryk DROŚ</dc:creator>
-      <pubDate>Mon, 21 Dec 2026 12:48:13 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10913/#v4.4.0</guid>
-    </item>
-    <item>
       <title>Insights Suite for Splunk (IS4S) - v1.4.9 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/7186/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;### Insights Suite for Splunk (IS4S) 1.4.9 (December 15, 2026)
@@ -558,44 +654,6 @@ Start NOW - follow the step by step instruction to install the app and get it ru
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Pavel Prostin</dc:creator>
       <pubDate>Mon, 21 Dec 2026 11:07:22 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/1654/#v6.0.2</guid>
-    </item>
-    <item>
-      <title>Splunk Add-on for Palo Alto Networks - v4.0.2 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7523/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Adapts historical Cortex XDR alert queries to timeouts and empty ranges. Saves backfill progress across polls and revisits previously empty ranges to recover delayed alerts.
-* Recovers late alerts and audit records, limits the runtime of alert and incident polling, and reuses HTTP workers. Resumes interrupted endpoint sweeps and waits four hours after a completed sweep by default. Set Endpoint Sweep Interval to `0` to start a new sweep on each eligible poll.
-* Indexes new and changed incident child alerts. Cross-path deduplication is off by default and can be enabled per input. When enabled, the first successful write determines the sourcetype, and alerts first indexed through the incident path are excluded from the CIM `IDS_Attacks` dataset.
-* Applies saved proxy credentials when creating or editing Cortex XDR accounts and distinguishes proxy failures from API authentication or permission errors. Legacy proxy settings remain supported.
-* Updates `certifi` to `2026.10.23` and `grpcio` to `1.80.1`, with matching Poetry and UCC pins for Python 3.9 and 3.13.
-* Adds five browser checks for Configuration, Inputs, and the Monitoring Dashboard. Clarifies how the pinned CIM model JSON differs from the published CIM 8.8 DNS field reference.
-* Cortex XDR endpoints: replace positional inventory paging with ID enumeration and 100-ID detail chunks, using 15 workers paced at 8 requests/second. Persist progress by endpoint ID, suppress unchanged payloads using sharded hashes, retain failed work for retry, and bound each sweep so large inventories do not monopolize collection. Migration from legacy endpoint checkpoints can cause a one-time endpoint re-index.
-* Cortex XDR alerts and audits: add resumable paging with event timestamps and identities, confirmation of records sharing a timestamp, independent audit cursors, and bounded checkpoint shards. Handle saturated API counts, retry exhaustion, page limits, shared rate-limit backoff, and cancellable HTTP deadlines. Increase the default API request timeout to 180 seconds, prioritize alerts before audit backlogs and endpoints, and log alerts skipped after repeated write failures.
-* Collection controls and boolean settings: add Collect Incidents, enabled by default and preserved for existing inputs, plus Alert Page Limit with a default of 1,000 pages per interval. Keep incident enrichment separate from enabling incident collection. Correct unchecked string values such as `&quot;0&quot;`, including SOCKS5 remote-DNS selection, and update REST fields and functional-test clients/fixtures.
-* Cortex XDR incident recovery: advance the modification checkpoint only after all required incident and related-alert writes succeed. Isolate failures per incident, continue attempting later incidents, guard failed/empty/malformed detail responses, retain incomplete batches for replay, preserve original error context, and count successful writes accurately. Recovery can replay already written events; it does not automatically backfill records skipped by an older checkpoint.
-* IoT device collection: apply the configured collection start as a fixed last-activity filter on every page and poll. Retain signatures for temporarily absent devices, retire the obsolete advancing cursor after a completed cycle, and handle invalid throttle dates without aborting collection.
-* Field extraction and SPL2: derive `vendor_protocol` directly from `Protocol` for cloud traffic, decryption, and threat events; return a null user-agent length for the literal `&quot;null&quot;` placeholder; synchronize the shipped SPL2 modules, pipelines, and expected results. Extract Cortex XDR agent-audit timestamps from `TIMESTAMP` and add knowledge-test samples/assertions.
-* Generated runtime configuration: pin UCC-generated `inputs.conf` and `restmap.conf` entries to Python 3.9 through the packaging hook, including custom output directories.
-* Macro migration: rename the globally exported `summariesonly` macro to `pan_summariesonly` to remove its collision with Enterprise Security. Update custom searches or dashboards that call the add-on's old macro name.
-* Release metadata and documentation: set `app.conf`, `app.manifest`, and `pyproject.toml` to 4.0.1; update the publisher to Splunk, Inc., copyright text, and README links. Update the documentation landing page, archive the 4.0.0 release notes in release history, and add 4.0.1 notes/history with generated Jira issue/date macros and the macro migration guidance.
-* Fixes before the 4.0.1 release: add dedicated populated, literal-null, JSON-null, and missing user-agent fixtures with complete Web CIM metadata and four strict runtime regressions. Extend the existing known-null CIM baseline to cover the standalone required-length check generated alongside the combined-field check.
-* Functional-test readiness: wait for both incidents and related alerts before completing the shared Cortex input bootstrap, correct the detailed probe's argument mismatch, and add three regression tests for delayed and immediately ready data.
-* Regression coverage: expand unit tests for collection recovery, pagination, checkpoints, HTTP deadlines/cancellation, IoT filtering, generated Python selectors, and cloud event coverage; extend knowledge and UCC functional fixtures for the changed behavior.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Splunk Add-on for Palo Alto Networks lets you collect data from Cortex XDR, IoT Security, Firewalls, Panorama, and Strata Logging Service. The new Add-on provides a health check monitoring dashboard and CIM-compatible knowledge objects.  
-
-Key Highlights of the release:
-
-Modular inputs for IoT Security &amp;amp; Cortex XDR  
-CIM normalisation
-Health check monitoring dashboard
-Support for the latest PanOS
-
-Important information for users of the Palo Alto Networks-owned Add-on and App:
-
-Due to certain differences between the Palo Alto Networks-owned Add-on and the Splunk-supported Add-on, it&amp;#x27;s important to understand the key changes, such as revised CIM mapping, macro adjustments, and configuration updates for IoT Security and Cortex XDR inputs. Familiarizing yourself with these changes and their impact is crucial to ensuring a smooth migration to the Splunk-supported Add-on and App. More details can be found in the Migration section of the Add-on documentation.
-
-Documentation for this add-on is posted at [Splunk Docs](https://splunk.github.io/splunk-add-on-for-palo-alto-networks)&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/f3748cc6-f939-11f1-b1c4-324e7f9cb9cf.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
-      <pubDate>Mon, 21 Dec 2026 10:45:53 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7523/#v4.0.2</guid>
     </item>
     <item>
       <title>Stamus Networks App for Splunk - v1.3.0 [Version Update]</title>
@@ -2162,22 +2220,6 @@ Atlas combines Presidio&amp;#x27;s deep Splunk expertise with purpose-built soft
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Presidio - Key Partner Acct</dc:creator>
       <pubDate>Wed, 16 Dec 2026 14:29:42 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/5614/#v5.3.6</guid>
-    </item>
-    <item>
-      <title>Graphlens - v1.26.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/9168/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Provides interactive, Neo4j-like relationship-graph exploration for data stored in Splunk, enabling visual entity relationship discovery with node expansion, filtering, path finding, and event drill-down.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;GraphLens provides interactive, Neo4j-like relationship-graph exploration for data already stored in Splunk. The app enables visual entity relationship discovery through an interactive graph interface with node expansion, filtering, path finding, and drill-down to supporting events. GraphLens is an independent, third-party Splunk application that does not require, embed, or connect to Neo4j or any other external graph database. Splunk itself serves as the data store, search engine, security boundary, and application platform. GraphLens adds browser-side rendering and state management along with a small set of bounded, pre-approved searches. The app supports use cases including security investigation, Splunk knowledge-object lineage, logging and detection-use-case catalogues, application dependency mapping, and identity relationship exploration. It functions as a generic graph explorer rather than a single hard-coded use case.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/d4baf45a-f92a-11f1-9bfa-8603dcaee3db.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Adam Liquorish</dc:creator>
-      <pubDate>Wed, 16 Dec 2026 08:30:28 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/9168/#v1.26.0</guid>
-    </item>
-    <item>
-      <title>Appbase version catalogue - v2.14.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/8846/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Polls the Splunkbase API to maintain a local KV Store catalogue of app versions and provides dashboards to compare installed apps against Splunkbase releases.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Splunkbase Version Catalog app builds and maintains a local catalogue of Splunkbase app versions by polling the public Splunkbase API on a scheduled basis. The app records release metadata for tracked applications, including version numbers, release dates, compatible Splunk platform versions, cloud-compatibility flags, FedRAMP status, and archival state. All catalogue data is stored in a KV Store collection keyed by Splunkbase numeric app ID, enabling efficient updates without duplication. Each polling cycle also writes versioned events to an index for historical tracking. Two dashboards provide views into the catalogue: one for browsing all tracked Splunkbase apps and their metadata, and another that compares locally installed apps against their corresponding Splunkbase releases to identify available updates. A saved search automates the detection of outdated installed apps. The app is implemented entirely with the Python 3 standard library, avoiding bundled third-party dependencies to simplify AppInspect vetting for Splunk Cloud Platform deployments.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/5db3e61e-f92a-11f1-92f9-7abed79048f6.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Adam Liquorish</dc:creator>
-      <pubDate>Wed, 16 Dec 2026 08:27:01 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8846/#v2.14.0</guid>
     </item>
   </channel>
 </rss>
