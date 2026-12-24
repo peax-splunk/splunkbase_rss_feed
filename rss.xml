@@ -6,7 +6,48 @@
     <description>a list of Newly/updated Splunk apps</description>
     <atom:link href="https://peax-splunk.github.io/splunkbase_rss_feed/rss.xml" rel="self"/>
     <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 02:04:26 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 09:39:48 +0000</lastBuildDate>
+    <item>
+      <title>Radware CWAAP Event Collector - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7857/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;- New: the Audit log type collects the complete portal audit log, including console logins and logouts, failed logins, API key changes and user changes. Enter the new field Unified Account ID in the input. Until now Audit held Application Protection changes only.
+- Application Protection ID is not needed for an input that collects only Audit with a Unified Account ID.
+- Fixed: when the API refused a request (HTTP 401, 403, 400 or 404), version 1.0.5 continued after that period and its events were not collected, for example while the API key was disabled. The add-on now reads the period again until the API answers. We recommend that all users of 1.0.5 upgrade.
+- Fixed: a restart of Splunk in the middle of a run, for example during an upgrade, indexed up to 200 events twice.
+- Fixed: a catch-up over more than five minutes could miss 15 seconds of WAF and Web DDoS events per five-minute slice. This was rare, about one catch-up in 15,000.
+- Fixed: Splunk could read part of an IPv6 address as the time of an event, so a few events were indexed with a wrong time.
+- Upgrade: install over the earlier version. Inputs, API keys and checkpoints are kept, and existing inputs collect what they collected before.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects the Radware Cloud portal audit log (logins, API key changes and configuration changes in every service), plus WAF and Web DDoS security events, through the Radware Cloud API. For high-volume security events use CWAAP Log Exporter.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Radware CWAAP Event Collector brings Radware Cloud WAAP data into Splunk through the Radware Cloud API and indexes it as JSON events. Each input can collect any combination of three log types: the portal audit log, WAF security events and Web DDoS security events.
+
+From version 1.1.0 the audit log is complete. Enter the Unified Account ID in the input to collect what you see on the portal&amp;#x27;s Audit Logs page: console logins and logouts, failed logins, API key changes, user changes, and the configuration changes made in every service. The field names of the legacy Radware CWAF Event Collector (app 5281) are available at search time, so existing searches need only the new sourcetype.
+
+For WAF and Web DDoS security events in new deployments Radware recommends CWAAP Log Exporter (Amazon S3, Azure Blob Storage or SFTP) with the matching Splunk input. It scales better than API polling. The WAF and Web DDoS log types of this add-on remain available for existing API-based deployments.
+
+It includes duplicate-safe checkpoints, catch-up after outages, proxy support, an optional one-time history collection and a monitoring dashboard. It runs on Splunk Enterprise 9.3 or later and on Splunk Cloud Platform (approved for Victoria and Classic).&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/3ce2a624-ff78-11f1-be18-2e5cca75ee97.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">sean ramati</dc:creator>
+      <pubDate>Thu, 24 Dec 2026 09:03:47 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7857/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Radware CWAAP Audit Log Collector - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/9741/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;- New: collects the complete portal audit log, including console logins and logouts, failed logins, API key changes and user changes. Enter the Unified Account ID in the input.
+- The full configuration before and after a change (the API's context field) is not collected, because it can hold sensitive settings.
+- Application Protection ID is now optional. Inputs that have only this ID work as in 1.0.0.
+- The search fields user, details, userIP, country, activity and id work for both logs, also when the Radware CWAAP Event Collector (7857) is installed on the same Splunk.
+- Fixed: when the KV store could not be read, the input started over and indexed records twice.
+- Fixed: a rate limit sent as HTTP 400 stopped the run. The input now waits and tries again.
+- Fixed: a misleading &quot;gap since checkpoint&quot; warning after a quiet period.
+- Upgrade: install over 1.0.0. Inputs, API keys and checkpoints are kept.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects the Radware Cloud portal audit log (logins, API key changes and configuration changes in every service) through the Radware Cloud API. For WAF and Web DDoS security events use CWAAP Log Exporter.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Radware CWAAP Audit Log Collector brings the Radware Cloud portal audit log into Splunk. This is the log you see on the portal&amp;#x27;s Audit Logs page: console logins and logouts, failed logins, API key changes, user changes, and the configuration changes made in every service. Each record is indexed as a JSON event (sourcetype radware:cwaap:audit). The field names of the legacy Radware CWAF Event Collector (app 5281) are available at search time, so existing searches need only the new sourcetype.
+
+From version 1.1.0, enter the Unified Account ID in the input to collect the complete audit log. An input with only an Application Protection ID collects Application Protection changes only, as in version 1.0.0. It holds no console logins and no API key changes.
+
+The add-on collects the audit log only. WAF and Web DDoS security events, access logs and bot events are delivered by CWAAP Log Exporter to Amazon S3, Azure Blob Storage or SFTP.
+
+This add-on is provided as-is and is not covered by Radware support contracts.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/c9888d40-ff6a-11f1-b7ab-5e2ac0f5235b.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">sean ramati</dc:creator>
+      <pubDate>Thu, 24 Dec 2026 08:57:44 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/9741/#v1.1.0</guid>
+    </item>
     <item>
       <title>Venafi - v3.0.6 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/5862/</link>
@@ -1706,26 +1747,6 @@ Works right after installation, with nothing to configure. Dashboard Studio page
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
       <pubDate>Tue, 22 Dec 2026 23:17:21 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/10679/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>JA3 JA4 TLS Fingerprint Threat Intel for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10680/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New: tab bar with icons on every page.
-* New: 3D flow map with stacked layers, icons, animated flows and incident badges (replaces the rotating graph).
-* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Match JA3, JA3S and JA4+ TLS fingerprints from Zeek, Suricata, Corelight, Arkime or ECS against threat intel feeds and your own list. Malware and tool detection.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;JA3 JA4 TLS Fingerprint Threat Intel for Splunk turns TLS client and server fingerprints into threat intelligence. The | tlsfpmatch command auto-detects JA3, JA3S, JA4, JA4S, JA4H and JA4X fields from Zeek, Suricata, Corelight, Arkime or ECS, decodes JA4 (protocol, TLS version, SNI, ciphers, extensions, ALPN) and matches each fingerprint against an intel store fed by public feeds (abuse.ch SSLBL by default) and your own entries. Alerts flag malicious fingerprints and new fingerprints per host.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/f4554b30-fe5c-11f1-b7ab-5e2ac0f5235b.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Tue, 22 Dec 2026 23:17:08 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10680/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Response Plan Versioning for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10682/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New: tab bar with icons on every page.
-* New: 3D flow map with stacked layers, icons, animated flows and incident badges (replaces the rotating graph).
-* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Version history for Enterprise Security 8 response plans: hourly snapshots, field-level diff, export and restore with dry run, alert on changes and deletions.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Response Plan Versioning for Splunk adds version history to Splunk Enterprise Security 8 response plans. Every hour it snapshots each plan through the ES 8 public API and keeps a new version only when the content changed, with a deletion marker when a plan disappears. You can list versions, compare any two versions field by field (phases and tasks matched by name), export the JSON of a version and restore it, with a dry run first. An alert reports changed or deleted plans.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/e442fe18-fe5c-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Tue, 22 Dec 2026 23:16:55 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10682/#v1.1.0</guid>
     </item>
   </channel>
 </rss>
