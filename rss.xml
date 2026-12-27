@@ -6,7 +6,141 @@
     <description>a list of Newly/updated Splunk apps</description>
     <atom:link href="https://peax-splunk.github.io/splunkbase_rss_feed/rss.xml" rel="self"/>
     <language>en-us</language>
-    <lastBuildDate>Sun, 27 Dec 2026 03:35:10 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 10:50:43 +0000</lastBuildDate>
+    <item>
+      <title>Credentials Hunting App - v1.2.1 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10142/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Faster scanning on busy instances, and fourteen new patterns for AI services.
+
+* Regexes now also run on the indexers; only real candidates reach the scanner.
+* Each search group verifies that check against its samples first, else searches as before.
+* Optional worker processes and parallel searches for very large data volumes.
+* New support document on making the scans faster, linked under About.
+* Mistral keys, including Vibe (formerly Le Chat) and legacy Mistral Code keys.
+* xAI, Groq, OpenRouter, Perplexity, Replicate, NVIDIA, LangSmith, Pinecone and Cerebras keys.
+* Cohere, ElevenLabs and Azure OpenAI keys, recognised by their context.
+* Keys in VENDOR_API_KEY variables for AI services without a pattern of their own.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Scans Splunk indexes for accidentally indexed credentials using two-stage term-index prefiltering and regex verification, with configurable pattern catalogs and continuous monitoring.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Credential Hunter app scans raw data in existing Splunk indexes to identify credentials that were indexed by accident, including cleartext passwords, API keys, tokens, and private keys.
+
+It employs a two-stage detection approach that combines term-index prefiltering in Splunk with regex verification in Python to minimize performance impact while maintaining accuracy.
+
+The app supports both full historical scans and continuous monitoring modes, with a configurable pattern catalog that allows administrators to enable or disable specific credential types based on their environment. Findings are stored in KV store collections and presented through dedicated dashboards for investigation, false positive management, and pattern tuning.
+
+The scanner operates as a scripted input that runs continuously but performs actual scans at administrator-defined intervals of 30 or 60 minutes. Configuration is managed through a Control room dashboard where scan intervals, event slack hours for late-arriving data, and retention policies can be adjusted without editing configuration files.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/e7998134-01d8-11f2-b7ab-5e2ac0f5235b.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Martin Lenggenhager</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 09:46:15 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10142/#v1.2.1</guid>
+    </item>
+    <item>
+      <title>AWS Athena - v2.3.4 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/5759/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; SOAR&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;# Bug Fixes
+* Restore the query results widget for the Run Query action.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This app supports investigative actions on AWS Athena&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/23b6a4ea-01ce-11f2-be61-6e37ce15d128.svg&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 08:18:57 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/5759/#v2.3.4</guid>
+    </item>
+    <item>
+      <title>Microsoft SCCM - v3.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/5816/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; SOAR&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;# Features
+* Add Linux ARM64 dependency wheels for Microsoft SCCM on SOAR with Python 3.13.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This app integrates with Microsoft System Center Configuration Manager (SCCM) to execute investigative and generic actions&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/95b1c332-01cd-11f2-b7ab-5e2ac0f5235b.svg&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 08:14:59 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/5816/#v3.1.0</guid>
+    </item>
+    <item>
+      <title>OpenShift and Kubernetes Monitoring with OpenTelemetry - v2.0.6 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/9418/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Version 2.0.6
+
+
+
+Version 2.0 is a full rebuild of the app. It is faster, covers more, and every panel can be changed in the Dashboard Studio editor.
+
+
+
+BREAKING CHANGE: READ BEFORE YOU UPGRADE FROM 1.x
+
+
+
+Metrics now live in a metrics index. Version 1.x read metrics from an event index. Version 2.0 reads them with mstats from a metrics index. Create a metrics index, point the Splunk OpenTelemetry Collector at it, and enter its name on the app's Setup page.
+
+
+
+Pages you saved in the editor under 1.x hide the new pages. If you saved any page of this app in the dashboard editor, remove your saved copy after the upgrade, otherwise you keep seeing the old page.
+
+
+
+The collector values changed. Use the sample files shipped in the app's samples folder (values-kubernetes.yaml and values-openshift.yaml). They were written for Splunk OpenTelemetry Collector chart 0.166.0.
+
+
+
+WHAT IS NEW
+
+
+
+Setup page. Set the metrics, logs and audit indexes in one place, with a &quot;Check for data&quot; button.
+
+
+
+Much faster pages. Metrics use mstats, logs and events use tstats on indexed fields, and the audit log uses a data model. In our lab a full set of nine pages needed about a tenth of the search time of version 1.x.
+
+
+
+Nine rebuilt pages: Overview, Nodes, Control plane, Workloads, Pods, Resource usage, Events, Logs and Audit.
+
+
+
+Several clusters side by side. The Overview lists every cluster with its nodes, namespaces, pods and deployments. A click selects one.
+
+
+
+Click through everywhere. From a number to the workload, to the pod, to its logs, and from there to the raw events in Search.
+
+
+
+Clear health wording. Healthy tiles read &quot;All OK&quot; in green. Missing data reads &quot;No data&quot; in grey.
+
+
+
+Real pod status. A crash looping pod shows as &quot;Not ready&quot;, not &quot;Running&quot;.
+
+
+
+Logs without guessing. Log levels are shown only where the line states one. Filters for node, namespace, pod, container, output and level.
+
+
+
+Control plane page. Data freshness per cluster, component filter, the latest error and warning lines, and collector health.
+
+
+
+Audit page. Who changed what, denied requests, requests by source address and by namespace, filters for verb and response code.
+
+
+
+Auto refresh is your choice. Off by default, selectable on every page.
+
+
+
+Editor friendly. Colours, columns and layout use only native Dashboard Studio settings, so you can adjust any panel without editing source.
+
+
+
+NOTES
+
+
+
+The audit data model ships with acceleration switched off. Switch it on for fast Audit pages.
+
+
+
+Tested on Splunk Enterprise 10.9 with Kubernetes (kind and k3s). OpenShift specific settings in the sample file were not tested on a live OpenShift cluster.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Kubernetes and OpenShift monitoring dashboards for data from the Splunk OpenTelemetry Collector.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Monitoring dashboards for Kubernetes and OpenShift clusters instrumented with the Splunk OpenTelemetry Collector. Nine linked Dashboard Studio dashboards cover cluster overview, nodes, control plane, workload health, pods, resource usage vs limits, application logs, Kubernetes events, and the API audit trail, with drilldowns from cluster down to individual pod logs and on to the raw events in Search. Several clusters are shown side by side. Works over standard HEC ingestion: metrics go to a metrics index, logs and the audit log to event indexes, and a Setup page sets the index names, with no dashboard edits required. Every panel uses native Dashboard Studio settings, so it can be changed in the editor.
+See Details for the collector values file and setup steps.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/72279892-01c3-11f2-be18-2e5cca75ee97.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Waleed Abosree</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 07:18:12 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/9418/#v2.0.6</guid>
+    </item>
     <item>
       <title>System Messages Aggregator for Splunk - v1.1.0 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/10803/</link>
@@ -412,79 +546,6 @@ Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
       <pubDate>Sat, 26 Dec 2026 22:20:32 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/10751/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Finding Drilldown and Pivot Pack for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10749/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Fixed: searches that filtered after a macro ending in a calculation were invalid and returned an error.
-* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Clickable pivot links on every field of a finding (IP, user, hash, URL, host) to searches, dashboards, CMDB, EDR and reputation services, drilldown windows built around the finding time, and a | pivotlinks command for any table.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Fields in findings and investigations are plain text. This app keeps a table of pivots per field (search, dashboard or external URL with a {value} placeholder), shows them as clickable links for any value, adds them to any result with | pivotlinks, computes drilldown windows around the finding time (instead of the correlation search window) and audits which correlation searches have no drilldown or no time window.
-
-Pages:
-- Overview: flow map fields → pivot kinds → targets, drilldown audit
-- Pivot console: clickable pivots for any value
-- Pivots: add your pivots
-- Windows: drilldown windows around each finding
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/863a2724-fe61-11f1-843a-4ec5927487d7.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:20:06 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10749/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Finding Episode Grouper for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10747/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;ITSI-style episodes for ES findings: aggregation policies group findings by entity, time window, detection or MITRE tactic, one alert per episode instead of one per risk object, automatic close when the episode goes quiet.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;A noisy detection raises one finding per risk object and analysts triage the same story many times. This app applies aggregation policies (group by any fields, time window, minimum findings, quiet time before close) and keeps episodes in the KV Store: first and last finding, count, highest urgency, detections and MITRE tactics. One alert fires per new episode, episodes close by themselves after the quiet time, and each episode has its timeline.
-
-Pages:
-- Overview: flow map policies → episodes → detections
-- Timeline: findings of one episode
-- Policies: aggregation policies
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/68bb9f16-fe61-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:19:40 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10747/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>ES and SOAR Pairing Doctor for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10746/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Diagnose the ES ⇄ SOAR pairing: deleted roles and users, expired tokens, certificates, sync errors and latency, missing playbooks, with a guided checklist and an exportable report for support.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;When the ES ⇄ SOAR pairing breaks, findings stop reaching SOAR or playbooks fail without a clear reason: a role mapped in the pairing was deleted, the automation user lost a capability, a token or certificate expired, the sync is slow. This app reads the pairing logs and configuration, runs each check, explains the fix and produces a report you can attach to a support case.
-
-Pages:
-- Overview: flow map components → message types → hosts, checklist
-- Roles and users: pairing roles and users
-- Sync: errors and latency
-- Report: support report
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/4a6ace74-fe61-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:19:23 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10746/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Detection and Response Plan Mapper for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10745/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Map every detection to its SOAR playbook, adaptive response actions and response plan, find detections with no response, keep a library of custom tasks and manage the shipped response plans.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Detections, playbooks, adaptive response actions and ES 8 response plans are configured in different places, so nobody sees which detection has no response. This app builds the detection → response matrix from the correlation searches and your mapping table, shows coverage, writes the recommended actions back to each detection (dry run first), and keeps a library of custom response tasks with suggestions. It also lists the shipped response plans you may want to unpublish.
-
-Pages:
-- Overview: flow map detections → response kinds → playbooks and plans
-- Mapping: detection → playbook, actions, plan
-- Write back: recommended actions on each detection, dry run
-- Tasks: custom response tasks
-- Plans: response plans and unpublish
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/2d899772-fe61-11f1-802f-0261b9e810af.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:19:02 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10745/#v1.1.0</guid>
     </item>
     <item>
       <title>Dropbox Business Audit Add-on for Splunk - v1.2.0 [Version Update]</title>
