@@ -6,7 +6,685 @@
     <description>a list of Newly/updated Splunk apps</description>
     <atom:link href="https://peax-splunk.github.io/splunkbase_rss_feed/rss.xml" rel="self"/>
     <language>en-us</language>
-    <lastBuildDate>Sun, 27 Dec 2026 10:50:43 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 17:11:51 +0000</lastBuildDate>
+    <item>
+      <title>OpenShift and Kubernetes Monitoring with OpenTelemetry - v2.0.7 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/9418/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;### New
+
+- **Cluster map on the Overview.** Each cluster is drawn as a box with its control plane components, its nodes and one square per pod, coloured by status. A cluster with a problem says what is wrong in its header. Click a cluster, a node, a component or a pod to open it. Needs Splunk 10.4 or later.
+- **Reason column** on the Pods and Containers tables. It says why a container waits or stopped: CrashLoopBackOff, Error, OOMKilled, ImagePullBackOff and others. It needs two collector metrics that the sample values files in the app now switch on. Without them the column stays empty.
+- **Status over time.** A timeline on the Pods page shows when each pod was running, not ready, pending or failed. The Nodes page has the same for nodes and the Workloads page for deployments, stateful sets and daemon sets. Needs Splunk Enterprise 10.2 or later.
+- **Restarts and warnings over time** on the Pods page. The CPU and memory charts mark the moment a container restarted.
+
+### Changed
+
+- On the Overview, &quot;Pods by status&quot; sits right under the Cluster map, the node charts are wider and the Nodes table uses the full width.
+- Tables on the Nodes and Pods pages are taller, and every table aligns its values to the left.
+- Chart legends keep the start and the end of a long name.
+- &quot;Disk in use&quot; on the Nodes page uses a 0 to 100 scale.
+- Pod totals leave out job pods that finished their work, so the tiles agree with the Cluster map.
+
+### Fixed
+
+- A node that stopped answering was counted wrongly in the &quot;Nodes ready&quot; tiles and the Clusters table.
+- The Clusters table counted one namespace too many.
+- A pod that has stopped now keeps the node it ran on.
+- A container of a failed pod now reads &quot;Failed&quot;.
+- Tile wording when a selection has no running pod.
+
+### Upgrade
+
+Install over 2.0.x. Settings are kept. To fill the Reason column, add the two metrics from `samples/values-kubernetes.yaml` (or `values-openshift.yaml`) to your collector values and upgrade the collector.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Kubernetes and OpenShift monitoring dashboards for data from the Splunk OpenTelemetry Collector.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Monitoring dashboards for Kubernetes and OpenShift clusters instrumented with the Splunk OpenTelemetry Collector. Nine linked Dashboard Studio dashboards cover cluster overview, nodes, control plane, workload health, pods, resource usage vs limits, application logs, Kubernetes events, and the API audit trail, with drilldowns from cluster down to individual pod logs and on to the raw events in Search. A Cluster map on the Overview draws each cluster with its control plane, nodes and pods, coloured by status, and timelines show when a pod, node or workload was healthy or in trouble. Several clusters are shown side by side. Works over standard HEC ingestion: metrics go to a metrics index, logs and the audit log to event indexes, and a Setup page sets the index names, with no dashboard edits required. Charts, tables and tiles use native Dashboard Studio settings, so they can be changed in the editor.
+See Details for the collector values file and setup steps.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/8084d894-020b-11f2-ac57-a683009bf877.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Waleed Abosree</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 16:50:08 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/9418/#v2.0.7</guid>
+    </item>
+    <item>
+      <title>Active Directory Monitoring App - v4.0.2 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/9377/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\*\*IMPORTANT:\*\* this version reads performance counters from a \*\*metrics index\*\*. Read &quot;Upgrading from 3.3.1&quot; in the Details tab before you upgrade.
+
+
+
+\*\*Faster\*\*
+
+\- Performance counters are read with mstats from a metrics index (new macro \`ad_metrics_index\`) instead of PerfmonMk events.
+
+\- Current status panels (health, services, disk, inventory) read a short fixed window and no longer follow the time picker.
+
+\- The domain filter no longer joins every search against the health records. &quot;All Domains&quot; adds nothing to the search.
+
+\- Chart time buckets follow the selected time range.
+
+
+
+\*\*New look\*\*
+
+\- New Overview page: health tiles, the domain controller tables (health, operating system and version, services, disk), rings for CPU, memory and disk, an availability timeline and a security and change events timeline.
+
+\- All pages redesigned as cards with one colour set. Timelines on Security Operations and AD Health.
+
+\- Health tiles show a green &quot;All OK&quot; when nothing is wrong and a grey &quot;No data&quot; when the data is missing.
+
+\- Empty tables say &quot;All OK&quot; or &quot;No data&quot; instead of staying blank.
+
+\- All colours and formats can be changed in the Dashboard Studio editor.
+
+
+
+\*\*Fixed\*\*
+
+\- Account lockout tables show the domain and the source computer.
+
+\- Time columns show a readable date.
+
+\- &quot;Top Administrators Making Changes&quot; draws, and shows the type of change per admin.
+
+\- LDAP session tiles show the latest value, not the sum of all samples.
+
+\- Process table works without selecting a host.
+
+
+
+\*\*Removed\*\*
+
+\- AI Insights (Beta) page.
+
+
+
+\*\*Included\*\*
+
+\- \`README/inputs.conf.example\`: recommended inputs.conf for the domain controllers. Copy it to \`Splunk_TA_windows/local\` on the forwarders.
+
+
+
+\*\*Requirements\*\*
+
+\- Splunk Add-on for Microsoft Windows on the search head, indexers and domain controllers (tested with 12.0.0).
+
+\- A metrics index for the perfmon inputs.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Monitors Active Directory domain controllers: health, replication, sign-ins, lockouts, user and group changes, services and performance. Fast dashboards with timelines and &amp;quot;All OK&amp;quot; status tiles, using Windows event logs and metrics collected by the Splunk Add-on for Microsoft Windows.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Active Directory Monitoring App gives operations and security teams one place to see the health of their Active Directory domain controllers: what is wrong now, what changed, and who did it.
+
+The app finds domain controllers automatically. A host is shown only if it sends Active Directory health records (MSAD:NT6:Health) together with replication records (MSAD:NT6:Replication) or NTDS performance counters. All panels are limited to those hosts, so the dashboards show AD infrastructure and not general Windows servers.
+
+Four dashboards:
+- Active Directory Overview: health tiles that say &amp;quot;All OK&amp;quot; when nothing is wrong, the domain controller tables (roles, SYSVOL, operating system, services, disk), CPU, memory and disk rings, an availability timeline and a security and change events timeline.
+- Identity and Access: sign-in analytics, failed logons and lockouts, security operations, identity posture, user and group lifecycle, and a full audit trail of who changed what.
+- AD Infrastructure: health and replication, sites and FSMO roles, AD services, DNS, time sync and domain controller performance.
+- Endpoint and Network: endpoint posture, network and process activity, Windows Defender.
+
+Built for speed: performance counters are read from a metrics index, and status panels read only the latest state instead of searching the whole time range.
+
+Data is collected by the Splunk Add-on for Microsoft Windows. A recommended inputs.conf for the domain controllers is included in the app. Two macros set the indexes: ad_index for events and ad_metrics_index for performance counters.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/1c59ba4e-0213-11f2-b2d3-9664a051bcee.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Waleed Abosree</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 16:43:02 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/9377/#v4.0.2</guid>
+    </item>
+    <item>
+      <title>Postman Audit Add-on for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10832/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Fixed: only the first 300 audit events of a period were collected; all pages are now read.
+* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects the Postman team audit events (logins, API keys, workspaces, collections, roles, SSO and SCIM) into Splunk via the vendor REST API, with checkpointing, retries and proxy support.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Postman Audit Add-on for Splunk collects the Postman team audit events (logins, API keys, workspaces, collections, roles, SSO and SCIM) through the official REST API (https://learning.postman.com/api-docs/api-reference/audit-logs/get-audit-logs) and indexes it in Splunk as JSON events, ready for security monitoring, audit, compliance and usage analytics.
+
+Features
+- Built on the standard Splunk add-on framework (UCC): Inputs and Configuration pages, like the official Splunk add-ons.
+- Account management: the API key is stored encrypted in Splunk (storage/passwords) and is never written to events or logs.
+- Proxy support (http, socks4, socks5, with optional authentication) used by every outbound request.
+- Checkpointing per input: no duplicates, no gaps after a restart.
+- Automatic retries with backoff on HTTP 429 and 5xx errors, and pagination handling.
+- Configurable log level.
+
+Data collected
+- sourcetype=postman:audit: team audit logs.
+
+Compatibility
+Splunk Enterprise (standalone, distributed and search head cluster) and Splunk Cloud Platform.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/9aebe71e-fec7-11f1-802f-0261b9e810af.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:45:39 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10832/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Braintrust LLM Logs Add-on for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10831/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects the production LLM log spans of a Braintrust project with scores, metrics (tokens, latency) and tags into Splunk via the vendor REST API, with checkpointing, retries and proxy support.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Braintrust LLM Logs Add-on for Splunk collects the production LLM log spans of a Braintrust project with scores, metrics (tokens, latency) and tags through the official REST API (https://www.braintrust.dev/docs/api-reference/logs/fetch-project-logs-get-form) and indexes it in Splunk as JSON events, ready for security monitoring, audit, compliance and usage analytics.
+
+Features
+- Built on the standard Splunk add-on framework (UCC): Inputs and Configuration pages, like the official Splunk add-ons.
+- Account management: the API key is stored encrypted in Splunk (storage/passwords) and is never written to events or logs.
+- Proxy support (http, socks4, socks5, with optional authentication) used by every outbound request.
+- Checkpointing per input: no duplicates, no gaps after a restart.
+- Automatic retries with backoff on HTTP 429 and 5xx errors, and pagination handling.
+- Configurable log level.
+
+Data collected
+- sourcetype=braintrust:log: project logs.
+
+Compatibility
+Splunk Enterprise (standalone, distributed and search head cluster) and Splunk Cloud Platform.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/2e6f293e-fec7-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:45:21 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10831/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Helicone LLM Gateway Add-on for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10830/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects the LLM requests logged by Helicone (provider, model, status, tokens, cost, latency, user, custom properties) into Splunk via the vendor REST API, with checkpointing, retries and proxy support.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Helicone LLM Gateway Add-on for Splunk collects the LLM requests logged by Helicone (provider, model, status, tokens, cost, latency, user, custom properties) through the official REST API (https://docs.helicone.ai/rest/request/post-v1requestquery) and indexes it in Splunk as JSON events, ready for security monitoring, audit, compliance and usage analytics.
+
+Features
+- Built on the standard Splunk add-on framework (UCC): Inputs and Configuration pages, like the official Splunk add-ons.
+- Account management: the API key is stored encrypted in Splunk (storage/passwords) and is never written to events or logs.
+- Proxy support (http, socks4, socks5, with optional authentication) used by every outbound request.
+- Checkpointing per input: no duplicates, no gaps after a restart.
+- Automatic retries with backoff on HTTP 429 and 5xx errors, and pagination handling.
+- Configurable log level.
+
+Data collected
+- sourcetype=helicone:request: LLM requests.
+
+Compatibility
+Splunk Enterprise (standalone, distributed and search head cluster) and Splunk Cloud Platform.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/aed033da-fec6-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:45:03 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10830/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Dify AI Apps Add-on for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10828/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects the workflow and chatflow run logs of Dify apps (status, tokens, steps, duration, end user) from Dify Cloud or self-hosted into Splunk via the vendor REST API, with checkpointing, retries and proxy support.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Dify AI Apps Add-on for Splunk collects the workflow and chatflow run logs of Dify apps (status, tokens, steps, duration, end user) from Dify Cloud or self-hosted through the official REST API (https://docs.dify.ai/en/api-reference/workflow-runs/list-workflow-logs) and indexes it in Splunk as JSON events, ready for security monitoring, audit, compliance and usage analytics.
+
+Features
+- Built on the standard Splunk add-on framework (UCC): Inputs and Configuration pages, like the official Splunk add-ons.
+- Account management: the API key is stored encrypted in Splunk (storage/passwords) and is never written to events or logs.
+- Proxy support (http, socks4, socks5, with optional authentication) used by every outbound request.
+- Checkpointing per input: no duplicates, no gaps after a restart.
+- Automatic retries with backoff on HTTP 429 and 5xx errors, and pagination handling.
+- Configurable log level.
+
+Data collected
+- sourcetype=dify:workflow_log: workflow run logs.
+
+Compatibility
+Splunk Enterprise (standalone, distributed and search head cluster) and Splunk Cloud Platform.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/36b5d2b0-fec6-11f1-be18-2e5cca75ee97.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:44:45 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10828/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Mistral AI Audit Add-on for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10827/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Fixed: the time range and paging are now sent to the API, so busy periods are collected completely.
+* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects the Mistral AI organization audit logs (admin API, beta): API keys, members, workspaces and settings into Splunk via the vendor REST API, with checkpointing, retries and proxy support.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Mistral AI Audit Add-on for Splunk collects the Mistral AI organization audit logs (admin API, beta): API keys, members, workspaces and settings through the official REST API (https://docs.mistral.ai/api/endpoint/beta/admin/audit-logs) and indexes it in Splunk as JSON events, ready for security monitoring, audit, compliance and usage analytics.
+
+Features
+- Built on the standard Splunk add-on framework (UCC): Inputs and Configuration pages, like the official Splunk add-ons.
+- Account management: the API key is stored encrypted in Splunk (storage/passwords) and is never written to events or logs.
+- Proxy support (http, socks4, socks5, with optional authentication) used by every outbound request.
+- Checkpointing per input: no duplicates, no gaps after a restart.
+- Automatic retries with backoff on HTTP 429 and 5xx errors, and pagination handling.
+- Configurable log level.
+
+Data collected
+- sourcetype=mistral:audit: audit logs.
+
+Compatibility
+Splunk Enterprise (standalone, distributed and search head cluster) and Splunk Cloud Platform.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/c77365c0-fec5-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:44:26 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10827/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Windsurf Team Analytics Add-on for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10826/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Security: the apiKey field returned by the vendor is never written to events.
+* Changed: Cascade analytics are now one event per day, run or tool, with a metric field (cascadeLines, cascadeRuns, cascadeToolUsage).
+* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects the Windsurf Enterprise usage: per-user activity and credits, and Cascade runs, lines accepted, models and tool usage into Splunk via the vendor REST API, with checkpointing, retries and proxy support.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Windsurf Team Analytics Add-on for Splunk collects the Windsurf Enterprise usage: per-user activity and credits, and Cascade runs, lines accepted, models and tool usage through the official REST API (https://docs.windsurf.com/plugins/accounts/api-reference/analytics-api-introduction) and indexes it in Splunk as JSON events, ready for security monitoring, audit, compliance and usage analytics.
+
+Features
+- Built on the standard Splunk add-on framework (UCC): Inputs and Configuration pages, like the official Splunk add-ons.
+- Account management: the API key is stored encrypted in Splunk (storage/passwords) and is never written to events or logs.
+- Proxy support (http, socks4, socks5, with optional authentication) used by every outbound request.
+- Checkpointing per input: no duplicates, no gaps after a restart.
+- Automatic retries with backoff on HTTP 429 and 5xx errors, and pagination handling.
+- Configurable log level.
+
+Data collected
+- sourcetype=windsurf:user: user activity.
+- sourcetype=windsurf:cascade: cascade analytics.
+
+Compatibility
+Splunk Enterprise (standalone, distributed and search head cluster) and Splunk Cloud Platform.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/410c0b40-fec5-11f1-9f88-2a550a7f19fd.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:44:09 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10826/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Workload Rule Builder and Validator for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10776/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Build workload rules with wildcard roles and extra conditions, validate predicates continuously and see who consumes compute.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Workload rules accept exact roles only and break silently when a role, app or index is renamed. The builder expands role wildcards into explicit rules, adds runtime and index conditions and a user message, and a nightly check flags every rule whose predicate points to something that no longer exists. Compute usage per user, role and app helps size the rules.
+
+Pages:
+- Overview: rules, pools and compute usage
+- Rule builder: wildcard roles to explicit rules
+- Guide: how to use
+
+Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
+
+Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/b90be412-0208-11f2-83cc-ea76b5343a9a.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:37:16 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10776/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Threat Hunting Essentials - v1.3.217 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7633/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits, etc.
+
+It is a must-have app, which hunts for presence of advanced persistent threats (APTs), threat actors, state-sponsored attackers, malware, and exploits in your organization&amp;#x27;s assets. All detected malware, exploits, and threat actors are mapped to the MITRE ATT&amp;amp;CK framework, providing deep insight into potential risks.
+
+Threat Hunting Essentials detects a wide range of malware tools used by threat actors, including:
+
+1. Backdoor.
+2. Worms.
+3. Ransomware.
+4. Bots.
+5. Trojan horses.
+6. Keyloggers.
+7. Rootkits.
+8. Spyware.
+9. Fileless malware.
+10. Cryptojacking.
+11. Wiper malware.
+12. Adware.
+14. Viruses
+15. P2P-Worm
+16. Internet Worms
+17. Net-worm
+18. Clickjacking
+19. Cryptominer
+20. Fileless malware
+
+You can easily configure the scan interval in the app’s settings. The real-time scan feature continuously monitors for threats in near real-time, as allowed by Splunk.
+
+Information Use: Your email address is used to improve detection logic based on your feedback. Additionally, we may notify you about app upgrades, updates, or changes to features, user agreements, or the privacy policy.
+
+For Premium Version - Contact sales https://www.avertpoint.com/contactus.html&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/dda273ce-01e8-11f2-ac57-a683009bf877.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Cyber Essentials Avertpoint</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:34:32 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7633/#v1.3.217</guid>
+    </item>
+    <item>
+      <title>Search API Gateway for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10659/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Publish Splunk searches as simple REST endpoints without writing code: an administrator defines a named endpoint (SPL template, typed parameters validated by regex, time range, row limit, allowed roles), and applications, scripts or Grafana call GET /services/search_api/v1/run/&amp;lt;name&amp;gt;?param=value and get JSON, CSV or Prometheus text.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Publish Splunk searches as simple REST endpoints without writing code: an administrator defines a named endpoint (SPL template, typed parameters validated by regex, time range, row limit, allowed roles), and applications, scripts or Grafana call GET /services/search_api/v1/run/?param=value and get JSON, CSV or Prometheus text. Calls run with the caller&amp;#x27;s own Splunk identity and permissions; parameter values can never change the search. Zero configuration.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/e9e5a858-0207-11f2-be18-2e5cca75ee97.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:19:17 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10659/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Private App Release Manager for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10760/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Inventory of private apps (version, build, first and last deployment, vetting), a notification at each deployment, lookups backed up before an upgrade and restored after…&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;On Splunk Cloud, private apps are uploaded through vetting and ACS, and the Uploaded Apps page shows little. This app takes a snapshot of every installed app every 15 minutes, detects each new version (deployment notification), keeps the history of versions and builds, backs up the CSV lookups of private apps into the KV Store so a new version cannot lose them, restores them in dry run, and documents the default apps of the stack.
+
+Pages:
+- Overview: flow map kinds → apps → versions
+- History: versions and builds
+- Lookups: backup and restore
+- Default apps: apps of the stack
+
+Works right after installation, with nothing to configure. Dashboard Studio pages in dark theme with a 3D flow map; every alert ships disabled, with Email, Microsoft Teams and ServiceNow event or incident actions.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/942d6e22-0208-11f2-bf09-0a21f01528d3.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:18:15 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10760/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Finding Group Manager for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10748/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Keep finding groups and their findings in step: status, owner, disposition and urgency propagated to every included finding, intermediate findings shown and marked false positive in bulk, grouped originals hidden.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;In ES 8, closing a finding group or an investigation does not always close the findings inside it, intermediate findings stay hidden, and the original findings of a group stay in the queue. This app maps each group to its included findings, propagates status, owner, disposition and urgency to them (| fgprop, dry run first), lists the intermediate findings (risk events) behind each group with a bulk false-positive verdict, and keeps a lookup of grouped findings so queues can hide them with the fgm_hide_grouped macro.
+
+Pages:
+- Overview: flow map groups → risk objects → detections
+- Propagate: group → findings, dry run
+- Intermediate: risk events behind groups, bulk false positive
+- Hidden: grouped originals and the hide macro
+
+Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
+
+Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/6e614cb8-0208-11f2-b2d3-9664a051bcee.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:16:53 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10748/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>SAML User Lifecycle and Health for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10664/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Keeps SAML, LDAP and local Splunk users clean and the SAML integration healthy: last login per user, inactive users, owned knowledge objects, cleanup of stale accounts (dry run by default, journaled) and SAML health checks.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Keeps SAML, LDAP and local Splunk users clean and the SAML integration healthy: last login per user, inactive users, knowledge objects owned by each user, then a cleanup that reassigns their objects and removes the stale accounts (dry run by default, admins and a protected list excluded, journaled). Health checks for the SAML configuration: signed assertions, identity provider certificate expiry from the IdP metadata, failed SAML logins, login locations. Zero configuration.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/46ba8134-0208-11f2-ac57-a683009bf877.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:15:49 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10664/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>RBAC Explorer and Access Review for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10663/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Understand and review who can do what in Splunk: role inheritance, effective capabilities and searchable indexes per role and per user (Splunk, SAML and LDAP users), index-to-role access matrix, risk findings and a periodic access review with keep or revoke decisions.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Understand and review who can do what in Splunk: role inheritance, effective capabilities and searchable indexes per role and per user (Splunk, SAML and LDAP users), index-to-role access matrix, risk findings (privileged capabilities, all-index access, admin inheritance, sc_admin missing capabilities, users without roles, inactive local users) and a periodic access review with keep or revoke decisions. Daily snapshots give read-only RBAC views to non-admin users. Zero configuration.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/1fedf8ce-0208-11f2-b2d3-9664a051bcee.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:15:08 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10663/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Data Dictionary app for Splunk - v1.2.1+659575e [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/9255/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/splunk-data-dictionary/releases/tag/v1.2.1&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Data Dictionary catalogs your Splunk indexes and sourcetypes and attaches governance metadata to them.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Catalogs your Splunk indexes and sourcetypes with governance metadata (data owner, PII status, export classification, security owner) and exposes it to AI agents as MCP tools.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:14:38 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/9255/#v1.2.1+659575e</guid>
+    </item>
+    <item>
+      <title>Event Marking and Annotation for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10658/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Mark individual events in Splunk: label, note, ticket number, classification marking and expiry, from the event menu (Mark this event) or in bulk from any search (| markevents).&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Mark individual events in Splunk: label, note, ticket number, classification marking and expiry, from the event menu (Mark this event) or in bulk from any search (| markevents). Marks follow the event everywhere with the `marks` macro (mark_label, mark_note, mark_ticket...), can exclude known or reviewed events (`unmarked`), are audited (who and when) and show as annotations on timelines. Zero configuration.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/c3d1bea4-0207-11f2-bf09-0a21f01528d3.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:12:08 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10658/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Knowledge Object Bulk Manager for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10657/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Bulk management of Splunk knowledge objects (saved searches, reports, alerts, dashboards, macros, lookup definitions, event types): inventory across apps with owner, sharing, schedule, last modified, orphaned owners and naming-convention checks, then bulk disable, enable, reassign, share, unshare, move to another app or delete, with dry run by default and a change journal...&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Bulk management of Splunk knowledge objects (saved searches, reports, alerts, dashboards, macros, lookup definitions, event types): inventory across apps with owner, sharing, schedule, last modified, orphaned owners and naming-convention checks, then bulk disable, enable, reassign, share, unshare, move to another app or delete, with dry run by default and a change journal that can undo every batch. Zero configuration: | kolist and | kobulk commands and ready dashboards. Runs with the caller&amp;#x27;s own permissions.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/9d1f2dd2-0207-11f2-b7c2-ea8233963d3f.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:11:19 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10657/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>SOC Performance Metrics for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10656/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;SOC manager dashboards for Splunk Enterprise Security: mean and median time to acknowledge and to resolve, SLA compliance per urgency (targets in a lookup), open backlog and its age, analyst workload, detections that are noisy or mostly closed as false positive (tuning candidates), and long-term trends from a daily summary.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;SOC manager dashboards for Splunk Enterprise Security: mean and median time to acknowledge and to resolve, SLA compliance per urgency (targets in a lookup), open backlog and its age, analyst workload, detections that are noisy or mostly closed as false positive (tuning candidates), and long-term trends from a daily summary. Built on the ES findings and incident review history, ES 7 and ES 8. Zero configuration.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/767df7d0-0207-11f2-b7c2-ea8233963d3f.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:09:59 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10656/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Teleport Access and Session Audit Add-on for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10631/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;CIM-ready Teleport audit events in Splunk: logins, SSH/Kubernetes/database sessions, access requests and RBAC changes.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Parses Teleport audit events (logins, SSH, Kubernetes, database and app sessions, access requests, RBAC and certificate changes) sent by the Teleport Event Handler to the Splunk HTTP Event Collector, and maps them to the CIM Authentication, Network Sessions and Change data models. Knowledge-only add-on: sourcetype, field extractions, CIM aliases, eventtypes and tags, with no inputs and no stored credentials.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/4f5d286a-0207-11f2-8fea-76aa0fb28525.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:08:54 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10631/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>CircleCI CI/CD Pipeline Monitoring Add-on for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10630/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;CircleCI pipelines, workflows and jobs in Splunk: build status, duration, branch, commit and actor for CI/CD monitoring.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Collects CircleCI pipelines, workflows and jobs (status, duration, branch, commit, actor) for every project of an organization into Splunk through the CircleCI API v2. Use it for CI/CD visibility, build reliability, failure analysis and software supply-chain monitoring. Built with the UCC framework: multiple accounts, encrypted API tokens, proxy support and KV Store checkpoints.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/2960ef52-0207-11f2-ac57-a683009bf877.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:08:32 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10630/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Keycloak IAM Login and Admin Audit Add-on for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10629/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Keycloak login and admin audit events for Splunk: logins, failures, MFA, realm/client/role changes, CIM Authentication and Change.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Collects Keycloak user events (logins, login failures, MFA, password resets) and admin events (realm, client, user and role changes) into Splunk through the Keycloak Admin REST API, mapped to the CIM Authentication and Change data models. Works with Keycloak and Red Hat build of Keycloak. Built with the UCC framework: multiple accounts, encrypted client secrets, proxy support and KV Store checkpoints.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/e22d48a6-0206-11f2-8fea-76aa0fb28525.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:07:26 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10629/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Iru Kandji Apple MDM Audit Add-on for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10628/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Iru (Kandji) Apple MDM audit log for Splunk: blueprint changes, FileVault and recovery key access, admin activity, CIM Change.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Collects the Iru Endpoint Management (formerly Kandji) tenant audit log into Splunk and maps it to the CIM Change data model. Track blueprint and library changes, access to FileVault and recovery keys, and admin activity across your Apple fleet. Built with the UCC framework: multiple accounts, encrypted tokens, proxy support and KV Store checkpoints.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/ba99ba7c-0206-11f2-83cc-ea76b5343a9a.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:05:34 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10628/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>UK Open Data inputs - v1.2.1+659b873 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/8812/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-uk-open-data/releases/tag/v1.2.1&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Modular inputs for open UK datasets, with a configuration UI. Ingests UK Carbon Intensity (api.carbonintensity.org.uk — half-hourly national intensity + generation mix) and NHS England monthly A&amp;amp;E attendance statistics. No API key. Idempotent, checkpoint-based, safe to run on any interval.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;**UK Open Data** is a UCC-framework built add-on that brings two well-known open UK datasets into Splunk with no API key and no external dependencies beyond outbound HTTPS.
+
+
+**Carbon Intensity** — polls the National Grid ESO Carbon Intensity API (`api.carbonintensity.org.uk`) and indexes, per half-hourly settlement period, the national forecast/actual gCO₂/kWh and intensity band (`carbonintensity:national`) plus the generation mix by fuel type (`carbonintensity:generation`). Ideal for carbon-aware scheduling, ESG dashboards and &amp;quot;greenest time to run&amp;quot; decisions.
+
+
+**NHS A&amp;amp;E (monthly)** — scans the NHS England &amp;quot;A&amp;amp;E Attendances and Emergency Admissions&amp;quot; pages, downloads each monthly CSV you haven&amp;#x27;t already loaded, and indexes one event per provider plus a national TOTAL row (`nhs:ae:monthly`) — type 1/2/other attendances, 4-hour performance and over-4hr counts. Great for healthcare performance and public-sector analytics.
+
+
+Both inputs are **idempotent**: they checkpoint what they&amp;#x27;ve already indexed, so they&amp;#x27;re safe to run on any interval without creating duplicates. Carbon re-emits only un-settled recent periods until their actual value lands; NHS only loads months it hasn&amp;#x27;t seen.
+
+
+Built with the Splunk UCC framework — full configuration UI, per-input index/interval settings, and standard logging.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/b556a32c-0206-11f2-b2d3-9664a051bcee.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:05:18 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8812/#v1.2.1+659b873</guid>
+    </item>
+    <item>
+      <title>JumpCloud Directory Insights and SSO Audit Add-on for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10627/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects JumpCloud Directory Insights events (directory, SSO, RADIUS, LDAP, MDM, systems, admin activity) and maps them to the CIM Authentication and Change data models.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;JumpCloud Directory Insights and SSO Audit Add-on for Splunk collects JumpCloud Directory Insights events (directory, SSO, RADIUS, LDAP, MDM, systems and admin activity) through the Directory Insights API v1 and maps them to the CIM Authentication and Change data models, ready for Splunk Enterprise Security and your dashboards. US and EU regions are supported, and MSP tenants can use a Multi-Tenant Portal key with an Organization ID. Built like the official Splunk add-ons: Account, Proxy and Logging configuration, an Inputs page, API keys stored encrypted, retries with backoff, Retry-After on HTTP 429 and a KV Store checkpoint so restarts resume where they stopped.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/9107befc-0206-11f2-b2d3-9664a051bcee.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:04:17 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10627/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>RewindIOC for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10625/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Retroactive IOC hunting (time-chunked backfill up to 30 days) plus a Near Real-Time watch on newly indexed data. KV Store based, SVC friendly, zero configuration on Splunk Cloud and Enterprise.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;RewindIOC for Splunk answers the first question every analyst asks when a new indicator of compromise appears: was it already in my data? Paste IPs, domains, URLs, SHA-256 / SHA-1 / MD5 hashes, e-mail addresses or users, and RewindIOC walks your history back in bounded time chunks (up to 30 days) instead of running a costly all-index search, while a Near Real-Time lane checks every newly indexed event every 5 minutes. Findings, run journal and cost are tracked in the KV Store. 100% SPL and KV Store, no Python, no custom JavaScript, no external connection: it works out of the box on Splunk Cloud Platform and Splunk Enterprise, and stays SVC friendly.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/64959db2-0206-11f2-8fea-76aa0fb28525.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:02:18 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10625/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Forensic Evidence and Chain of Custody for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10624/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Seal any Splunk search as digital evidence: SHA-256 per row, sealed manifest, chained ledger (chain of custody), RFC 3161 trusted timestamp and one-click re-verification.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Forensic Evidence and Chain of Custody for Splunk turns any Splunk search into court-ready digital evidence. The | evidencepack command runs a search, hashes every result row with SHA-256 and seals the result set in a manifest (case, user, exact search, absolute time range, row count, pack hash). Each manifest is chained to the previous one in a tamper-evident ledger, and its hash can be timestamped by an RFC 3161 Time-Stamping Authority. | evidenceverify re-runs a sealed search and proves the data is unchanged, or checks the whole chain. For forensics, legal holds, HR investigations, NIS2 and DORA incident reports, PCI DSS and ISO 27001 audits. Zero configuration.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/409eeea4-0206-11f2-ac57-a683009bf877.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:01:16 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10624/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Audit Log Integrity for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10623/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Tamper-evident proof of log integrity: hourly SHA-256 hash chain of event counts per index and sourcetype, re-verification, | delete audit trail. For PCI DSS 10, ISO 27001, NIS2 and DORA. Zero configuration.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Audit Log Integrity for Splunk gives tamper-evident, continuous proof that your logs were neither removed nor altered after indexing. Every hour, the event count of every index and sourcetype is hashed with SHA-256 and chained to the previous seal; seals are stored in a KV Store ledger and anchored in an index (no license usage). Sealed hours are re-verified every 2 hours over 7 days to detect deleted events, late arrivals and ledger tampering, and every use of the | delete command is audited. Evidence for PCI DSS requirement 10, ISO 27001 A.8.15, NIS2 and DORA log-retention controls. Zero configuration, tstats only.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/19dc3902-0206-11f2-bd3b-265495825440.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 15:00:42 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10623/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Log Loss Detector Forwarder for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10621/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Canary emitter for Universal and Heavy Forwarders (Linux, Unix, Windows), companion of Log Loss Detector for Splunk. Deploy it with your Deployment Server: no configuration.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Log Loss Detector Forwarder for Splunk is the companion package of Log Loss Detector for Splunk. Deploy it with your Deployment Server to Universal or Heavy Forwarders (Linux, Unix and Windows): every minute it emits 10 numbered canary events (sourcetype pipeline:canary) through the forwarder&amp;#x27;s normal outputs. Log Loss Detector for Splunk on the search head then measures event loss, duplicates and end-to-end latency for each forwarder. No configuration and no Python needed: the emitters are a POSIX shell script and a PowerShell script.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/f3f576ae-0205-11f2-be18-2e5cca75ee97.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 14:59:09 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10621/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Log Loss Detector for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10620/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Measure event loss, duplicates and end-to-end latency of every log pipeline path (UF, HF, SC4S, Cribl, Kafka, HEC, Splunk Cloud) with numbered canary events. Zero configuration.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Log Loss Detector for Splunk proves that no log is lost between your sources and your indexes. Every instance running the app emits 10 numbered canary events per minute; Splunk counts what arrives and reports, per pipeline path (UF, HF, SC4S, Cribl, Kafka, HEC, Splunk Cloud), the event loss as a count and a percentage, duplicate events, end-to-end latency (p95 and max) and silent paths. Unlike volume-based gap detection, a canary has a known expected count, so even a 3% loss on a busy source becomes visible. Zero configuration: dashboards fill in about 10 minutes after installation and three alerts are enabled.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/ce37c0ac-0205-11f2-83cc-ea76b5343a9a.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 14:58:06 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10620/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Hotel PMS Fraud and PCI Audit for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10617/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Insider fraud detections, PCI DSS 10 log review evidence and automatic hotel log discovery for hotel PMS (Oracle OPERA Cloud, OPERA 5, Mews, Cloudbeds, apaleo...), with the Hospitality data model. Zero configuration.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Hotel PMS Fraud and PCI Audit for Splunk detects insider fraud on hotel property management system (PMS) data and produces PCI DSS v4.0 requirement 10 log review evidence. It ships 10 ready-to-use detections (refunds to a different card, points conversion fraud, rate code abuse, actions outside shifts, shared PMS accounts, abnormal comps and no-shows, card number view spikes, mass report exports, privilege changes after password resets), the Hospitality data model, and automatic discovery of hotel logs across all your indexes (OPERA, Mews, Cloudbeds, apaleo, protel, SALTO, ASSA ABLOY, Onity and more). Zero configuration: user working hours and usual rates are learned automatically. Works with Oracle OPERA Cloud and OPERA 5 through the Hotel PMS Add-on for Splunk.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/a8ec7c70-0205-11f2-bd3b-265495825440.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 14:57:03 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10617/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Windows JSON for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10548/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Normalizes JSON-formatted Windows Event Logs (XmlWinEventLog, WinEventLog, and Sysmon) ingested via Cribl or data pipelines so Splunk_TA_windows can perform native CIM mapping without overwriting existing fields.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Windows JSON for Splunk solves a common ingestion challenge when routing Windows Event Logs through modern telemetry pipelines (such as Cribl Stream, Vector, or Fluent Bit) that convert native Windows XML or Classic events into JSON payloads before sending them to Splunk.
+
+Out of the box, Splunk_TA_windows expects flat key-value pairs or native XML structures and fails to extract fields or apply Common Information Model (CIM) tags to nested JSON events. Rather than duplicating or conflicting with official Splunk CIM logic, this lightweight add-on enables automatic JSON key-value extraction (KV_MODE = auto) and maps nested JSON structures (such as Event.EventData.* and Event.System.*) into the exact flat field names expected by Splunk_TA_windows—without overwriting native Windows events or breaking existing Splunk Enterprise Security detections.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/82706b60-0205-11f2-bf09-0a21f01528d3.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 14:56:00 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10548/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>Log to Metric Advisor for Splunk - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10506/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Automatically discover high-value log-to-metric conversion candidates, preview metric schemas, generate deployment-ready configuration add-ons, and convert legacy SPL dashboards to mstats to optimize Splunk storage and search performance.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Log to Metric Advisor for Splunk automatically analyzes your Splunk environment to identify high-volume, numeric, and time-series log sourcetypes that are ideal candidates for conversion into Splunk Metrics.
+
+Organizations often ingest repetitive telemetry, performance counters, and infrastructure logs into standard event indexes, leading to excessive license consumption, high storage overhead, and slow search performance. Converting eligible log streams into metrics significantly reduces storage footprint and accelerates dashboard rendering using mstats.
+
+Out of the box, Log to Metric Advisor for Splunk:
+- Automatically profiles sourcetypes, field cardinality, numeric measures, and search usage right after installation with zero manual configuration required.
+- Ranks conversion candidates with an actionable readiness score and previews the resulting metric schema (measures and dimensions).
+- Generates ready-to-deploy Splunk configuration packages (props.conf, transforms.conf, and metrics.conf) for seamless ingestion-time log-to-metric conversion.
+- Assists in migrating existing SPL dashboards to high-speed mstats queries.
+
+Fully compatible with both Splunk Enterprise and Splunk Cloud Platform.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/5d07f410-0205-11f2-be18-2e5cca75ee97.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 14:54:56 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10506/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>A2Z Data Quality Advisor - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10505/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Finds data quality problems per sourcetype (line breaking, timestamps, latency, HEC, metadata, volume, field extraction, CIM compliance, secrets in clear) and generates the fixes as a cumulative app: download it, deploy it to Splunk Cloud through ACS, or push it to GitLab.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Bad data quality silently breaks Splunk: truncated or merged events, wrong timestamps and time zones, indexing latency, HEC errors, generic sourcetypes, missing field extractions and data that does not match the CIM data models, so Enterprise Security correlation searches and dashboards miss events. Finding and fixing these problems by hand, sourcetype by sourcetype, takes days.
+
+A2Z Data Quality Advisor analyses your sourcetypes with 34 checks across 9 families (parsing, timestamp, latency, HEC, metadata, volume, fields, CIM, sensitive data), gives each sourcetype a quality score with a plain-English description of its problems and evidence, and generates the configuration that fixes them: props.conf, transforms.conf, field aliases, calculated fields, eventtypes and tags.
+
+Fixes are reviewed before anything is deployed and are packaged as one cumulative, versioned fixes app that you can download as a tar.gz, deploy to Splunk Cloud through ACS, or push to GitLab as a merge request for CI/CD deployment. A built-in CIM mapping editor helps you map source fields to CIM data models. An optional AI assistant (bring your own Anthropic or OpenAI-compatible key) is disabled by default.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/36210922-0205-11f2-bf09-0a21f01528d3.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 14:53:52 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10505/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>OTel Fleet Monitor for AWS - v1.3.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10396/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Inventory, health and configuration drift for OpenTelemetry Collectors on Amazon EKS and ECS, directly in Splunk Platform. Finds silent collectors, dropped telemetry, outdated versions, plaintext secrets and differences between expected and applied collector configuration.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;OpenTelemetry Collectors are now the backbone of telemetry pipelines on AWS, but most teams cannot answer basic questions about their own fleet: How many collectors run on EKS and ECS? Which ones stopped sending data? Which ones drop spans, metrics or logs? Which versions are outdated? Is the configuration that actually runs the one we expect?
+
+OTel Fleet Monitor for AWS answers these questions in Splunk Platform (Splunk Enterprise and Splunk Cloud Platform), without requiring Splunk Observability Cloud.
+
+1. Inventory
+A modular input calls read-only AWS APIs (ECS, EKS, SSM, STS) and the read-only Kubernetes API of each EKS cluster to discover every collector: ECS services and tasks, DaemonSets, Deployments, StatefulSets, pods, ConfigMaps, OpenTelemetryCollector custom resources and EKS add-ons such as ADOT. Clusters without any collector are reported.
+
+2. Health
+The inventory is cross-checked with the collector internal telemetry (otelcol_* metrics):
+- Silent collectors: running on AWS but no longer reporting (SILENT, NEVER_REPORTED, NOT_INVENTORIED).
+- Dropped data: refused, dropped and failed-to-export items by stage, signal and component, plus exporter sending-queue saturation.
+- Versions: CURRENT, OUTDATED, OBSOLETE, UNSUPPORTED or UNPINNED (latest tag), based on a version policy fed by GitHub releases and on AWS add-on versions.
+
+3. Expected vs applied configuration
+Define expected rules (version, config hash, required or forbidden components) per account, cluster, namespace or workload. The app compares them with the configuration really applied, detects instances still running an older configuration (previous task definition revision, pods started before the last ConfigMap change) and flags bad practices such as a missing memory_limiter, disabled retry or sending queue, disabled TLS verification and plaintext secrets.
+
+Included: 8 dashboards, 9 alerts (shipped disabled), KV store reference data, outbound proxy support. All AWS and Kubernetes calls are read-only; secrets are stored encrypted in Splunk and never indexed.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/0f4f9e80-0205-11f2-bd3b-265495825440.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 14:52:47 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10396/#v1.3.0</guid>
+    </item>
+    <item>
+      <title>A2Z Python Upgrade - v1.3.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10395/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Scan every installed Splunk app for Python 3.13, jQuery 3.5 and Splunk Cloud vetting blockers, get plain-English explanations, and generate patched packages you can download or deploy to Splunk Cloud (ACS), Splunk Enterprise or Git.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;A2Z Python Upgrade finds and fixes the Python 3.13, jQuery 3.5 and Splunk Cloud (AppInspect) blockers in every app installed on your Splunk platform.
+
+Splunk 10.2 introduced the Python 3.13 runtime and removed Node.js, and AppInspect now fails any Python extension point (inputs, search commands, REST handlers, alert actions, lookups) that does not declare python.required with 3.13. Many installed apps, especially unmaintained ones, are no longer compatible.
+
+The app scans all installed apps (and, on Splunk Enterprise, deployment server, cluster manager and SHC deployer apps) against 34 rules, explains every finding in plain English with the related AppInspect check, and generates a patched package with all safe fixes applied: python.required, splunklib upgrade, removed Python APIs, Simple XML version 1.1, bundled jQuery, packaging issues. Patched apps can be downloaded, installed through ACS on Splunk Cloud, installed on Splunk Enterprise, or pushed to GitLab/GitHub.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/e9ede20a-0204-11f2-8fea-76aa0fb28525.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 14:51:41 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10395/#v1.3.0</guid>
+    </item>
+    <item>
+      <title>A2Z AI Builder - v1.1.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10392/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New app icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Describe a dashboard, cockpit or alert in plain language, preview it live on your data, refine it by chatting and deploy it to Splunk, Splunk Observability Cloud or GitLab. Bring your own LLM: OpenAI-compatible, local models, Anthropic, Azure or Bedrock.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;A2Z AI Builder turns a request written in plain language into a working Splunk dashboard, cockpit or alert, for use with Splunk® Enterprise and Splunk Cloud Platform. Building good dashboards and alerts takes time and SPL expertise; this app lets any analyst describe what they need, see the result running live on their own data with their own permissions, refine it by chatting, and deploy it in one click.
+
+Three modes:
+- Splunk (logs): Dashboard Studio or Simple XML cockpits built from the indexes you can search, with filters on index, sourcetype, host and service, every KPI your data allows, and a catalogue of every alert that fits your logs.
+- Observability: Splunk Observability Cloud dashboards and detectors in SignalFlow (Infrastructure, APM, RUM, Synthetics, Kubernetes, SLOs), previewed on your organisation and deployed through the API or exported as Terraform.
+- Mixed: logs and metrics in one Splunk dashboard, correlated on host and service, with correlated alerts.
+
+Bring your own model: any OpenAI-compatible endpoint (OpenAI, DeepSeek, OpenRouter, Groq, and local servers such as LM Studio, Ollama, vLLM or llama.cpp), Anthropic, Azure OpenAI and AWS Bedrock, with retries, failover between providers, prompt caching and Splunk&amp;#x27;s proxy settings.
+
+Security first: API keys stored in storage/passwords, admin-only settings, no event samples sent to the model by default, full audit trail in _internal, no telemetry.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/597561b2-0204-11f2-b2d3-9664a051bcee.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 14:50:08 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10392/#v1.1.0</guid>
+    </item>
+    <item>
+      <title>AirSpace Watch TA (tar1090 / dump1090) - v1.1.1+4978b8b [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/9301/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-airspace-watch/releases/tag/v1.1.1&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Splunk modular input that polls a local tar1090 / dump1090-fa receiver and emits one Splunk event per aircraft on every poll cycle. It is the production data source for our AirspaceWatch dashboard but could be used for a variety of logging/monitoring of Air traffic with an external ADS-B device &amp;amp; tar1090 and/or Vessel traffic if integrated with AIS.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Splunk modular input that polls a local tar1090 / dump1090-fa receiver and emits one Splunk event per aircraft on every poll cycle. It is the production data source for our AirspaceWatch dashboard but could be used for a variety of logging/monitoring of Air traffic with an external ADS-B device &amp;amp; tar1090 and/or Vessel traffic if integrated with AIS.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 14:41:48 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/9301/#v1.1.1+4978b8b</guid>
+    </item>
+    <item>
+      <title>Amazon EventBridge Alert Action for Splunk - v1.2.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10640/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Alert action and Enterprise Security adaptive response that sends Splunk alert results to an Amazon EventBridge event bus (PutEvents), to trigger Lambda, Step Functions, SNS, SQS or any EventBridge target. Access keys, EC2 instance role or AssumeRole, proxy support.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Adds the &amp;quot;Send to Amazon EventBridge&amp;quot; alert action (also available as an Enterprise Security adaptive response action). Splunk alert results become EventBridge events, so any EventBridge rule can route them to Lambda, Step Functions, SNS, SQS, API destinations or another account&amp;#x27;s event bus: automated remediation, ticketing, chat notifications or SOAR workflows triggered directly from Splunk searches. Authentication with access keys, EC2 instance role (IMDSv2) or STS AssumeRole (cross-account, external ID), proxy support, batching and retries. Compatibility: Splunk Enterprise and Splunk Cloud 9.0+, Splunk Enterprise Security 7/8. Install on search heads only. AppInspect cloud checks passed.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/c9e99b8a-fee8-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 14:40:55 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10640/#v1.2.0</guid>
+    </item>
+    <item>
+      <title>Windows Protected Event Log Decryptor for Splunk - v1.2.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10639/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Search-time decryption of Windows Protected Event Logging (PowerShell script block logging 4104 and other CMS-encrypted event data) with the | pedecrypt command. Private keys stay encrypted in Splunk, decryption happens on the search head only, access is restricted by role and audited. Pure Python (AES, 3DES, RSA PKCS#1/OAEP).&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Windows Protected Event Logging encrypts sensitive event data (PowerShell script block logging, event 4104, and any producer using it) with a public certificate distributed by GPO, so that credentials typed in scripts are not readable on the endpoint or in Splunk. This add-on lets authorised analysts decrypt that content at search time with the | pedecrypt command, without ever indexing plaintext. Private keys stay encrypted in Splunk storage/passwords, decryption runs on the search head only, access is restricted by role and every decryption is audited. Pure Python CMS implementation (RSA PKCS#1 v1.5/OAEP key transport, AES-128/192/256-CBC and 3DES-CBC), no compiled library: compatible with Splunk Enterprise and Splunk Cloud (AppInspect cloud checks passed).&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/6c4cc8a8-fee8-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 14:40:36 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10639/#v1.2.0</guid>
+    </item>
+    <item>
+      <title>Windows OpenSSH Add-on for Splunk - v1.2.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10655/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects and parses the logs of the OpenSSH server built into Windows (OpenSSH/Operational event log or sshd.log) and maps them to the CIM Authentication data model: successful and failed logins, invalid users, authentication methods, key fingerprints, brute force and disconnections.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Collects and parses the logs of the OpenSSH server built into Windows (OpenSSH/Operational event log channel or sshd.log file) and maps them to the CIM Authentication data model: successful and failed logins, invalid users, publickey / password / keyboard-interactive methods, key fingerprints, brute force (maximum authentication attempts), AllowUsers / DenyUsers refusals and disconnections.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/69c3eaee-fee8-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 14:40:20 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10655/#v1.2.0</guid>
+    </item>
+    <item>
+      <title>Microsoft AD FS Add-on for Splunk - v1.2.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10654/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Parses Microsoft Active Directory Federation Services (AD FS 2016, 2019, 2022) security audit events (1200-1207, 1210, 411, 516...) and the AD FS Admin log, and maps them to the CIM Authentication and Change data models: user, source IP behind the Web Application Proxy, relying party, authentication method, MFA, failure reason, network location.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Parses Microsoft Active Directory Federation Services (AD FS 2016, 2019, 2022) security audit events (1200-1207, 1210, 411, 516...) and the AD FS Admin log, and maps them to the CIM Authentication and Change data models: user, source IP behind the Web Application Proxy, relying party, authentication method, MFA, failure reason, network location. Works with the Windows events you already collect with the Splunk Add-on for Microsoft Windows.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/c7e566de-fee8-11f1-9f88-2a550a7f19fd.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 14:39:32 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10654/#v1.2.0</guid>
+    </item>
+    <item>
+      <title>AI Agent Radar Add-on - v1.2.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/10477/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Normalizes AI coding agent telemetry (Claude Code, Codex CLI, GitHub Copilot coding agent) into one Agent_Tool_Call data model, so your SOC can search, correlate and detect agent tool calls, permission decisions, safety events and MCP server activity across vendors. Splunk Cloud and Splunk Enterprise.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;AI coding agents now run shell commands, edit files, call MCP servers and push code on developer workstations and CI runners. Each vendor reports this activity in its own format, so most SOCs cannot answer simple questions: which agents run where, what did they execute, who approved it, and which MCP servers are they connected to?
+
+AI Agent Radar Add-on turns that telemetry into one normalized data model, Agent_Tool_Call, with five datasets: Tool Calls, Permission Decisions, Safety Events, Permission Mode Changes and MCP Server Connections.
+
+Supported sources:
+- Anthropic Claude Code: OpenTelemetry log events (tool_result, tool_decision, safety_event, permission_mode_changed, mcp_server_connection)
+- OpenAI Codex CLI: OpenTelemetry log events (codex.tool_result, codex.tool_decision)
+- GitHub Copilot coding agent: GitHub audit log events with actor_is_agent=true, as collected by the Splunk Add-on for GitHub
+
+Key features:
+- One sourcetype (ai_agent:otel) for all agents; the vendor is detected at search time, so it works on Splunk Cloud without parse-time routing
+- Common fields across vendors: agent_name, agent_session_id, tool_name, tool_type, tool_args, mcp_server, tool_decision, tool_decision_source, permission_mode, status, user, dest
+- Versioned mapping aligned with the OpenTelemetry GenAI semantic conventions
+- Ready-to-deploy configuration: Claude Code managed settings, Codex config, OpenTelemetry Collector pipeline to HEC
+- Privacy by default: no prompt or response content is mapped
+- No credentials stored, no data collection scripts: search-time knowledge objects only
+
+This add-on is the data layer for AI Agent Radar (inventory, detections and dashboards) and can be used on its own with Splunk Enterprise Security correlation searches.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/c9e64ce6-fee8-11f1-be18-2e5cca75ee97.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 14:39:03 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/10477/#v1.2.0</guid>
+    </item>
+    <item>
+      <title>Chart Screenshot alert action - v1.2.1+cf86c9e [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/8817/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/viz-alert-snapshot/releases/tag/v1.2.1&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Send rich notifications containing screenshots of your visualisations&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Turn a Splunk alert&amp;#x27;s results into a real Splunk visualization image and deliver it where your team actually looks, with email, Telegram, Slack and Teams notifications - rendered server-side with Splunk&amp;#x27;s own bundled headless Chromium. No external browser, no bundled binary.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 13:01:39 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8817/#v1.2.1+cf86c9e</guid>
+    </item>
+    <item>
+      <title>Stock market data collector - v1.2.1+831c810 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/7706/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Release notes: https://github.com/livehybrid/TA-stocks/releases/tag/v1.2.1&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Pull data into Splunk using AlphaVantage, Tiingo or Vanguard for your desired stocks, commodities and crypto.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/static/image/default_icon.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Will Searle</dc:creator>
+      <pubDate>Sun, 27 Dec 2026 12:23:58 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/7706/#v1.2.1+831c810</guid>
+    </item>
     <item>
       <title>Credentials Hunting App - v1.2.1 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/10142/</link>
@@ -49,505 +727,6 @@ The scanner operates as a scripted input that runs continuously but performs act
       <guid>https://splunkbase.splunk.com/app/5816/#v3.1.0</guid>
     </item>
     <item>
-      <title>OpenShift and Kubernetes Monitoring with OpenTelemetry - v2.0.6 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/9418/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Version 2.0.6
-
-
-
-Version 2.0 is a full rebuild of the app. It is faster, covers more, and every panel can be changed in the Dashboard Studio editor.
-
-
-
-BREAKING CHANGE: READ BEFORE YOU UPGRADE FROM 1.x
-
-
-
-Metrics now live in a metrics index. Version 1.x read metrics from an event index. Version 2.0 reads them with mstats from a metrics index. Create a metrics index, point the Splunk OpenTelemetry Collector at it, and enter its name on the app's Setup page.
-
-
-
-Pages you saved in the editor under 1.x hide the new pages. If you saved any page of this app in the dashboard editor, remove your saved copy after the upgrade, otherwise you keep seeing the old page.
-
-
-
-The collector values changed. Use the sample files shipped in the app's samples folder (values-kubernetes.yaml and values-openshift.yaml). They were written for Splunk OpenTelemetry Collector chart 0.166.0.
-
-
-
-WHAT IS NEW
-
-
-
-Setup page. Set the metrics, logs and audit indexes in one place, with a &quot;Check for data&quot; button.
-
-
-
-Much faster pages. Metrics use mstats, logs and events use tstats on indexed fields, and the audit log uses a data model. In our lab a full set of nine pages needed about a tenth of the search time of version 1.x.
-
-
-
-Nine rebuilt pages: Overview, Nodes, Control plane, Workloads, Pods, Resource usage, Events, Logs and Audit.
-
-
-
-Several clusters side by side. The Overview lists every cluster with its nodes, namespaces, pods and deployments. A click selects one.
-
-
-
-Click through everywhere. From a number to the workload, to the pod, to its logs, and from there to the raw events in Search.
-
-
-
-Clear health wording. Healthy tiles read &quot;All OK&quot; in green. Missing data reads &quot;No data&quot; in grey.
-
-
-
-Real pod status. A crash looping pod shows as &quot;Not ready&quot;, not &quot;Running&quot;.
-
-
-
-Logs without guessing. Log levels are shown only where the line states one. Filters for node, namespace, pod, container, output and level.
-
-
-
-Control plane page. Data freshness per cluster, component filter, the latest error and warning lines, and collector health.
-
-
-
-Audit page. Who changed what, denied requests, requests by source address and by namespace, filters for verb and response code.
-
-
-
-Auto refresh is your choice. Off by default, selectable on every page.
-
-
-
-Editor friendly. Colours, columns and layout use only native Dashboard Studio settings, so you can adjust any panel without editing source.
-
-
-
-NOTES
-
-
-
-The audit data model ships with acceleration switched off. Switch it on for fast Audit pages.
-
-
-
-Tested on Splunk Enterprise 10.9 with Kubernetes (kind and k3s). OpenShift specific settings in the sample file were not tested on a live OpenShift cluster.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Kubernetes and OpenShift monitoring dashboards for data from the Splunk OpenTelemetry Collector.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Monitoring dashboards for Kubernetes and OpenShift clusters instrumented with the Splunk OpenTelemetry Collector. Nine linked Dashboard Studio dashboards cover cluster overview, nodes, control plane, workload health, pods, resource usage vs limits, application logs, Kubernetes events, and the API audit trail, with drilldowns from cluster down to individual pod logs and on to the raw events in Search. Several clusters are shown side by side. Works over standard HEC ingestion: metrics go to a metrics index, logs and the audit log to event indexes, and a Setup page sets the index names, with no dashboard edits required. Every panel uses native Dashboard Studio settings, so it can be changed in the editor.
-See Details for the collector values file and setup steps.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/72279892-01c3-11f2-be18-2e5cca75ee97.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Waleed Abosree</dc:creator>
-      <pubDate>Sun, 27 Dec 2026 07:18:12 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/9418/#v2.0.6</guid>
-    </item>
-    <item>
-      <title>System Messages Aggregator for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10803/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icons.
-* Changed: display name no longer starts with Splunk (trademark guidelines). The app ID is unchanged.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;All system messages and bulletins of all search heads in one place: deduplicated, filtered by severity and pattern, with history, acknowledgement, muting rules and Teams or e-mail alerts.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Splunk messages appear only on the search head that raised them, disappear when someone dismisses them and cannot be filtered. This app collects the messages of every search head every 5 minutes into the KV Store, deduplicates them, keeps their history (first and last seen, how often), lets you acknowledge them, mute patterns you do not care about, and alert on new critical messages.
-
-Pages:
-- Overview: flow map search heads → message types → severity
-- Acknowledge: bulk acknowledge, dry run
-- Mute rules: patterns to mute
-- History: every message
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/fac367b6-fe63-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:34:40 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10803/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>VMware Guest Disk Capacity for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10804/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Disk space inside every VM, without agents: partitions seen by VMware Tools per vCenter, cluster, host and VM, partitions above 80/90%, growth per day and the number of days before each partition is full.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Splunk VMware add-ons report datastore usage, but a VM can fill its C:\ or / long before the datastore is full. With *VMware Guest Disk Capacity Add-on for Splunk* (vCenter REST API, VMware Tools), this app shows every guest partition, its fill rate, a linear forecast of the days left before it is full and the VMs for which vCenter has no guest data (Tools not running).
-
-Pages:
-- Overview: KPIs, 3D flow map vCenter → hosts → VMs
-- Forecast: days left before each partition is full
-- Partitions: every guest partition with filters
-- Coverage: VMs without guest data and how to fix it
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/17fa35c6-fe64-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:34:40 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10804/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Deployment Topology and Upgrade Path Validator for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10796/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New: tab bar with icons on every page.
-* New: 3D flow map with stacked layers, icons, animated flows and incident badges (replaces the rotating graph).
-* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Map the role and version of every Splunk instance, view clusters in one place and check forwarder and upgrade compatibility.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Reads the server info of every instance the search head can reach, the indexer and search head cluster members and the deployment clients, then lays them out by role and version. Compatibility checks flag forwarders newer than the indexers, mixed versions inside a cluster and the upgrade paths you record in the app.
-
-Pages:
-- Overview: roles, versions, clusters, forwarders
-- Upgrade plan: versions vs recorded paths
-- Guide: how to use
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/dceaf1fa-fe63-11f1-9f88-2a550a7f19fd.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:32:48 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10796/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Duplicate Event and Field Detector for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10795/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New: tab bar with icons on every page.
-* New: 3D flow map with stacked layers, icons, animated flows and incident badges (replaces the rotating graph).
-* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Find duplicated events (HEC useACK retries, double inputs) and fields counted twice by indexed and search-time extraction.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Duplicated events inflate licence use and skew detections; fields extracted both at index time and at search time show doubled counts. An hourly sampled scan measures duplicates on the busiest sourcetypes, and two pages check one sourcetype in depth and point to the props or fields setting to change.
-
-Pages:
-- Overview: duplicate rate per sourcetype
-- Scan a sourcetype: duplicate groups
-- Field duplicates: doubled fields
-- Guide: how to use
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/c022c23c-fe63-11f1-8fea-76aa0fb28525.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:32:22 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10795/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>ES Dynamic Finding Action for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10794/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New: tab bar with icons on every page.
-* New: 3D flow map with stacked layers, icons, animated flows and incident badges (replaces the rotating graph).
-* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Adaptive response that builds notables/findings from result fields: dynamic status, severity, annotations, next steps, grouping and conditional creation.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Add the **Dynamic Finding** action to any correlation search. Each result row becomes a finding whose title, status, urgency, owner, MITRE annotations and next steps can use $result.field$ substitution. Rows can be grouped (one finding per group with a count), and a condition decides whether a finding is created or only a risk event is written.
-
-Pages:
-- Overview: what the action created
-- Guide: how to configure the action
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/a276ffe6-fe63-11f1-b7ab-5e2ac0f5235b.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:32:16 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10794/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>ES Disposition and Status Manager for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10793/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New: tab bar with icons on every page.
-* New: 3D flow map with stacked layers, icons, animated flows and incident badges (replaces the rotating graph).
-* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Create, rename, describe, hide and order Enterprise Security dispositions and statuses, also on Splunk Cloud.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Manage reviewstatuses.conf from a page instead of a support ticket: add or rename dispositions, edit descriptions, disable default codes, keep a display order and categories, and see how each disposition is used.
-
-Pages:
-- Overview: usage of each disposition, 3D map
-- Manage: create or update, dry run first
-- Guide: how to use
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/75736ba6-fe63-11f1-be61-6e37ce15d128.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:31:49 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10793/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>HEC Token Inventory and Connection Audit for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10792/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New: tab bar with icons on every page.
-* New: 3D flow map with stacked layers, icons, animated flows and incident badges (replaces the rotating graph).
-* Fixed: searches that filtered after a macro ending in a calculation were invalid and returned an error.
-* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Inventory of HEC tokens with their full endpoint URL, usage, failed connections and errors during indexer restarts.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Lists every HTTP Event Collector token with its index, sourcetype, acknowledgement setting and the exact endpoint senders must use, then shows requests, events and failures per token and the errors returned while indexers restart. Token values are never displayed: only the last four characters, to tell tokens apart.
-
-Pages:
-- Overview: inventory, usage and failures
-- Guide: how to use
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/583d9994-fe63-11f1-9f88-2a550a7f19fd.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:31:45 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10792/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Incident Hygiene Enforcer for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10791/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New: tab bar with icons on every page.
-* New: 3D flow map with stacked layers, icons, animated flows and incident badges (replaces the rotating graph).
-* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Enforce SOC hygiene rules on ES notables: no closing without owner or disposition, notes on updates, reassignment and reopen locks.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Detects and fixes the triage shortcuts that hurt SOC data quality: notables closed while unassigned or without a disposition, status changes without a comment, ownership taken over minutes after someone self-assigned, closed notables reopened, and bulk edits larger than your limit. Every violation can be reopened automatically (dry run by default).
-
-Pages:
-- Overview: violations, 3D analysts → rules → urgency
-- Enforce: reopen violations, dry run first
-- Guide: how to use
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/3d5f5018-fe63-11f1-802f-0261b9e810af.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:31:15 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10791/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Index Alias Manager for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10790/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New: tab bar with icons on every page.
-* New: 3D flow map with stacked layers, icons, animated flows and incident badges (replaces the rotating graph).
-* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Index aliases as generated macros: one name points to several local or federated indexes, usable in every app.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Define an alias (for example firewall) and the indexes behind it (local or federated: indexes). The app writes a global macro idx_firewall that expands to (index=a OR index=b), so searches survive index renames and can span several stacks.
-
-Pages:
-- Overview: aliases and their use
-- Aliases: define aliases
-- Sync macros: write idx_ macros
-- Guide: how to use
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/20f6de8c-fe63-11f1-802f-0261b9e810af.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:31:03 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10790/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Ingest Actions Ruleset Manager for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10789/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New: tab bar with icons on every page.
-* New: 3D flow map with stacked layers, icons, animated flows and incident badges (replaces the rotating graph).
-* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Name, clone, rename and export Ingest Actions rulesets and their rules (props RULESET and transforms).&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Ingest Actions keeps rulesets as props.conf RULESET entries pointing to transforms with generated names. This app lists every ruleset with its rules, gives rules readable names, clones a ruleset to a new source or sourcetype, and exports the configuration as text.
-
-Pages:
-- Overview: rulesets and rules
-- Clone: copy a ruleset
-- Rename rule: readable rule names
-- Guide: how to use
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/02b4ddc0-fe63-11f1-843a-4ec5927487d7.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:30:44 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10789/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>ES Investigation Timeline Builder for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10788/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New: tab bar with icons on every page.
-* New: 3D flow map with stacked layers, icons, animated flows and incident badges (replaces the rotating graph).
-* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Build investigation timelines from events, correct note times, find the raw event behind a data model entry, and reuse finding templates.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Add events or notes to an investigation timeline with the time they really happened (not the time you typed them), pull the raw event behind any data model result, and keep templates for findings you create by hand.
-
-Pages:
-- Overview: timelines activity
-- Timeline: add entries with their real time
-- Raw from data model: raw events of a data model entry
-- Templates: manual finding templates
-- Guide: how to use
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/e5fa0570-fe62-11f1-802f-0261b9e810af.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:30:36 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10788/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Session Manager for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10781/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New: tab bar with icons on every page.
-* New: 3D flow map with stacked layers, icons, animated flows and incident badges (replaces the rotating graph).
-* Fixed: searches that filtered after a macro ending in a calculation were invalid and returned an error.
-* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;List active Splunk Web sessions, end all sessions of a user, see last logins and concurrent sessions.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Admins can see who is connected, from how many places, and end every session of a user at once (after a password change, a departure or a suspected takeover). Every user sees their own last logins. Session keys never leave the server: the command looks them up and ends them itself.
-
-Pages:
-- Overview: sessions and logins
-- End sessions: end all sessions of a user
-- My logins: your own history
-- Guide: how to use
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/c7891f90-fe62-11f1-be18-2e5cca75ee97.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:28:53 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10781/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>SOAR Case Analytics and Timeline for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10780/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New: tab bar with icons on every page.
-* New: 3D flow map with stacked layers, icons, animated flows and incident badges (replaces the rotating graph).
-* Fixed: the open high severity count also included closed critical cases.
-* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Dashboards, incident timelines and case reports on Splunk SOAR containers, artifacts and playbook runs.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Build the SOAR dashboards SOAR itself does not let you build: a timeline per incident (container, artifacts, notes, playbook and action runs in time order), customizable case reports, and home widgets for SOC leads. The app reads the data that the Splunk App for SOAR already sends to Splunk.
-
-Pages:
-- Overview: KPIs, 3D map owners → labels → severity, open cases
-- Case timeline: one container in time order
-- Case reports: filterable case report
-- Guide: how to use the app
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/a956798c-fe62-11f1-843a-4ec5927487d7.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:28:47 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10780/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Summary Indexing Toolkit for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10779/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New: tab bar with icons on every page.
-* New: 3D flow map with stacked layers, icons, animated flows and incident badges (replaces the rotating graph).
-* Fixed: with no summary search the skipped count included every scheduled search.
-* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;kvformat command to control field quoting before collect, plus a view of summary index volume and searches.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The collect command quotes values that contain minor breakers, which changes how the fields are extracted later. The kvformat command writes a _raw line with the quoting you choose (minimal, always or never), to send with collect output_format=raw. The dashboards show which scheduled searches write to summary indexes and the volume they create.
-
-Pages:
-- Overview: summary searches and volume
-- Guide: kvformat usage
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/8af53cf8-fe62-11f1-be18-2e5cca75ee97.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:28:26 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10779/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>ES Threat Match Extensions for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10778/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New: tab bar with icons on every page.
-* New: 3D flow map with stacked layers, icons, animated flows and incident badges (replaces the rotating graph).
-* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Threat matching with cim_entity_zone (including a default zone) and IPv6 CIDR indicators, with editable match searches.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Adds zone-aware threat matching for multi-tenant or overlapping networks and matches IPv6 CIDR indicators, which the default framework skips. Matches are stored in a KV store collection and shown with the indicator source.
-
-Pages:
-- Overview: matches per zone and source
-- Guide: how to enable matching
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/6e9f13d0-fe62-11f1-843a-4ec5927487d7.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:28:19 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10778/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Wallboard and Kiosk Mode for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10777/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New: tab bar with icons on every page.
-* New: 3D flow map with stacked layers, icons, animated flows and incident badges (replaces the rotating graph).
-* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Replacement for Splunk TV: rotate dashboards on wall screens in full-screen view-only mode and keep the session alive.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Build a playlist of dashboards (any app, Classic or Studio), open the wall page on the screen&amp;#x27;s browser and the dashboards rotate full screen, without the Splunk bar, app bar or edit buttons. The page refreshes the session in the background so the wall does not log out, and reloads each dashboard so data stays current.
-
-Pages:
-- Overview: playlist and walls running
-- Playlist: dashboards and durations
-- Open the wall: full-screen rotation
-- Guide: how to use
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/52c69ec6-fe62-11f1-be61-6e37ce15d128.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:28:02 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10777/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Knowledge Bundle Optimizer for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10755/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Knowledge bundle size by app, lookup and file, growth over time, lookups to exclude or move to KV Store, warning before the 3 GB limit, replication history and a proposed distsearch.conf.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;A knowledge bundle over the limit stops search heads from pushing new knowledge to the indexers, and ES lookups are the usual cause. This app reads the bundle replication metrics and warnings, ranks apps and lookups by size, tracks growth, lists KV collections replicated to the indexers, warns well before the limit (3 GB on Splunk Cloud, maxBundleSize on Enterprise) and writes the [replicationDenylist] stanzas to review, in dry run.
-
-Pages:
-- Overview: flow map apps → lookups → size
-- Growth: bundle size and replication history
-- KV replicated: collections in the bundle
-- Proposal: replicationDenylist stanzas, dry run
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/36ba3fe4-fe62-11f1-9f88-2a550a7f19fd.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:21:51 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10755/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>IOC Sweep Accelerator for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10754/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Sweep thousands of IOCs over 90 days in seconds: a daily compact summary of observables from the accelerated CIM data models, matched against ES threat intel and your own watchlist.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Searching a large IOC list over months with raw searches is slow and expensive. Every night this app writes one compact row per observable per day (IP, domain, URL, hash, e-mail, with data model, field, count, first and last seen) using tstats on the accelerated CIM data models, into the default summary index. A sweep then reads this summary instead of the raw data: 90 days of thousands of IOCs in seconds. Each hit drills down to the exact tstats search and can raise an ES finding.
-
-Pages:
-- Overview: KPIs, flow map sources → IOC types → data models
-- Sweep now: ad hoc IOC list over 90 days
-- Hit detail: exact data model events of one observable
-- Coverage: summary coverage by day and data model
-- Watchlist: your own IOCs
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/fce673d2-fe61-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:21:27 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10754/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Investigation Team Collaborators for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10753/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Add a whole team as investigation collaborators in one click, shown by full name, with automatic assignment rules, on-call rotation and capability audit for ES.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;ES lets you add collaborators one by one, by user name. This app defines teams (from a Splunk role, a SAML group or a list), adds every member of a team to an investigation at once, shows full names everywhere, assigns new investigations automatically by type, urgency or detection (to the whole team or round-robin to the on-call analyst) and audits which roles can create or manage investigations.
-
-Pages:
-- Overview: flow map teams → analysts → investigations
-- Teams: teams from roles, SAML groups or lists
-- Add team: add a team to an investigation, dry run
-- Rules: automatic assignment rules
-- Capabilities: who can create and manage investigations
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/dfafc1d8-fe61-11f1-9f88-2a550a7f19fd.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:21:01 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10753/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Investigation Lifecycle Manager for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10750/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Manage ES 8 investigations end to end: manual artifacts, split above 100 findings, findings in several investigations, open/closed filters, purge of empty or test investigations, confidential investigations with access audit.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;ES 8 investigations hold up to 100 findings, accept artifacts only from findings, cannot be filtered or deleted easily and are visible to every analyst. This app adds artifacts by hand, splits large investigations, flags findings attached to several investigations, gives open/closed views, purges empty or test investigations in dry run, and tracks confidential investigations: named readers and an alert when someone else opens them.
-
-Pages:
-- Overview: flow map owners → investigations → status
-- Filters: open and closed views
-- Artifacts: add observables by hand
-- Split: split above 90 findings
-- Purge: delete empty or test investigations
-- Confidential: named readers and access audit
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/a3af5af4-fe61-11f1-b7ab-5e2ac0f5235b.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:20:33 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10750/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Investigation Multi-Value Fields for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10751/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Multi-select, date/time and dependent drop-down custom fields for ES 8 investigations, synced into the native fields, with reporting by value.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;ES 8 custom fields hold one value and few types. This app adds the field types SOCs ask for: multi-select lists, date and time, and lists that depend on another field. Values are kept in the app (KV Store) and pushed into the native investigation field as a joined list through the ES REST API, so they stay visible in Mission Control. Every value can be reported and filtered on.
-
-Pages:
-- Overview: flow map fields → values → investigations
-- Edit values: set several values, validated
-- Definitions: field types and options
-- Push to ES: write into native fields, dry run
-- Report: investigations by value
-
-Works right after installation, no setup required. Compatible with Splunk Enterprise, Splunk Cloud Platform and Splunk Enterprise Security. Alerts ship disabled and support Email, Microsoft Teams (webhook) and ServiceNow actions.
-
-Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/c1718256-fe61-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:20:32 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10751/#v1.1.0</guid>
-    </item>
-    <item>
       <title>Dropbox Business Audit Add-on for Splunk - v1.2.0 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/10660/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icon and logo.
@@ -556,22 +735,6 @@ Developer supported. Contact: ali.zemour@gmail.com&lt;/p&gt;&lt;img height=&quot
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
       <pubDate>Sat, 26 Dec 2026 22:17:33 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/10660/#v1.2.0</guid>
-    </item>
-    <item>
-      <title>Windows OpenSSH Add-on for Splunk - v1.2.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10655/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects and parses the logs of the OpenSSH server built into Windows (OpenSSH/Operational event log or sshd.log) and maps them to the CIM Authentication data model: successful and failed logins, invalid users, authentication methods, key fingerprints, brute force and disconnections.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Collects and parses the logs of the OpenSSH server built into Windows (OpenSSH/Operational event log channel or sshd.log file) and maps them to the CIM Authentication data model: successful and failed logins, invalid users, publickey / password / keyboard-interactive methods, key fingerprints, brute force (maximum authentication attempts), AllowUsers / DenyUsers refusals and disconnections.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/69c3eaee-fee8-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:16:56 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10655/#v1.2.0</guid>
-    </item>
-    <item>
-      <title>Microsoft AD FS Add-on for Splunk - v1.2.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10654/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Parses Microsoft Active Directory Federation Services (AD FS 2016, 2019, 2022) security audit events (1200-1207, 1210, 411, 516...) and the AD FS Admin log, and maps them to the CIM Authentication and Change data models: user, source IP behind the Web Application Proxy, relying party, authentication method, MFA, failure reason, network location.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Parses Microsoft Active Directory Federation Services (AD FS 2016, 2019, 2022) security audit events (1200-1207, 1210, 411, 516...) and the AD FS Admin log, and maps them to the CIM Authentication and Change data models: user, source IP behind the Web Application Proxy, relying party, authentication method, MFA, failure reason, network location. Works with the Windows events you already collect with the Splunk Add-on for Microsoft Windows.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/c7e566de-fee8-11f1-9f88-2a550a7f19fd.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 22:16:52 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10654/#v1.2.0</guid>
     </item>
     <item>
       <title>Juniper Apstra Add-on for Splunk - v1.2.0 [Version Update]</title>
@@ -670,44 +833,6 @@ Method, search timings and limits are under Details.&lt;/p&gt;&lt;img height=&qu
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Tal Weiss</dc:creator>
       <pubDate>Sat, 26 Dec 2026 18:49:30 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/9866/#v1.4.9</guid>
-    </item>
-    <item>
-      <title>Threat Hunting Essentials - v1.3.216 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/7633/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Free Cyber Threat Hunting App to hunt APT, Threat Actors, Malware tools, exploits, etc.
-
-It is a must-have app, which hunts for presence of advanced persistent threats (APTs), threat actors, state-sponsored attackers, malware, and exploits in your organization&amp;#x27;s assets. All detected malware, exploits, and threat actors are mapped to the MITRE ATT&amp;amp;CK framework, providing deep insight into potential risks.
-
-Threat Hunting Essentials detects a wide range of malware tools used by threat actors, including:
-
-1. Backdoor.
-2. Worms.
-3. Ransomware.
-4. Bots.
-5. Trojan horses.
-6. Keyloggers.
-7. Rootkits.
-8. Spyware.
-9. Fileless malware.
-10. Cryptojacking.
-11. Wiper malware.
-12. Adware.
-14. Viruses
-15. P2P-Worm
-16. Internet Worms
-17. Net-worm
-18. Clickjacking
-19. Cryptominer
-20. Fileless malware
-
-You can easily configure the scan interval in the app’s settings. The real-time scan feature continuously monitors for threats in near real-time, as allowed by Splunk.
-
-Information Use: Your email address is used to improve detection logic based on your feedback. Additionally, we may notify you about app upgrades, updates, or changes to features, user agreements, or the privacy policy.
-
-For Premium Version - Contact sales https://www.avertpoint.com/contactus.html&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/b2f6de0e-011f-11f2-9f88-2a550a7f19fd.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Cyber Essentials Avertpoint</dc:creator>
-      <pubDate>Sat, 26 Dec 2026 11:56:40 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/7633/#v1.3.216</guid>
     </item>
     <item>
       <title>mispfuse - v2.3.0 [Version Update]</title>
@@ -1067,14 +1192,6 @@ It works on Splunk Cloud Platform and Splunk Enterprise.&lt;/p&gt;&lt;img height
       <guid>https://splunkbase.splunk.com/app/10676/#v1.2.0</guid>
     </item>
     <item>
-      <title>Amazon EventBridge Alert Action for Splunk - v1.2.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10640/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Alert action and Enterprise Security adaptive response that sends Splunk alert results to an Amazon EventBridge event bus (PutEvents), to trigger Lambda, Step Functions, SNS, SQS or any EventBridge target. Access keys, EC2 instance role or AssumeRole, proxy support.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Adds the &amp;quot;Send to Amazon EventBridge&amp;quot; alert action (also available as an Enterprise Security adaptive response action). Splunk alert results become EventBridge events, so any EventBridge rule can route them to Lambda, Step Functions, SNS, SQS, API destinations or another account&amp;#x27;s event bus: automated remediation, ticketing, chat notifications or SOAR workflows triggered directly from Splunk searches. Authentication with access keys, EC2 instance role (IMDSv2) or STS AssumeRole (cross-account, external ID), proxy support, batching and retries. Compatibility: Splunk Enterprise and Splunk Cloud 9.0+, Splunk Enterprise Security 7/8. Install on search heads only. AppInspect cloud checks passed.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/c9e99b8a-fee8-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Wed, 23 Dec 2026 16:14:22 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10640/#v1.2.0</guid>
-    </item>
-    <item>
       <title>Amazon Bedrock Add-on for Splunk - v1.2.0 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/10666/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icon and logo.
@@ -1082,31 +1199,6 @@ It works on Splunk Cloud Platform and Splunk Enterprise.&lt;/p&gt;&lt;img height
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
       <pubDate>Wed, 23 Dec 2026 16:11:14 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/10666/#v1.2.0</guid>
-    </item>
-    <item>
-      <title>AI Agent Radar Add-on - v1.2.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10477/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Normalizes AI coding agent telemetry (Claude Code, Codex CLI, GitHub Copilot coding agent) into one Agent_Tool_Call data model, so your SOC can search, correlate and detect agent tool calls, permission decisions, safety events and MCP server activity across vendors. Splunk Cloud and Splunk Enterprise.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;AI coding agents now run shell commands, edit files, call MCP servers and push code on developer workstations and CI runners. Each vendor reports this activity in its own format, so most SOCs cannot answer simple questions: which agents run where, what did they execute, who approved it, and which MCP servers are they connected to?
-
-AI Agent Radar Add-on turns that telemetry into one normalized data model, Agent_Tool_Call, with five datasets: Tool Calls, Permission Decisions, Safety Events, Permission Mode Changes and MCP Server Connections.
-
-Supported sources:
-- Anthropic Claude Code: OpenTelemetry log events (tool_result, tool_decision, safety_event, permission_mode_changed, mcp_server_connection)
-- OpenAI Codex CLI: OpenTelemetry log events (codex.tool_result, codex.tool_decision)
-- GitHub Copilot coding agent: GitHub audit log events with actor_is_agent=true, as collected by the Splunk Add-on for GitHub
-
-Key features:
-- One sourcetype (ai_agent:otel) for all agents; the vendor is detected at search time, so it works on Splunk Cloud without parse-time routing
-- Common fields across vendors: agent_name, agent_session_id, tool_name, tool_type, tool_args, mcp_server, tool_decision, tool_decision_source, permission_mode, status, user, dest
-- Versioned mapping aligned with the OpenTelemetry GenAI semantic conventions
-- Ready-to-deploy configuration: Claude Code managed settings, Codex config, OpenTelemetry Collector pipeline to HEC
-- Privacy by default: no prompt or response content is mapped
-- No credentials stored, no data collection scripts: search-time knowledge objects only
-
-This add-on is the data layer for AI Agent Radar (inventory, detections and dashboards) and can be used on its own with Splunk Enterprise Security correlation searches.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/c9e64ce6-fee8-11f1-be18-2e5cca75ee97.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Wed, 23 Dec 2026 16:11:07 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10477/#v1.2.0</guid>
     </item>
     <item>
       <title>AI AgentGuardrails MCP Security - v1.4.0 [Version Update]</title>
@@ -1127,14 +1219,6 @@ It provides a global streaming SPL command (| guardrails) that quarantines MITRE
       <guid>https://splunkbase.splunk.com/app/10678/#v1.2.0</guid>
     </item>
     <item>
-      <title>Windows Protected Event Log Decryptor for Splunk - v1.2.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10639/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icon and logo.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Search-time decryption of Windows Protected Event Logging (PowerShell script block logging 4104 and other CMS-encrypted event data) with the | pedecrypt command. Private keys stay encrypted in Splunk, decryption happens on the search head only, access is restricted by role and audited. Pure Python (AES, 3DES, RSA PKCS#1/OAEP).&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Windows Protected Event Logging encrypts sensitive event data (PowerShell script block logging, event 4104, and any producer using it) with a public certificate distributed by GPO, so that credentials typed in scripts are not readable on the endpoint or in Splunk. This add-on lets authorised analysts decrypt that content at search time with the | pedecrypt command, without ever indexing plaintext. Private keys stay encrypted in Splunk storage/passwords, decryption runs on the search head only, access is restricted by role and every decryption is audited. Pure Python CMS implementation (RSA PKCS#1 v1.5/OAEP key transport, AES-128/192/256-CBC and 3DES-CBC), no compiled library: compatible with Splunk Enterprise and Splunk Cloud (AppInspect cloud checks passed).&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/6c4cc8a8-fee8-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Wed, 23 Dec 2026 16:09:48 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10639/#v1.2.0</guid>
-    </item>
-    <item>
       <title>Unified Access Gateway (Omnissa VMware) Add-on for Splunk - v1.2.0 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/10635/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icon and logo.
@@ -1142,40 +1226,6 @@ It provides a global streaming SPL command (| guardrails) that quarantines MITRE
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
       <pubDate>Wed, 23 Dec 2026 16:08:17 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/10635/#v1.2.0</guid>
-    </item>
-    <item>
-      <title>Panoptis - v0.3.0 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/10997/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;First public release.
-
-
-
-\- \*\*Content graph\*\*: every detection with the macros and lookups it uses. Select a macro, lookup or detection to see everything that depends on it before you change it.
-
-\- \*\*ATT\&amp;CK matrix\*\*: technique coverage of your detections, with a check for technique IDs that are outdated in the ATT\&amp;CK version you choose (6.3 to 20.1).
-
-\- \*\*Field health\*\*: a weekly check of which fields each index and sourcetype delivers, with about two years of history in the index \`panoptis_summary\`.
-
-\- \*\*Detection health\*\*: which detections can no longer see a field they need.
-
-\- \*\*Field alerts\*\*: one alert per index and sourcetype, with a level that rises the longer a field stays missing. Quiet log sources are flagged too.
-
-\- \*\*Email alerts\*\*: one plain-text email per log source through Splunk's email action, with a link that opens the alert in Panoptis. The same alert is not repeated for 27 days unless its level changes.
-
-\- \*\*Splunk message\*\*: a message in Splunk Web when high alerts exist.
-
-\- \*\*Settings page\*\*: every threshold, with an explanation for each, and separate values per index or sourcetype.
-
-
-
-Requires Splunk Enterprise 10.2 or later.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Finds detections that went blind because a log source stopped delivering the fields they need, and shows what a change to a macro, lookup or detection will affect. Weekly field checks, leveled alerts per log source, a content graph and an ATT&amp;amp;CK matrix.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Panoptis watches the log sources your detections depend on and tells you when they stop delivering the fields those detections need. A detection that searches for a field that no longer arrives does not fail. It simply stops finding anything, and nobody notices. Panoptis finds this before an incident does.
-
-Every week Panoptis checks, per index and sourcetype, which fields are present, and keeps the history for about two years. When a field that a detection needs goes missing, it raises an alert whose level rises the longer the field stays missing, and it can email one alert per log source with a link straight to the details. It also flags log sources that have gone quiet.
-
-Panoptis also maps your detection content as a graph: every detection with the macros and lookups it uses, and how they connect. Select a macro, lookup or detection to see everything that depends on it, so you know what a change will affect before you make it. An ATT&amp;amp;CK matrix shows which techniques your detections cover and which technique IDs are outdated in the ATT&amp;amp;CK version you choose. Field values are never stored, and no data leaves Splunk.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/2d57e442-fead-11f1-802f-0261b9e810af.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Iraklis Skepasianos</dc:creator>
-      <pubDate>Wed, 23 Dec 2026 16:00:21 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10997/#v0.3.0</guid>
     </item>
     <item>
       <title>Whisper Security Infrastructure Graph Add-on - v2.1.0 [Version Update]</title>
@@ -1230,196 +1280,6 @@ What it never does: it writes to no index and ships no indexes.conf. It ships no
       <guid>https://splunkbase.splunk.com/app/8695/#v2.1.0</guid>
     </item>
     <item>
-      <title>Google Workspace Security and Operations - v1.0.0 [New App Release]</title>
-      <link>https://splunkbase.splunk.com/app/11013/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Initial release: 8 dashboards (4 security, 4 operations), 18 alerts (disabled by default), 25 macros, 5 lookups, and a README dashboard with setup and Google Cloud service-account guidance. Tested on Splunk Enterprise 10.6 with CIM 8.7 and Splunk Add-on for Google Workspace 5.1.0.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Detect account takeover and data exfiltration in Google Workspace, and run it: collaboration, mail, devices and data health in eight ready-made dashboards and 18 alerts.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Google Workspace audit data is rich but scattered across a dozen sourcetypes. This app turns the data collected by the Splunk Add-on for Google Workspace into eight dashboards and 18 alerts for security and IT operations teams. Where the data maps to a CIM data model (Authentication, Alerts, Change, Data_Access, Email, Updates, Endpoint), panels use | tstats so they run fast on accelerated models. Where it does not (Meet, LDAP, rules, directory records, Alert Center payloads, event parameters, ingest health), panels use raw SPL. A macro switches summaries-only searches on once your models are accelerated.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/59a138a0-fe62-11f1-be18-2e5cca75ee97.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunky Monkey</dc:creator>
-      <pubDate>Wed, 23 Dec 2026 13:24:52 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/11013/#v1.0.0</guid>
-    </item>
-    <item>
-      <title>Postman Audit Add-on for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10832/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Fixed: only the first 300 audit events of a period were collected; all pages are now read.
-* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects the Postman team audit events (logins, API keys, workspaces, collections, roles, SSO and SCIM) into Splunk via the vendor REST API, with checkpointing, retries and proxy support.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Postman Audit Add-on for Splunk collects the Postman team audit events (logins, API keys, workspaces, collections, roles, SSO and SCIM) through the official REST API (https://learning.postman.com/api-docs/api-reference/audit-logs/get-audit-logs) and indexes it in Splunk as JSON events, ready for security monitoring, audit, compliance and usage analytics.
-
-Features
-- Built on the standard Splunk add-on framework (UCC): Inputs and Configuration pages, like the official Splunk add-ons.
-- Account management: the API key is stored encrypted in Splunk (storage/passwords) and is never written to events or logs.
-- Proxy support (http, socks4, socks5, with optional authentication) used by every outbound request.
-- Checkpointing per input: no duplicates, no gaps after a restart.
-- Automatic retries with backoff on HTTP 429 and 5xx errors, and pagination handling.
-- Configurable log level.
-
-Data collected
-- sourcetype=postman:audit: team audit logs.
-
-Compatibility
-Splunk Enterprise (standalone, distributed and search head cluster) and Splunk Cloud Platform.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/9aebe71e-fec7-11f1-802f-0261b9e810af.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Wed, 23 Dec 2026 13:09:20 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10832/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Braintrust LLM Logs Add-on for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10831/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects the production LLM log spans of a Braintrust project with scores, metrics (tokens, latency) and tags into Splunk via the vendor REST API, with checkpointing, retries and proxy support.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Braintrust LLM Logs Add-on for Splunk collects the production LLM log spans of a Braintrust project with scores, metrics (tokens, latency) and tags through the official REST API (https://www.braintrust.dev/docs/api-reference/logs/fetch-project-logs-get-form) and indexes it in Splunk as JSON events, ready for security monitoring, audit, compliance and usage analytics.
-
-Features
-- Built on the standard Splunk add-on framework (UCC): Inputs and Configuration pages, like the official Splunk add-ons.
-- Account management: the API key is stored encrypted in Splunk (storage/passwords) and is never written to events or logs.
-- Proxy support (http, socks4, socks5, with optional authentication) used by every outbound request.
-- Checkpointing per input: no duplicates, no gaps after a restart.
-- Automatic retries with backoff on HTTP 429 and 5xx errors, and pagination handling.
-- Configurable log level.
-
-Data collected
-- sourcetype=braintrust:log: project logs.
-
-Compatibility
-Splunk Enterprise (standalone, distributed and search head cluster) and Splunk Cloud Platform.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/2e6f293e-fec7-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Wed, 23 Dec 2026 13:08:57 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10831/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Helicone LLM Gateway Add-on for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10830/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects the LLM requests logged by Helicone (provider, model, status, tokens, cost, latency, user, custom properties) into Splunk via the vendor REST API, with checkpointing, retries and proxy support.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Helicone LLM Gateway Add-on for Splunk collects the LLM requests logged by Helicone (provider, model, status, tokens, cost, latency, user, custom properties) through the official REST API (https://docs.helicone.ai/rest/request/post-v1requestquery) and indexes it in Splunk as JSON events, ready for security monitoring, audit, compliance and usage analytics.
-
-Features
-- Built on the standard Splunk add-on framework (UCC): Inputs and Configuration pages, like the official Splunk add-ons.
-- Account management: the API key is stored encrypted in Splunk (storage/passwords) and is never written to events or logs.
-- Proxy support (http, socks4, socks5, with optional authentication) used by every outbound request.
-- Checkpointing per input: no duplicates, no gaps after a restart.
-- Automatic retries with backoff on HTTP 429 and 5xx errors, and pagination handling.
-- Configurable log level.
-
-Data collected
-- sourcetype=helicone:request: LLM requests.
-
-Compatibility
-Splunk Enterprise (standalone, distributed and search head cluster) and Splunk Cloud Platform.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/aed033da-fec6-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Wed, 23 Dec 2026 13:08:24 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10830/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Dify AI Apps Add-on for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10828/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects the workflow and chatflow run logs of Dify apps (status, tokens, steps, duration, end user) from Dify Cloud or self-hosted into Splunk via the vendor REST API, with checkpointing, retries and proxy support.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Dify AI Apps Add-on for Splunk collects the workflow and chatflow run logs of Dify apps (status, tokens, steps, duration, end user) from Dify Cloud or self-hosted through the official REST API (https://docs.dify.ai/en/api-reference/workflow-runs/list-workflow-logs) and indexes it in Splunk as JSON events, ready for security monitoring, audit, compliance and usage analytics.
-
-Features
-- Built on the standard Splunk add-on framework (UCC): Inputs and Configuration pages, like the official Splunk add-ons.
-- Account management: the API key is stored encrypted in Splunk (storage/passwords) and is never written to events or logs.
-- Proxy support (http, socks4, socks5, with optional authentication) used by every outbound request.
-- Checkpointing per input: no duplicates, no gaps after a restart.
-- Automatic retries with backoff on HTTP 429 and 5xx errors, and pagination handling.
-- Configurable log level.
-
-Data collected
-- sourcetype=dify:workflow_log: workflow run logs.
-
-Compatibility
-Splunk Enterprise (standalone, distributed and search head cluster) and Splunk Cloud Platform.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/36b5d2b0-fec6-11f1-be18-2e5cca75ee97.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Wed, 23 Dec 2026 13:07:05 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10828/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Mistral AI Audit Add-on for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10827/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Fixed: the time range and paging are now sent to the API, so busy periods are collected completely.
-* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects the Mistral AI organization audit logs (admin API, beta): API keys, members, workspaces and settings into Splunk via the vendor REST API, with checkpointing, retries and proxy support.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Mistral AI Audit Add-on for Splunk collects the Mistral AI organization audit logs (admin API, beta): API keys, members, workspaces and settings through the official REST API (https://docs.mistral.ai/api/endpoint/beta/admin/audit-logs) and indexes it in Splunk as JSON events, ready for security monitoring, audit, compliance and usage analytics.
-
-Features
-- Built on the standard Splunk add-on framework (UCC): Inputs and Configuration pages, like the official Splunk add-ons.
-- Account management: the API key is stored encrypted in Splunk (storage/passwords) and is never written to events or logs.
-- Proxy support (http, socks4, socks5, with optional authentication) used by every outbound request.
-- Checkpointing per input: no duplicates, no gaps after a restart.
-- Automatic retries with backoff on HTTP 429 and 5xx errors, and pagination handling.
-- Configurable log level.
-
-Data collected
-- sourcetype=mistral:audit: audit logs.
-
-Compatibility
-Splunk Enterprise (standalone, distributed and search head cluster) and Splunk Cloud Platform.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/c77365c0-fec5-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Wed, 23 Dec 2026 13:06:19 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10827/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Windsurf Team Analytics Add-on for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10826/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Security: the apiKey field returned by the vendor is never written to events.
-* Changed: Cascade analytics are now one event per day, run or tool, with a metric field (cascadeLines, cascadeRuns, cascadeToolUsage).
-* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects the Windsurf Enterprise usage: per-user activity and credits, and Cascade runs, lines accepted, models and tool usage into Splunk via the vendor REST API, with checkpointing, retries and proxy support.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Windsurf Team Analytics Add-on for Splunk collects the Windsurf Enterprise usage: per-user activity and credits, and Cascade runs, lines accepted, models and tool usage through the official REST API (https://docs.windsurf.com/plugins/accounts/api-reference/analytics-api-introduction) and indexes it in Splunk as JSON events, ready for security monitoring, audit, compliance and usage analytics.
-
-Features
-- Built on the standard Splunk add-on framework (UCC): Inputs and Configuration pages, like the official Splunk add-ons.
-- Account management: the API key is stored encrypted in Splunk (storage/passwords) and is never written to events or logs.
-- Proxy support (http, socks4, socks5, with optional authentication) used by every outbound request.
-- Checkpointing per input: no duplicates, no gaps after a restart.
-- Automatic retries with backoff on HTTP 429 and 5xx errors, and pagination handling.
-- Configurable log level.
-
-Data collected
-- sourcetype=windsurf:user: user activity.
-- sourcetype=windsurf:cascade: cascade analytics.
-
-Compatibility
-Splunk Enterprise (standalone, distributed and search head cluster) and Splunk Cloud Platform.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/410c0b40-fec5-11f1-9f88-2a550a7f19fd.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Wed, 23 Dec 2026 13:05:37 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10826/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Weights and Biases Audit Add-on for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10825/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Fixed: audit events written just before midnight UTC could be missed.
-* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects the audit logs of a W&amp;amp;B Dedicated Cloud or Self-Managed instance (users, teams, projects, artifacts, API keys) into Splunk via the vendor REST API, with checkpointing, retries and proxy support.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Weights &amp;amp; Biases Audit Add-on for Splunk collects the audit logs of a W&amp;amp;B Dedicated Cloud or Self-Managed instance (users, teams, projects, artifacts, API keys) through the official REST API (https://docs.wandb.ai/platform/hosting/monitoring-usage/audit-logging) and indexes it in Splunk as JSON events, ready for security monitoring, audit, compliance and usage analytics.
-
-Features
-- Built on the standard Splunk add-on framework (UCC): Inputs and Configuration pages, like the official Splunk add-ons.
-- Account management: the API key is stored encrypted in Splunk (storage/passwords) and is never written to events or logs.
-- Proxy support (http, socks4, socks5, with optional authentication) used by every outbound request.
-- Checkpointing per input: no duplicates, no gaps after a restart.
-- Automatic retries with backoff on HTTP 429 and 5xx errors, and pagination handling.
-- Configurable log level.
-
-Data collected
-- sourcetype=wandb:audit: audit logs.
-
-Compatibility
-Splunk Enterprise (standalone, distributed and search head cluster) and Splunk Cloud Platform.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/bf4cf394-fec4-11f1-9f88-2a550a7f19fd.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Wed, 23 Dec 2026 13:04:04 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10825/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Langfuse LLM Observability Add-on for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10824/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects the LLM observations (generations, spans, tools) with model, tokens, cost, latency and user from Langfuse Cloud or self-hosted into Splunk via the vendor REST API, with checkpointing, retries and proxy support.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Langfuse LLM Observability Add-on for Splunk collects the LLM observations (generations, spans, tools) with model, tokens, cost, latency and user from Langfuse Cloud or self-hosted through the official REST API (https://langfuse.com/docs/api) and indexes it in Splunk as JSON events, ready for security monitoring, audit, compliance and usage analytics.
-
-Features
-- Built on the standard Splunk add-on framework (UCC): Inputs and Configuration pages, like the official Splunk add-ons.
-- Account management: the API key is stored encrypted in Splunk (storage/passwords) and is never written to events or logs.
-- Proxy support (http, socks4, socks5, with optional authentication) used by every outbound request.
-- Checkpointing per input: no duplicates, no gaps after a restart.
-- Automatic retries with backoff on HTTP 429 and 5xx errors, and pagination handling.
-- Configurable log level.
-
-Data collected
-- sourcetype=langfuse:observation: observations.
-
-Compatibility
-Splunk Enterprise (standalone, distributed and search head cluster) and Splunk Cloud Platform.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/b1c17a68-fe67-11f1-802f-0261b9e810af.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Wed, 23 Dec 2026 13:03:33 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10824/#v1.1.0</guid>
-    </item>
-    <item>
       <title>Splunk Upgrade Hub - v1.2612.1 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/10220/</link>
       <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Added patch targets `9.4.19`, `10.0.14`, `10.2.12`, and `10.4.7`.
@@ -1435,28 +1295,6 @@ Splunk Upgrade Hub supports Splunk Enterprise on-premises, including air-gapped 
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
       <pubDate>Wed, 23 Dec 2026 13:03:12 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/10220/#v1.2612.1</guid>
-    </item>
-    <item>
-      <title>Hugging Face Hub Audit Add-on for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10823/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects the Hugging Face Team or Enterprise organization audit log (members, repositories, tokens, billing, SSO) into Splunk, with checkpointing, retries and proxy support.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Hugging Face Hub Audit Add-on for Splunk collects the organization audit log of a Hugging Face Team or Enterprise organization (members, repositories, tokens, billing, SSO) through the official REST API (https://huggingface.co/docs/hub/audit-logs) and indexes it in Splunk as JSON events, ready for security monitoring, audit, compliance and usage analytics.
-
-Features
-- Built on the standard Splunk add-on framework (UCC): Inputs and Configuration pages, like the official Splunk add-ons.
-- Account management: the API key is stored encrypted in Splunk (storage/passwords) and is never written to events or logs.
-- Proxy support (http, socks4, socks5, with optional authentication) used by every outbound request.
-- Checkpointing per input: no duplicates, no gaps after a restart.
-- Automatic retries with backoff on HTTP 429 and 5xx errors, and pagination handling.
-- Configurable log level.
-
-Data collected
-- sourcetype=huggingface:audit: organization audit log.
-
-Compatibility
-Splunk Enterprise (standalone, distributed and search head cluster) and Splunk Cloud Platform.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/3506a502-fe67-11f1-be18-2e5cca75ee97.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Wed, 23 Dec 2026 13:02:38 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10823/#v1.1.0</guid>
     </item>
     <item>
       <title>QNAP NAS Access and System Log Add-on for Splunk - v1.0.0 [New App Release]</title>
@@ -1540,48 +1378,6 @@ https://help.splunk.com/en/splunk-cloud-platform/ingest-data-from-cloud-services
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
       <pubDate>Wed, 23 Dec 2026 12:41:07 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/5579/#v3.2.1</guid>
-    </item>
-    <item>
-      <title>Splunk Add-on for CyberArk EPM - v5.0.2 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/5160/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Splunk Add-on for CyberArk EPM allows a Splunk software administrator to pull aggregated events of Application Events, Policy Audit, and Threat Detection categories using the cloud administration APIs of CyberArk EPM. Moreover, it can also collect the logs related to Policies, Computers, and Computer Groups. This add-on provides modular inputs and CIM-compatible knowledge to use with other Splunk apps, such as Splunk Enterprise Security. This add-on is only Python3 compatible.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/5dba46aa-febe-11f1-b7ab-5e2ac0f5235b.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
-      <pubDate>Wed, 23 Dec 2026 12:10:17 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/5160/#v5.0.2</guid>
-    </item>
-    <item>
-      <title>Lookup Workbench - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10381/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;**New**
-
-* Fill handle: drag the corner of a selection to copy values, as in Excel
-* Right-click → &quot;Replace with clipboard contents&quot; for all selected cells
-* Ctrl+click on a selected cell unselects it
-* The editor shows the lookup definition and the match type of each column
-* Draggable divider between the lookup table and the search panel
-
-**Changed**
-
-* &quot;Recent changes&quot; is now a dashboard, and changes are indexed in \_internal. Only users who can read that index see them. Older entries are not imported.
-* Permissions: one table with Read and Write for all roles
-* &quot;Add rows from a search&quot; is now called &quot;Match and add rows&quot;
-* The lookup table and search panel fit in the window without scrolling the page
-* Right-click row actions apply to all selected rows
-
-**Fixed**
-
-* &quot;Select all&quot; selects all results, not only the visible ones
-* Selected results are readable in the dark theme
-* The scroll position is kept when inserting or duplicating rows&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Lookup Workbench is an editor for Splunk lookups that lets you edit CSV lookup files and KV store collections in a spreadsheet-like grid, without hand-editing CSV files or writing outputlookup searches.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Lookup Workbench is an editor for Splunk lookups that lets you edit CSV lookup files and KV store collections in a spreadsheet-like grid, without hand-editing CSV files or writing outputlookup searches.
-
-It is built for teams that maintain lookups together, such as allow-lists and exclusion lists for security detections, asset and identity lists, or mapping tables. Every save of a CSV lookup keeps a backup of the previous version, with who changed it and what changed, so any version can be compared, previewed or restored. If a colleague saved the lookup after you opened it, the app asks what to do instead of silently overwriting their work.
-
-The app can run a search, a saved search or import an uploaded CSV export next to the lookup. It shows which results the lookup already matches, using the same matching rules as Splunk&amp;#x27;s lookup command (WILDCARD, CIDR, case sensitivity). You can add the remaining results as new rows and generalize them with wildcards. Validation warns about entries that Splunk would never match, such as plain IP addresses in CIDR columns.
-
-Lookup definitions and permissions are managed in the same place, and all access follows Splunk&amp;#x27;s own permissions.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/acfc0dae-fec1-11f1-843a-4ec5927487d7.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Julian Kaufmann</dc:creator>
-      <pubDate>Wed, 23 Dec 2026 12:04:38 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10381/#v1.1.0</guid>
     </item>
     <item>
       <title>Local AI Assistant for Splunk - v2.0.1 [Version Update]</title>
@@ -1744,72 +1540,6 @@ For security analysts, SOC teams and Splunk administrators who want AI in their 
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Bob van Bussel</dc:creator>
       <pubDate>Wed, 23 Dec 2026 11:43:15 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/8374/#v2.0.1</guid>
-    </item>
-    <item>
-      <title>OpenCTI for Splunk Enterprise - v1.4.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/8431/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;**OpenCTI for Splunk Enterprise 1.4.0**
-
-**FEATURES**
-
-* Custom fields on the Create Incident, Create Incident Response and Create Sighting alert actions, one \`field_name\=value\` per line, with \`$result.field$\` token support. Requires OpenCTI Enterprise Edition 7.261106.0 or later.
-* New &quot;Alert Actions&quot; configuration tab: default Author name and type (Organization, System or Individual) for everything the alert actions send to OpenCTI. Behaviour is unchanged when the name is empty.
-
-Full release notes: [https://github.com/OpenCTI-Platform/splunk-enterprise-add-on/releases/tag/1.4.0](https://github.com/OpenCTI-Platform/splunk-enterprise-add-on/releases/tag/1.4.0)&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;OpenCTI is an open-source platform developed by Filigran to help organizations manage their cyber threat intelligence and observables. It enables cybersecurity teams to efficiently organize, store, and operationalize threat information across technical, operational, and strategic levels.
-
-OpenCTI for Splunk Enterprise enables Splunk users to interconnect Splunk with OpenCTI and to leverage threat information to improve detection capabilities and response to security incidents.
-
-This new application represents a major evolution from the previous version (OpenCTI Add-On) and stands out through:
-- The ability to import multiple object types, not just indicators
-- An optimized architecture for clustered Splunk environments and Splunk Cloud, enabling the feeding of a Splunk Index and the use of saved searches to populate KV Stores
-- A migration to the UCC (Universal Configuration Console) framework that implements best practices in development
-
-Key features:
-- Modular inputs for ingesting OpenCTI data via the OpenCTI Stream API
-- Ability to trigger OpenCTI actions in response to Alerts and to investigate them directly in OpenCTI
--Support for multiple object types (Indicators, Observables, Relationships, Sightings)
-About Filigran
-Filigran (www.filigran.io ) provides open-source cybersecurity solutions covering threat intelligence management, breach and attack simulation, and cyber risk management.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/e1c27cf4-febb-11f1-9f88-2a550a7f19fd.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Filigran</dc:creator>
-      <pubDate>Wed, 23 Dec 2026 10:47:40 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/8431/#v1.4.0</guid>
-    </item>
-    <item>
-      <title>Armis Add-On for Splunk - v1.9.7 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/4872/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- Streamlined the Vulnerabilities input to collect all vulnerability and vulnerability-match data from the vulnerability-match API, eliminating the separate vulnerability search API call.
-
-\- Improved the reliability of vulnerability data collection by automatically retrying vulnerability-match API calls that return no response (up to 3 retries, 20 seconds apart).
-
-\- Updated the Vulnerabilities input configuration:
-
-&amp;#x20; \- Added **\*\*Vulnerability-Match Fetch Size\*\*** to set the number of vulnerability-match records fetched per API call (1 to 5000, default 5000).
-
-&amp;#x20; \- Removed **\*\*Vulnerability Fetch Size\*\*** and **\*\*Vulnerability Chunk Size\*\***, which are no longer used. Any values previously set for these options are ignored.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Armis is the first agentless, enterprise-class security platform to address the new threat landscape of unmanaged and IoT devices. Fortune 1000 companies trust our unique out-of-band sensing technology to discover and analyze all managed, unmanaged, and IoT devices—from traditional devices like laptops and smartphones to new unmanaged smart devices like smart TVs, webcams, printers, HVAC systems, industrial robots, medical devices and more. Armis discovers devices on and off the network, continuously analyzes endpoint behavior to identify risks and attacks, and protects critical information and systems by identifying suspicious or malicious devices and quarantining them.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/6d72ddc6-febb-11f1-843a-4ec5927487d7.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Dana Gilboa</dc:creator>
-      <pubDate>Wed, 23 Dec 2026 10:44:19 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/4872/#v1.9.7</guid>
-    </item>
-    <item>
-      <title>Qualys Technology Add-on (TA) for Splunk - v1.13.3 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/2964/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;\- Host Detection now collects Fixed vulnerabilities on hosts not rescanned since the last run.
-\- Updated Host List API to v6.0 ahead of end-of-life.
-\- Updated CertView certificates API to v2.3 ahead of end-of-life.
-\- Updated PC policy list API to v4.0 ahead of end-of-life.
-\- Updated PCRS posture info API to v5.0 ahead of end-of-life.
-\- Fixed access_denied typo issue for EDR File&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Qualys Technology Add-on (TA) for Splunk is a Technology Add-On for Qualys Cloud Platform data. It fetches Vulnerability Management (VM), Web Application Scanning (WAS), Policy Compliance (PC),  Container Security(CS), File Integrity Monitoring(FIM), Endpoint Detection &amp;amp; Response (EDR), Security Enterprise Mobility (SEM), Activity Log, KnowledgeBase (KB), Policy Compliance Reporting Services (PCRS), Cyber Security Asset Management(CSAM) and Certview data using modular input and indexes it which then can be searched using the Search app, Splunk Enterprise Security app or the Qualys VM App, WAS App or PC App, EDR App, FIM App, CS App , Policy Compliance Reporting Services (PCRS) App, Cyber Security Asset Management(CSAM) App , Certview App and TotalCloud for Splunk Enterprise.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/9154f9fa-feb5-11f1-8fea-76aa0fb28525.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Qualys Inc.</dc:creator>
-      <pubDate>Wed, 23 Dec 2026 09:55:09 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/2964/#v1.13.3</guid>
-    </item>
-    <item>
-      <title>Transmit Security Events Add-on for Splunk - v1.3.5 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/6965/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;Restores Splunk Cloud compatibility: adds python.required (Python 3.9, 3.13) to the modular input and REST handlers. Tested on Splunk Enterprise 10.6 with Python 3.13. No functional changes.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Transmit Security Events Add-on for Splunk is an essential add-on that seamlessly integrates the audit log capabilities of Transmit Security with the robust data analysis and visualization capabilities of Splunk.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/c6c62fec-fea5-11f1-b7ab-5e2ac0f5235b.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Hai Sadon</dc:creator>
-      <pubDate>Wed, 23 Dec 2026 08:16:15 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/6965/#v1.3.5</guid>
     </item>
   </channel>
 </rss>
