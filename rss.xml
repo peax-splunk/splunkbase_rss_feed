@@ -6,7 +6,67 @@
     <description>a list of Newly/updated Splunk apps</description>
     <atom:link href="https://peax-splunk.github.io/splunkbase_rss_feed/rss.xml" rel="self"/>
     <language>en-us</language>
-    <lastBuildDate>Mon, 28 Dec 2026 01:50:35 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 09:03:10 +0000</lastBuildDate>
+    <item>
+      <title>AWS-DFD-Visualizer - v2.8.9 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/8628/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;**## Overview**
+
+Version 2.8.9 is a comprehensive security patching, supply-chain hardening, and internal architecture quality release building directly on v2.8.8 (while strictly preserving external Splunk contracts under the Standing Adoption Boundary):
+
+\- **\*\*Dependabot Drainage &amp; Full Vulnerability Remediation (LL-013)\*\***: Resolved all 26 Dependabot pull requests across November and December 2026, updated \`d3\` (\`7.9.2\`), \`@babel/\*\` (\`7.29.20\`), \`webpack\` (\`5.114.0\`), \`cypress\` (\`15.21.2\`), and pinned CI actions (\`trufflehog\` \`3.100.2\`, \`codeql-action\` \`4.39.7\`, \`sbom-action\` \`0.24.4\`, \`setup-node\` \`7.2.0\`, \`appinspect-cli-action\` \`2.18.1\`) to immutable 40-character commit SHAs. Remediated all dev and runtime advisories (\`cross-spawn\`, \`terser\`, \`http-proxy-middleware\`, \`websocket-driver\`, \`ws\`, \`semver\`) to achieve **\*\*0 vulnerabilities\*\*** across both \`npm audit --omit\=dev\` and full \`npm audit\`.
+
+\- **\*\*Phantom Dependency Elimination &amp; Supply-Chain Hardening\*\***: Purged unused legacy dependencies (\`@splunk/react-ui\`, \`@splunk/themes\`, \`@splunk/webpack-configs\`, \`webpack-dev-server\`), removing 364 redundant packages from \`node_modules\` and \`package-lock.json\`. Applied exact semver pinning and provenance metadata in \`package.json\`.
+
+\- **\*\*Modular Architecture Decomposition &amp; Boundary Isolation (LL-014 / LL-015)\*\***: Deconstructed the monolithic visualizer component into domain-isolated \`parsers/\`, \`hooks/\`, \`subcomponents/\`, and \`constants.js\` with formal TypeScript typing (\`src/types/visualizer.d.ts\`). Isolated network \`boundary\` tags exclusively to edge metadata so 3-plane Zero-Trust coordinates remain deterministic.
+
+\- **\*\*Defensive Blast-Radius Error Boundary &amp; Status Support\*\***: Added \`\&lt;VisualizerErrorBoundary&gt;\` with an in-canvas diagnostic HUD (&quot;Retry Render&quot; and &quot;Copy Diagnostic JSON&quot;) and \`NonCompliant\` / \`non-compliant\` status highlighting.
+
+\- **\*\*Sub-Second Native Unit Testing &amp; CodeQL Quality\*\***: Added 26 headless Node.js 22 native unit tests (\`npm test\`, \~85ms), resolved CodeQL unused-import alert #26 (\`NodeCard.jsx\`), calibrated the single-AMD Webpack budget ceiling (\`550 KiB\`), and synchronized CI packaging to \`v2.8.9\`.
+
+\- **\*\*Edge Label &amp; Badge Anti-Overlap De-Confliction (LL-016)\*\***: Eliminated capsule/pill layering and node-card occlusion when multiple ports, flow counts, or VPC/boundary badges share an edge corridor. Implemented \`resolveLinkLabelLayouts\` AABB staggering with subtle leader lines, true circular-arc midpoints for curved Force-layout edges, proper SVG z-order (\`\&lt;g className\=&quot;link-labels&quot;&gt;\` rendered after \`\&lt;g className\=&quot;nodes&quot;&gt;\`), and direct-child CSS scoping so count (\`#4A90D9\`) and boundary (\`#6366F1\`) badges retain contrast and stack cleanly on hover.
+
+\- **\*\*DoD OPSEC &amp; CUI Audit Hygiene\*\***: Replaced non-production mock IPs (\`45.33.32.1\` → RFC 5737 \`198.51.100.25\`), generalized local developer container naming (\`splunk-dev\`), clarified Splunk MLTK references, and documented all false-positive triages in \`SECURITY.md\`.
+
+\- **\*\*RMF Summary-Index Baseline &amp; IP-to-Host Inventory Lookup Documentation\*\***: Updated User Guide §1.4 and §1.5 with two-stage VPC Flow Log summary-index baseline guidance for CAL, CSLA, PPSM, and inherited enclave services (e.g., ACAS/Tenable) scoped by \`program\` (autonomous department/org/component), plus added \`ip_host_inventory_lookup\` (\`lookups/ip_host_inventory.csv\`, case-insensitive) resolving IPs and shortname/FQDN hosts to \`program\`, \`server_group\`, and \`vpc_id\`.
+
+\- **\*\*Expanded Multi-Cloud GCP Stencil Catalog (v3.0.x Backlog Enrolled)\*\***: Expanded Google Cloud Platform SVG stencils under \`appserver/static/icons/gcp/\` from 13 to 43 icons across 10 service areas (\`ai\`, \`analytics\`, \`compute\`, \`containers\`, \`database\`, \`identity\`, \`management\`, \`networking\`, \`security\`, \`storage\`), regenerating \`gcp.catalog.js\` (56 tokens, 13 category keys) and adding shorthand \`GCP_ALIASES\` (e.g., \`GKE\`, \`BIGQUERY\`, \`CLOUD_RUN\`, \`KMS\`, \`IAP\`, \`VERTEX_AI\`, \`SECRET_MANAGER\`, \`VPC_SC\`).
+
+\- **\*\*TKU Core Enrichment Field Support (v3.5.x Backlog Enrolled)\*\***: Added native visualizer ingest for \`icon_key\`, \`zta_role\`, and \`product_name\` columns across \`splunkDataParser.js\`, \`constants.js\`, \`NodeCard.jsx\`, and \`visualizer.d.ts\`, along with 6 vendor SVG badges under \`appserver/static/icons/vendors/\` (\`oracle.svg\`, \`f5.svg\`, \`cisco.svg\`, \`cisco-ise.svg\`, \`hashicorp-vault.svg\`, \`palo-alto.svg\`) and NIST 800-207 ZTA role plane resolution (\`PAP\_\*\`, \`PDP_PEP\`, \`PEP\_\*\`, \`PIP\_\*\`, \`ICAM\`).
+
+\- **\*\*CloudFlow Brand Repositioning (v2.9.0 Rebrand Consolidated)\*\***: Updated user-facing labels to **\*\*CloudFlow Architecture Visualizer\*\*** (\`default/app.conf\`), **\*\*CloudFlow Architecture &amp; Topology\*\*** (\`default/visualizations.conf\`), \`splunk-app-manifest.json\`, \`HudOverlay.jsx\`, \`README.MD\`, and \`user_guide.xml\`, while preserving \`AWS-DFD-Visualizer\` App ID and RequireJS asset paths for zero-downtime upgrades. *\*(Splunkbase listing metadata: \`CloudFlow Architecture Visualizer (formerly AWS-DFD-Visualizer)\`; tags: \`azure, gcp, aws, multi-cloud, zero-trust, drawio, topology, architecture-diagram, rmf, ppsm\`.)\**
+
+\- **\*\*Canvas-Native Auto-Legend Overlay (\`showLegend\`)\*\***: Added \`\&lt;CanvasLegend /&gt;\` and \`buildLegendEntries\` rendering a translucent SVG legend (active service icons and component counts) in the bottom-left canvas corner for self-contained SVG/PDF exports, plus a formatter panel toggle (\`showLegend\`).
+
+\- **\*\*Hybrid Multi-Cloud &amp; Time-Machine / Blast-Radius Recipes (User Guide §1.6–§1.7)\*\***: Documented copy-paste SPL recipes for on-premise Cisco/NAT ↔ AWS Transit Gateway stitching, cross-cloud Azure Entra ID → AWS EKS Zero-Trust flows, Splunk Time Picker RCA snapshots (\`configurationItemCaptureTime\`), and targeted compromised-host Blast Radius sub-graphs.
+
+\---
+
+**# Release Notes: AWS-DFD-Visualizer v2.8.8**
+
+**\*\*Release Date:\*\*** October 30, 2026
+
+**\*\*Framework:\*\*** Splunk Unified Dashboard Framework (Dashboard Studio) &amp; Classic SimpleXML
+
+**\*\*Target Environment:\*\*** DoD Impact Level 5 (IL5) / NIST 800-53 / Zero-Trust Architecture
+
+**\*\*License:\*\*** MIT (Copyright (c) 2026 suhlabs)&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Multi-cloud interactive Data Flow Diagram (DFD) visualizer for Splunk. Renders AWS, Azure, and GCP Config topologies as Zero-Trust blueprint diagrams with nested VPC/Subnet enclosures, and SSH/22 compliance violation paths. Designed for DoD IL5 / NIST 800-53 / Zero-Trust Architecture environments.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;### Purpose &amp;amp; Background
+Auditing complex cloud infrastructure for compliance — DoD Impact Level 5 (IL5), NIST 800-53, or NIST 800-207 Zero-Trust Architectures — is extremely challenging. While cloud accounts (AWS, Azure, GCP) generate high-volume telemetry from AWS Config, Azure Resource Manager, GCP Asset Inventory, VPC Flow Logs, and GuardDuty, reviewing these configurations in flat Splunk tables makes it difficult for security teams, system auditors, and DevSecOps engineers to analyze isolation boundaries, spot structural gaps, or verify access routes.
+
+**AWS DFD Visualizer** transforms your live Splunk search results into interactive, audit-ready Data Flow Diagrams directly inside Splunk — no external tools required.
+
+### 🤝 The Complete Solution: Companion + Visualizer
+
+The AWS Zero-Trust topology solution consists of two complementary apps designed to work seamlessly together:
+
+&amp;gt; **&amp;quot;Companion produces the table; Visualizer draws the diagram.&amp;quot;**
+
+- **AWS-DFD-Companion (v1.1.6)**: The data preparation utility. Ingests raw AWS Config, CloudWatch VPC Flow Logs, and inventory telemetry, packaging pre-built CIM macros to produce normalized DFD table rows (`from`, `to`, `edge_label`, `status`).
+- **AWS-DFD-Visualizer (v2.8.6)**: The presentation canvas. Renders those rows into interactive, audit-ready Zero-Trust blueprints with DoD IL5 compliance boundaries, nested VPC/Subnet containers, and drilldown capabilities.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/8a1d1d26-026f-11f2-ac57-a683009bf877.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Young Suh</dc:creator>
+      <pubDate>Mon, 28 Dec 2026 03:42:00 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8628/#v2.8.9</guid>
+    </item>
     <item>
       <title>RingCentral Audit Trail Add-on for Splunk - v1.0.1 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/11036/</link>
@@ -465,28 +525,6 @@ Splunk Enterprise (standalone, distributed and search head cluster) and Splunk C
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
       <pubDate>Sun, 27 Dec 2026 15:45:21 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/10831/#v1.1.0</guid>
-    </item>
-    <item>
-      <title>Helicone LLM Gateway Add-on for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10830/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects the LLM requests logged by Helicone (provider, model, status, tokens, cost, latency, user, custom properties) into Splunk via the vendor REST API, with checkpointing, retries and proxy support.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Helicone LLM Gateway Add-on for Splunk collects the LLM requests logged by Helicone (provider, model, status, tokens, cost, latency, user, custom properties) through the official REST API (https://docs.helicone.ai/rest/request/post-v1requestquery) and indexes it in Splunk as JSON events, ready for security monitoring, audit, compliance and usage analytics.
-
-Features
-- Built on the standard Splunk add-on framework (UCC): Inputs and Configuration pages, like the official Splunk add-ons.
-- Account management: the API key is stored encrypted in Splunk (storage/passwords) and is never written to events or logs.
-- Proxy support (http, socks4, socks5, with optional authentication) used by every outbound request.
-- Checkpointing per input: no duplicates, no gaps after a restart.
-- Automatic retries with backoff on HTTP 429 and 5xx errors, and pagination handling.
-- Configurable log level.
-
-Data collected
-- sourcetype=helicone:request: LLM requests.
-
-Compatibility
-Splunk Enterprise (standalone, distributed and search head cluster) and Splunk Cloud Platform.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/aed033da-fec6-11f1-9cf5-e20af1b8ca76.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sun, 27 Dec 2026 15:45:03 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10830/#v1.1.0</guid>
     </item>
     <item>
       <title>Workload Rule Builder and Validator for Splunk - v1.1.0 [Version Update]</title>
