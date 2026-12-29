@@ -6,7 +6,101 @@
     <description>a list of Newly/updated Splunk apps</description>
     <atom:link href="https://peax-splunk.github.io/splunkbase_rss_feed/rss.xml" rel="self"/>
     <language>en-us</language>
-    <lastBuildDate>Mon, 28 Dec 2026 20:28:53 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 03:19:24 +0000</lastBuildDate>
+    <item>
+      <title>Supporting App for Expressway CDR - v0.7.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/8593/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;- **Important** - Investigate Calls now shows each Expressway call as one row, with one leg per CDR from every Expressway it crossed. TA_expressway_cdr 0.7.0 and later index the call_id this needs.
+- **Important** - If Expressway is already enabled in Cisco CDR, update Cisco CDR as well, at the same time or after this app, so that Investigate Calls picks up these changes. If it has no newer version, open its &quot;Enable/disable data types&quot; page and click Submit instead.
+- **Important** - The charts on this app's home page now always use this app's own custom_index macro. They used Cisco CDR's when it was installed, so if you changed the macro only there, make the same change here.
+- **Functionality** - The Expressway call detail page now starts with a table of the call's legs, then the hops within each leg and the Expressways' call events.
+- New fields expressway, incoming_address, incoming_zone, outgoing_address, outgoing_zone and session_status describe each leg of an Expressway call.
+- Expressway calls that fail before they are routed, which write no CDR, now appear in Investigate Calls from their Call Rejected events.
+- MediaStats lines no longer appear as legs in Investigate Calls. They are still on the call detail page.
+- Expressway CDRs from the REST API input or a CSV export are now a data type of their own in Investigate Calls, &quot;Cisco Expressway CDR (API)&quot;. They have the same fields as syslog CDRs and open the same call detail page, apart from the call events and MediaStats that only syslog has.
+- Expressway CDRs now have origIpAddr, destIpAddr, src_ip, dest_ip, src_port and dest_port, the address and port each leg came in from and left by.
+- Fixed a bug in the CSV CDR where origIpAddr and destIpAddr included the port, and destIpAddr could read &quot;Not set&quot;.
+- duration on the CSV and JSON CDR is now the CDR's own duration in whole seconds, as on syslog CDRs.
+- Fixed a bug where this app's home page showed nothing for Expressway CDRs collected by the REST API input or a CSV export.
+- The Expressway call detail page now lets you choose the fields in its table of events, and adds a timeline of all parties and a searchable list of every field and value on the call.
+- Where Cisco CDR is also installed, Expressway calls now take callingPartyName and calledPartyName, with their group and subgroup, from its groups lookup.
+- Fixed a bug where the state, licensed and licensedAsTraversal fields were always empty in syslog CDR data, introduced in 0.3.
+- This app now includes a default field list for Expressway data. With Cisco CDR 9.3.0 and Canary 2.4.0 or later, you can switch to it in &quot;Edit Fields&quot;.
+- New fields legs and a per-data-type count, one per Call Detail Record: expressway_cdr_syslog_legs on syslog CDR lines (MediaStats lines are not counted) and expressway_cdr_legs on the CSV and JSON CDR. Investigate Calls sums them per call.
+- This app now ships information about the fields it makes available, with their descriptions. Cisco CDR 9.3.0 and later picks it up, and earlier versions ignore it.
+- Fixed a bug where cisco_expressway_cdr_json events showed every field twice, and had no duration.
+- Fixed a bug where the src_port and dest_port fields were always empty in Expressway syslog data.
+- Syslog CDR records now have disconnect_reason and cause_description (such as &quot;200 OK&quot;), as the CSV and JSON CDR already did.
+- The Leg.* fields of syslog CDR records now have one value per leg, in leg order, so they line up with each other. This applies to data indexed after updating TA_expressway_cdr to 0.7.0.
+- The fields from the JSON in syslog CDR and MediaStats records are now available in any search, not only in this app's pages, and drop their &quot;Call.&quot; prefix (MediaRouted rather than Call.MediaRouted). Call.State, Call.Licensed and Call.LicensedAsTraversal are state, licensed and licensedAsTraversal.
+- Fixed a bug in the call detail page where the list of all fields and values left out every field with more than one value.
+- Fixed a bug in the Expressway call detail page where the list of all fields and values included fields with no value, many of them from other calls in the time range.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Search, troubleshoot and chart your Cisco Expressway CDRs in Splunk, collected by syslog or by the REST API input in our Supporting Add-on. Every call leg gets clean fields: parties, zones, addresses, duration, encryption, disconnect reason. With Sideview&amp;#x27;s Cisco CDR app, open any call leg by leg and build charts and concurrency reports without SPL.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Sideview&amp;#x27;s Supporting App for Expressway CDR turns the Call Detail Records from your Cisco Expressways into data you can work with in Splunk. Every leg of every call becomes clean, consistently named fields: who called whom, through which zones and addresses, for how long, how it was encrypted and why it ended.
+
+Two ways to get the data in. Pick one; you only need one.
+
+- Syslog. Set the Expressway&amp;#x27;s Call Detail Records logging to &amp;quot;Services and Logging&amp;quot; and send its syslog to Splunk. Syslog also carries each call&amp;#x27;s signalling events and MediaStats, so you see a little more of each call.
+- The Expressway REST API. Our Supporting Add-on for Expressway CDR includes a modular input that reads each Expressway&amp;#x27;s call records over its REST API every five minutes. It needs no syslog changes, and it works with Call Detail Records set to &amp;quot;Service Only&amp;quot;.
+
+Either way you get the same fields and the same pages, reports and searches.
+
+Day-to-day troubleshooting. With Sideview&amp;#x27;s Cisco CDR Reporting and Analytics app, you can find any Expressway call by number, alias, zone or address, and open it to see:
+- each leg and the hops within it
+- a timeline of everyone on the call
+- every field the Expressway recorded
+
+When someone says their video call dropped yesterday afternoon, the answer is a few clicks away, without writing a search. Your Expressway calls sit in the same interface as your CUCM, CUBE, Meeting Server and Webex calls.
+
+Ad-hoc charting and reporting. You can chart any field against any other, with no SPL:
+- call volume by zone, by Expressway, by protocol or by encryption type
+- traversal calls by hour
+- failures by disconnect reason
+
+What you build can be saved as reports.
+
+Concurrency. Find your busiest moments. This app&amp;#x27;s home page charts the most concurrent calls over time across all your Expressways. You can also split concurrency by any field, such as incoming_zone, to see how many calls each traversal zone carries at once.
+
+On its own. Without Cisco CDR, this app still gives you:
+- every field extraction, ready to search and chart in Splunk
+- a home page with call volume through the day, top calling parties, encryption and concurrency
+
+Cisco CDR Reporting and Analytics is available as a free trial.
+
+What goes where.
+- This app goes on your search heads, or your search head cluster through the deployer.
+- The Supporting Add-on for Expressway CDR goes on your indexers if you collect by syslog (or on a heavy forwarder, if that is where data is parsed). If you use the REST API input, it goes on the Splunk instance that runs the input, which may be a heavy forwarder.
+
+You need both apps, because the index-time configuration lives only in the Add-on. Full setup steps: https://sideviewapps.com/documentation/expressway-cdr&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/4d3cae2c-0313-11f2-ac57-a683009bf877.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Sideview, LLC - Partner</dc:creator>
+      <pubDate>Mon, 28 Dec 2026 23:23:59 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8593/#v0.7.0</guid>
+    </item>
+    <item>
+      <title>Supporting Add-on for Expressway CDR - v0.7.0 [Version Update]</title>
+      <link>https://splunkbase.splunk.com/app/8592/</link>
+      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;- Important - call_id is now the Expressway's call Tag, the same on every Expressway a call crosses, so an MRA call is one call rather than one per Expressway. This applies to data indexed after updating.
+- The JSON CDR sourcetype now gets call_id, party numbers and device names at index time, as the CSV CDR already did.
+- New prototype modular input &quot;Cisco Expressway CDR (Sideview)&quot; reads Call Detail Records from the Expressway's REST API. The Expressway must keep CDRs (Maintenance &gt; Logging).
+- Fixed a bug where Expressway CDR and MediaStats events were given the same call_id three or four times, so the Calls page repeated each leg.
+- Fixed a bug where device_name could list the same device two or three times, so reports by device counted those calls more than once.
+- Events no longer get empty device_name, origDeviceName, destDeviceName, callingPartyNumber or calledPartyNumber values, which reports showed as a blank row.
+- Fixed a bug in the CSV CDR where an alias without &quot;sip:&quot;, such as a dialed user@host or a bare number, was used whole as both the party number and the device name. This applies to data indexed after updating.
+- Fixed a bug in syslog data where a device name included the user or number before the &quot;@&quot; unless it was all digits, and calledPartyNumber was missing from lines other than CDRs for names and for numbers starting with &quot;+&quot;. This applies to data indexed after updating.
+- Syslog, CSV and JSON CDR records now get their Leg.* fields at index time, one value per leg, so they line up with each other.
+- Fixed a bug where long MediaStats lines (many media channels) had no details, so the fields from their JSON were empty.
+- Fixed a bug where CDR and MediaStats records over 10,000 characters, which most calls with media have, were cut short in syslog, CSV and the REST API input, so the fields from their details were empty.
+- Syslog sent straight to a Splunk TCP input in the Expressway's IETF format is now read correctly: the syslog header is removed and the time keeps its milliseconds.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Specifies index-time settings to correctly ingest syslog-formatted CDR records from Cisco Expressway.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;This Supporting Add-on defines index-time settings to ingest syslog-formatted CDR records from Cisco Expressway into Splunk.  It is to be deployed on your Splunk Indexers (or if you are using a Heavy Forwarder and forwarding cooked data to your indexes, installed on that HF).
+
+It is most effective when also deployed with two other apps on the Splunk Search Head(s) or Search Head Cluster:
+a) Sideview&amp;#x27;s Supporting App for Cisco Expressway,  and
+b) Sideview&amp;#x27;s commercial &amp;quot;Cisco CDR Reporting and Analytics&amp;quot; app.
+
+With these pieces in place the Sideview apps on the search head implement a general purpose investigation and reporting solution for this data.
+
+NOTE:  There are also some references in the app&amp;#x27;s config to other sourcetypes cisco_expressway_cdr_csv and/or cisco_expressway_cdr_json. These are still under development.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/b8d0f61c-0312-11f2-b2d3-9664a051bcee.png&quot;&gt;</description>
+      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Sideview, LLC - Partner</dc:creator>
+      <pubDate>Mon, 28 Dec 2026 23:03:22 +0000</pubDate>
+      <guid>https://splunkbase.splunk.com/app/8592/#v0.7.0</guid>
+    </item>
     <item>
       <title>Cyderes-Depot - v2026.12.28 [Version Update]</title>
       <link>https://splunkbase.splunk.com/app/9089/</link>
@@ -534,29 +628,6 @@ See Details for the collector values file and setup steps.&lt;/p&gt;&lt;img heig
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Waleed Abosree</dc:creator>
       <pubDate>Sun, 27 Dec 2026 17:19:55 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/9418/#v2.0.8</guid>
-    </item>
-    <item>
-      <title>Postman Audit Add-on for Splunk - v1.1.0 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/10832/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Release Notes:&lt;/strong&gt;&lt;br&gt;* Fixed: only the first 300 audit events of a period were collected; all pages are now read.
-* New icons.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Short Description:&lt;/strong&gt;&lt;br&gt;Collects the Postman team audit events (logins, API keys, workspaces, collections, roles, SSO and SCIM) into Splunk via the vendor REST API, with checkpointing, retries and proxy support.&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;Postman Audit Add-on for Splunk collects the Postman team audit events (logins, API keys, workspaces, collections, roles, SSO and SCIM) through the official REST API (https://learning.postman.com/api-docs/api-reference/audit-logs/get-audit-logs) and indexes it in Splunk as JSON events, ready for security monitoring, audit, compliance and usage analytics.
-
-Features
-- Built on the standard Splunk add-on framework (UCC): Inputs and Configuration pages, like the official Splunk add-ons.
-- Account management: the API key is stored encrypted in Splunk (storage/passwords) and is never written to events or logs.
-- Proxy support (http, socks4, socks5, with optional authentication) used by every outbound request.
-- Checkpointing per input: no duplicates, no gaps after a restart.
-- Automatic retries with backoff on HTTP 429 and 5xx errors, and pagination handling.
-- Configurable log level.
-
-Data collected
-- sourcetype=postman:audit: team audit logs.
-
-Compatibility
-Splunk Enterprise (standalone, distributed and search head cluster) and Splunk Cloud Platform.&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/9aebe71e-fec7-11f1-802f-0261b9e810af.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">zemour Ali</dc:creator>
-      <pubDate>Sun, 27 Dec 2026 15:45:39 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/10832/#v1.1.0</guid>
     </item>
     <item>
       <title>Workload Rule Builder and Validator for Splunk - v1.1.0 [Version Update]</title>
@@ -1354,33 +1425,6 @@ Splunk Upgrade Hub supports Splunk Enterprise on-premises, including air-gapped 
       <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
       <pubDate>Wed, 23 Dec 2026 13:03:12 +0000</pubDate>
       <guid>https://splunkbase.splunk.com/app/10220/#v1.2612.1</guid>
-    </item>
-    <item>
-      <title>Splunk Add-on for CrowdStrike FDR - v3.2.1 [Version Update]</title>
-      <link>https://splunkbase.splunk.com/app/5579/</link>
-      <description>&lt;p&gt;&lt;strong&gt;Platform:&lt;/strong&gt; Splunk&lt;/p&gt;&lt;br&gt;&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt;&lt;br&gt;The Splunk Add-on for CrowdStrike FDR lets you collect event data stored in CrowdStrike and bring it into your own Splunk instance for retention and further analysis. The Add-on collects different logs and events from different sources monitored by the CrowdStrike platform and provides CIM-compatible knowledge to use with other Splunk apps.
-
-Crowdstrike FDR events must be fetched from an AWS S3 bucket that is provisioned for you. The integration utilizes AWS SQS to support scaling horizontally if required.
-
-Version 2.0.0 of the Splunk Add-on for Crowdstrike FDR contains the following new and changed features:
-
--New monitoring dashboard
--New events for CIM normalization
--Updated events CIM normalization
--FedRAMP certification
--IPv6 compatibility
-
-----
-Additional Note:
-For Splunk Cloud customers:
-You can now ingest CrowdStrike data with Data Inputs (formerly called Data Manager) , providing the most scalable and efficient solution for managing your FDR feeds. By utilizing the Splunk Add-on for CrowdStrike FDR, this integration automates complex configurations and ensures seamless, high-performance data processing as your environment scales. Streamline your security operations today with this robust, infrastructure-ready ingestion method.
-
-Data Inputs ( Data Manager ) is a built-in application exclusively available within the Splunk Cloud Platform.
-documentation:
-https://help.splunk.com/en/splunk-cloud-platform/ingest-data-from-cloud-services/data-manager-user-manual/1.16/crowdstrike-data/crowdstrike-introduction&lt;/p&gt;&lt;img height=&quot;36px&quot; width=&quot;36px&quot; src=&quot;https://cdn.splunkbase.splunk.com/media/public/icons/114f9546-fecc-11f1-be18-2e5cca75ee97.png&quot;&gt;</description>
-      <dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Splunk LLC</dc:creator>
-      <pubDate>Wed, 23 Dec 2026 12:41:07 +0000</pubDate>
-      <guid>https://splunkbase.splunk.com/app/5579/#v3.2.1</guid>
     </item>
   </channel>
 </rss>
